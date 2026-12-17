@@ -4,47 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crédits — Intégral Software</title>
+  <meta name="description" content="Crédits des icônes utilisées dans les applications d’Intégral Software.">
+  <link rel="canonical" href="https://integralsoftware.fr/credits.html">
+  <meta name="theme-color" content="#141735">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+  <a class="skip" href="#main">Aller au contenu</a>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/logo.svg" alt="Logo Intégral Software" width="40" height="40">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Intégral Software, accueil">
+        <img src="assets/favicon.svg" alt="" width="34" height="34">
         <span>Intégral Software</span>
       </a>
-      <nav class="site-nav">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <nav id="nav" class="site-nav" aria-label="Navigation principale">
         <a href="index.html#apps">Applications</a>
+        <a href="index.html#methode">La méthode</a>
         <a href="index.html#about">À propos</a>
+        <a href="index.html#faq">Questions</a>
+        <a class="nav-cta" href="index.html#apps">Télécharger</a>
       </nav>
     </div>
   </header>
 
-  <main class="section">
-    <div class="container legal">
-      <h2>Crédits des icônes</h2>
-      <p>Nous tenons à remercier les créateurs suivants pour les icônes utilisées dans notre application :</p>
-      
-      <h3>VectorPortal</h3>
-      <p>Certaines icônes fournies par VectorPortal.</p>
-      
-      <h3>Freepik - Flaticon</h3>
-      <ul>
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Crédits</h1>
+        <p>Merci aux créateurs des icônes utilisées dans nos applications.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="legal">
+        <h2>Icônes</h2>
+        <h3>VectorPortal</h3>
+        <p>Certaines icônes sont fournies par VectorPortal.</p>
+
+        <h3>Freepik, Flaticon</h3>
+        <ul>
           <li><a href="https://www.flaticon.com/fr/icones-gratuites/cadeau" title="cadeau icônes">Cadeau icônes créées par Freepik - Flaticon</a></li>
           <li><a href="https://www.flaticon.com/fr/icones-gratuites/comprehension" title="compréhension icônes">Compréhension icônes créées par Freepik - Flaticon</a></li>
           <li><a href="https://www.flaticon.com/fr/icones-gratuites/poteau-indicateur" title="poteau indicateur icônes">Poteau indicateur icônes créées par Freepik - Flaticon</a></li>
           <li><a href="https://www.flaticon.com/fr/icones-gratuites/precision" title="précision icônes">Précision icônes créées par Freepik - Flaticon</a></li>
           <li><a href="https://www.flaticon.com/fr/icones-gratuites/rappel" title="rappel icônes">Rappel icônes créées par Freepik - Flaticon</a></li>
-      </ul>
+        </ul>
+
+        <h3>Polices de caractères</h3>
+        <p>Literata (TypeTogether) et Figtree (Erik Kennedy), sous licence SIL Open Font License, hébergées directement sur ce site.</p>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Intégral Software — CARROT Matthieu</p>
-      <nav class="footer-nav">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Intégral Software, Matthieu Carrot</p>
+      <nav class="footer-nav" aria-label="Liens de pied de page">
         <a href="index.html">Accueil</a>
         <a href="politique.html">Politique de confidentialité</a>
+        <a href="credits.html">Crédits</a>
+        <a href="mailto:contact@integralsoftware.fr">Contact</a>
       </nav>
     </div>
   </footer>
