@@ -416,3 +416,55 @@ section.pol{display:none;scroll-margin-top:90px}
 .notfound .ring{width:180px;margin:0 auto 2.5rem}
 .notfound h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem}
 .notfound p{color:var(--muted);margin-bottom:2rem}
+
+/* ---------- Héros : animation du Processus 3-2-1 ---------- */
+.trio{display:flex;flex-direction:column;align-items:center;gap:1.8rem}
+.field{position:relative;width:min(78vw,400px);aspect-ratio:1}
+.field::before,.field::after{
+  content:"";position:absolute;inset:0;border-radius:50%;background:var(--spectrum);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+}
+.field::after{filter:blur(14px);opacity:.6}
+.self,.shadow{position:absolute;left:35%;top:35%;width:30%;aspect-ratio:1;border-radius:50%}
+.self{
+  background:radial-gradient(circle at 38% 32%,#fff,#dcdcf0 55%,#a9abd0);
+  box-shadow:0 0 50px rgba(255,255,255,.3);
+  animation:self 12s ease-in-out infinite;
+}
+.shadow{
+  background:radial-gradient(circle at 40% 35%,#7f88ff,#3a43c4 55%,rgba(58,67,196,.15) 75%,transparent 76%);
+  filter:blur(1px);
+  animation:shadow 12s cubic-bezier(.6,0,.3,1) infinite;
+}
+@keyframes shadow{
+  0%{transform:translate(105%,-95%) scale(.7);opacity:0}
+  5%,25%{transform:translate(105%,-95%) scale(.7);opacity:1}
+  35%,58%{transform:translate(50%,-45%) scale(.85);opacity:1}
+  70%{transform:translate(0,0) scale(.95);opacity:.9}
+  78%,100%{transform:translate(0,0) scale(.95);opacity:0}
+}
+@keyframes self{
+  0%,66%{transform:scale(1);box-shadow:0 0 50px rgba(255,255,255,.3)}
+  80%{transform:scale(1.18);box-shadow:0 0 90px rgba(170,180,255,.75)}
+  96%,100%{transform:scale(1);box-shadow:0 0 50px rgba(255,255,255,.3)}
+}
+.trio-cue{position:relative;height:2.4rem;width:100%;max-width:22rem;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--on-night-muted)}
+.trio-cue span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.7rem;opacity:0}
+.trio-cue b{font-style:normal;font-weight:500;font-size:1.9rem;color:#fff}
+.trio-cue span:nth-child(1){animation:cue3 12s ease-in-out infinite}
+.trio-cue span:nth-child(2){animation:cue2 12s ease-in-out infinite}
+.trio-cue span:nth-child(3){animation:cue1 12s ease-in-out infinite}
+@keyframes cue3{0%,3%{opacity:0}8%,26%{opacity:1}31%,100%{opacity:0}}
+@keyframes cue2{0%,31%{opacity:0}36%,58%{opacity:1}63%,100%{opacity:0}}
+@keyframes cue1{0%,66%{opacity:0}72%,92%{opacity:1}97%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .self,.shadow,.trio-cue span:nth-child(n){animation:none}
+  .shadow{transform:translate(105%,-95%) scale(.7)}
+  .trio-cue{height:auto;display:grid;gap:.3rem}
+  .trio-cue span{position:static;opacity:1}
+}
+@media (max-width:880px){
+  .trio{order:-1}
+  .field{width:min(62vw,260px)}
+}
