@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prendre rendez-vous avec Matthieu Carrot — séance d’accompagnement en visio</title>
+  <meta name="description" content="Réservez une séance d’accompagnement d’une heure en visio avec Matthieu Carrot. Les 30 premières minutes sont offertes, puis 60 € la séance, sans engagement.">
+  <link rel="canonical" href="https://integralsoftware.fr/rendez-vous.html">
+  <meta name="theme-color" content="#141735">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Intégral Software">
+  <meta property="og:title" content="Prendre rendez-vous : 30 minutes offertes">
+  <meta property="og:description" content="Réservez une séance d’accompagnement d’une heure en visio avec Matthieu Carrot. Les 30 premières minutes sont offertes, puis 60 € la séance, sans engagement.">
+  <meta property="og:url" content="https://integralsoftware.fr/rendez-vous.html">
+  <meta property="og:image" content="https://integralsoftware.fr/assets/og-accompagnement.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Intégral Software, accueil">
+        <img src="assets/favicon.svg" alt="" width="34" height="34">
+        <span>Intégral Software</span>
+      </a>
+      <nav id="nav" class="site-nav simple" aria-label="Navigation principale">
+        <a href="accompagnement.html">En savoir plus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="booking-head">
+      <div class="wrap">
+        <h1>Réserver une séance</h1>
+        <p>En visio avec Matthieu Carrot. Les 30 premières minutes sont offertes.</p>
+      </div>
+    </div>
+
+    <div class="wrap booking">
+      <div>
+        <h2 class="step-title"><span>1</span>Choisissez votre séance</h2>
+        <fieldset class="choices">
+          <legend class="visually-hidden">Type de séance</legend>
+          <label class="choice">
+            <input type="radio" name="type" value="decouverte" checked>
+            <span><b>Premier échange <em>Offert</em></b><small>30 minutes pour faire connaissance et poser votre demande. Sans engagement.</small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="type" value="seance">
+            <span><b>Séance d’accompagnement <em>60 €</em></b><small>60 minutes d’écoute, de bilan des lignes ou de formation. Paiement en ligne.</small></span>
+          </label>
+        </fieldset>
+
+        <h2 class="step-title"><span>2</span>Choisissez un créneau</h2>
+        <div class="cal-zone" id="cal-zone">
+          <div id="cal-intro">
+            <button class="btn btn-solid" id="cal-load" type="button">Afficher les créneaux disponibles</button>
+            <p id="cal-note">Le calendrier est fourni par Cal.com et ne se charge que lorsque vous cliquez. Détails dans la <a href="politique.html#rendez-vous">politique de confidentialité</a>.</p>
+          </div>
+        </div>
+        <p class="fine">Aucun créneau ne vous convient&nbsp;? Écrivez‑moi à <a href="mailto:contact@integralsoftware.fr?subject=Demande%20de%20rendez-vous">contact@integralsoftware.fr</a> et nous trouverons un moment.</p>
+      </div>
+
+      <aside class="aside" aria-label="Ce qu’il faut savoir">
+        <div class="who">
+          <div class="monogram" aria-hidden="true">MC</div>
+          <div><b>Matthieu Carrot</b><span>Écoute, approche intégrale et CNV</span></div>
+        </div>
+        <h2>Ce qu’il faut savoir</h2>
+        <ul class="ticks">
+          <li>Premier échange de 30 minutes, puis séances de 60 minutes en visio</li>
+          <li>Le lien de la visio arrive par e‑mail</li>
+          <li>30 minutes offertes, puis 60&nbsp;€ la séance</li>
+          <li>Sans forfait ni engagement</li>
+          <li>Déplacement ou annulation depuis l’e‑mail de confirmation</li>
+        </ul>
+        <p class="fine">Ces séances sont un accompagnement de développement personnel. Elles ne remplacent pas un suivi médical ou psychologique. En cas de détresse, appelez le <a href="tel:3114">3114</a> (gratuit, 24&nbsp;h/24).</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Intégral Software, Matthieu Carrot</p>
+      <nav class="footer-nav" aria-label="Liens de pied de page">
+        <a href="index.html">Accueil</a>
+        <a href="accompagnement.html">Accompagnement</a>
+        <a href="rendez-vous.html">Prendre rendez-vous</a>
+        <a href="politique.html">Politique de confidentialité</a>
+        <a href="mailto:contact@integralsoftware.fr">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/script.js?v=5" defer></script>
+  <script>
+  (function () {
+    /* ===== À CONFIGURER =====
+       Votre identifiant Cal.com (ce qui suit cal.com/ dans votre lien),
+       et le nom court de vos deux types de rendez-vous. */
+    var CAL_USER = "";
+    var EVENTS = { decouverte: "premiere-seance", seance: "seance" };
+    /* ======================== */
+
+    var zone = document.getElementById("cal-zone");
+    var btn = document.getElementById("cal-load");
+    var radios = document.querySelectorAll('input[name="type"]');
+    var loaded = false;
+
+    var wanted = new URLSearchParams(location.search).get("type");
+    radios.forEach(function (r) { if (r.value === wanted) r.checked = true; });
+
+    function current() {
+      var c = document.querySelector('input[name="type"]:checked');
+      return c ? c.value : "decouverte";
+    }
+
+    if (!CAL_USER) {
+      btn.textContent = "Demander un rendez-vous par e-mail";
+      document.getElementById("cal-note").textContent = "Indiquez vos disponibilités dans le message : je vous réponds avec une proposition de créneau.";
+      btn.addEventListener("click", function () {
+        var label = current() === "seance" ? "une séance d’accompagnement (60 €)" : "mon premier échange de 30 minutes offert";
+        location.href = "mailto:contact@integralsoftware.fr?subject=" +
+          encodeURIComponent("Rendez-vous : " + label) +
+          "&body=" + encodeURIComponent("Bonjour Matthieu,\n\nJe souhaite réserver " + label + ".\nMes disponibilités : \n\nMerci !");
+      });
+      return;
+    }
+
+    function show() {
+      zone.classList.add("loaded");
+      zone.innerHTML = '<div id="cal" style="width:100%;height:100%;min-height:40rem;overflow:auto"></div>';
+      var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      Cal("inline", {
+        elementOrSelector: "#cal",
+        calLink: CAL_USER + "/" + EVENTS[current()],
+        layout: "month_view",
+        config: { theme: dark ? "dark" : "light" }
+      });
+    }
+
+    btn.addEventListener("click", function () {
+      (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", { origin: "https://cal.com" });
+      Cal("ui", { cssVarsPerTheme: { light: { "cal-brand": "#3a43c4" }, dark: { "cal-brand": "#9ea6ff" } }, layout: "month_view" });
+      loaded = true;
+      show();
+    });
+
+    radios.forEach(function (r) { r.addEventListener("change", function () { if (loaded) show(); }); });
+  })();
+  </script>
+</body>
+</html>
