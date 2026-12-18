@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -30,6 +30,7 @@
     "@graph":[
       {"@type":"Organization","@id":"https://integralsoftware.fr/#org","name":"Intégral Software","url":"https://integralsoftware.fr/","logo":"https://integralsoftware.fr/assets/apple-touch-icon.png","email":"contact@integralsoftware.fr","founder":{"@type":"Person","name":"Matthieu Carrot"}},
       {"@type":"MobileApplication","name":"Auto‑Thérapie","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":"fr","publisher":{"@id":"https://integralsoftware.fr/#org"},"installUrl":"https://play.google.com/store/apps/details?id=fr.integralsoftware.AutoTherapie"},
+      {"@type":"MobileApplication","name":"Évolignes","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":"fr","publisher":{"@id":"https://integralsoftware.fr/#org"},"installUrl":"https://play.google.com/store/apps/details?id=fr.integralsoftware.evolignes"},
       {"@type":"MobileApplication","name":"Méditation intégrale","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":"fr","publisher":{"@id":"https://integralsoftware.fr/#org"},"installUrl":"https://play.google.com/store/apps/details?id=fr.integralsoftware.MeditationIntegrale","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
     ]
   }
@@ -179,7 +180,7 @@
               <img src="assets/evolignes-logo.png" alt="Logo Évolignes" width="72" height="72">
               <div>
                 <h3>Évolignes</h3>
-                <span class="status status-soon">Bientôt disponible</span>
+                <span class="status status-live">Nouveau sur iPhone et Android</span>
               </div>
             </div>
             <p class="app-pitch">Une question par jour pour développer onze formes d’intelligence.</p>
@@ -190,9 +191,16 @@
               <li>Vous choisissez le temps que vous y consacrez</li>
             </ul>
             <div class="store-row">
-              <a class="btn btn-solid" href="mailto:contact@integralsoftware.fr?subject=Pr%C3%A9venez-moi%20du%20lancement%20d%27%C3%89volignes">Être prévenu(e) du lancement</a>
+              <a class="store" href="https://apps.apple.com/app/%C3%A9volignes/id6747363226" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span><small>Télécharger dans</small>l’App Store</span>
+              </a>
+              <a class="store" href="https://play.google.com/store/apps/details?id=fr.integralsoftware.evolignes" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z" fill="currentColor"/></svg>
+                <span><small>Disponible sur</small>Google Play</span>
+              </a>
             </div>
-            <p class="fine">Évolignes n’est pas un dispositif médical.</p>
+            <p class="fine">Détails dans la <a href="politique.html#evolignes">politique de confidentialité</a>. Évolignes n’est pas un dispositif médical.</p>
           </div>
           <div class="app-visual v-lines">
             <h4>Les onze lignes entraînées</h4>
@@ -344,16 +352,12 @@
             <p>Non. Vos séances, vos notes et vos réponses sont enregistrées sur votre téléphone, chiffrées. Le site n’utilise aucun traceur. Tous les détails sont dans la <a href="politique.html">politique de confidentialité</a>.</p>
           </details>
           <details>
-            <summary>Quand sort Évolignes&nbsp;?</summary>
-            <p>Évolignes arrive bientôt. Écrivez‑moi à <a href="mailto:contact@integralsoftware.fr?subject=Pr%C3%A9venez-moi%20du%20lancement%20d%27%C3%89volignes">contact@integralsoftware.fr</a> et je vous préviendrai dès sa sortie.</p>
-          </details>
-          <details>
             <summary>Faut‑il connaître Ken Wilber pour s’en servir&nbsp;?</summary>
             <p>Non. Les séances sont guidées pas à pas&nbsp;: il suffit de suivre les instructions. Vous découvrirez les idées de Wilber en les pratiquant.</p>
           </details>
           <details>
             <summary>Sur quels téléphones fonctionnent les applications&nbsp;?</summary>
-            <p>Auto‑Thérapie et Méditation intégrale sont disponibles sur iPhone (App Store) et Android (Google Play). Évolignes arrivera sur les deux.</p>
+            <p>Les trois applications, Auto‑Thérapie, Évolignes et Méditation intégrale, sont disponibles sur iPhone (App Store) et Android (Google Play).</p>
           </details>
         </div>
       </div>
@@ -386,6 +390,6 @@
     </div>
   </footer>
 
-  <script src="assets/script.js?v=8" defer></script>
+  <script src="assets/script.js?v=9" defer></script>
 </body>
 </html>
