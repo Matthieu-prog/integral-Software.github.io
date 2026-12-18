@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=8">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -30,7 +30,7 @@
     "@graph":[
       {"@type":"Organization","@id":"https://integralsoftware.fr/#org","name":"Intégral Software","url":"https://integralsoftware.fr/","logo":"https://integralsoftware.fr/assets/apple-touch-icon.png","email":"contact@integralsoftware.fr","founder":{"@type":"Person","name":"Matthieu Carrot"}},
       {"@type":"MobileApplication","name":"Auto‑Thérapie","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":"fr","publisher":{"@id":"https://integralsoftware.fr/#org"},"installUrl":"https://play.google.com/store/apps/details?id=fr.integralsoftware.AutoTherapie"},
-      {"@type":"MobileApplication","name":"Méditation intégrale","operatingSystem":"Android","applicationCategory":"HealthApplication","inLanguage":"fr","publisher":{"@id":"https://integralsoftware.fr/#org"},"installUrl":"https://play.google.com/store/apps/details?id=fr.integralsoftware.MeditationIntegrale","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+      {"@type":"MobileApplication","name":"Méditation intégrale","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":"fr","publisher":{"@id":"https://integralsoftware.fr/#org"},"installUrl":"https://play.google.com/store/apps/details?id=fr.integralsoftware.MeditationIntegrale","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
     ]
   }
   </script>
@@ -218,7 +218,7 @@
               <img src="assets/meditation-logo.png" alt="Logo Méditation intégrale" width="72" height="72">
               <div>
                 <h3>Méditation intégrale</h3>
-                <span class="status status-live">Nouveau sur Google Play</span>
+                <span class="status status-live">Nouveau sur iPhone et Android</span>
               </div>
             </div>
             <p class="app-pitch">Méditer ne sert pas seulement à se calmer. Ici, chaque séance vous éveille et vous fait grandir.</p>
@@ -234,10 +234,10 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z" fill="currentColor"/></svg>
                 <span><small>Disponible sur</small>Google Play</span>
               </a>
-              <span class="store soon">
+              <a class="store" href="https://apps.apple.com/app/m%C3%A9ditation-int%C3%A9grale/id6848251309" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                <span><small>Bientôt sur</small>l’App Store</span>
-              </span>
+                <span><small>Télécharger dans</small>l’App Store</span>
+              </a>
             </div>
             <p class="fine">Détails dans la <a href="politique.html#meditation-integrale">politique de confidentialité</a>. Cette application accompagne une démarche personnelle et ne remplace pas un suivi médical ou psychologique.</p>
           </div>
@@ -289,7 +289,7 @@
     <!-- À propos -->
     <section id="about" class="block apps">
       <div class="wrap about">
-        <div class="monogram" aria-hidden="true">MC</div>
+        <div class="monogram"><img src="assets/matthieu.jpg" alt="Matthieu Carrot" width="281" height="281"></div>
         <div class="about-text">
           <h2>Pourquoi j’ai créé ces applications</h2>
           <p>Bonjour, je m’appelle Matthieu Carrot. Je me passionne pour la psychologie humaine depuis plus de dix ans, et j’ai rencontré sur ce chemin des outils de transformation d’une puissance étonnante.</p>
@@ -305,20 +305,21 @@
       <div class="wrap coach">
         <div>
           <h2>Envie d’aller plus loin, avec quelqu’un à vos côtés&nbsp;?</h2>
-          <p class="lede">Les applications vous font pratiquer seul. En séance individuelle, en visio, nous regardons ensemble ce qui se passe pour vous.</p>
+          <p class="lede">Les applications vous font pratiquer seul. En séance individuelle et en visio, vous êtes écouté et accompagné par quelqu’un de formé à l’approche intégrale et à la CNV.</p>
           <ul class="coach-offers">
-            <li style="--dot:var(--turquoise)"><div><b>Écoute et connaissance de soi</b><span>Un espace sans jugement pour déposer ce que vous vivez et le comprendre.</span></div></li>
-            <li style="--dot:var(--magenta)"><div><b>Bilan de vos lignes d’intelligence</b><span>Votre stade sur chaque ligne, vos allergies et vos attachements, évalués ensemble.</span></div></li>
+            <li style="--dot:var(--turquoise)"><div><b>Soutien émotionnel et connaissance de soi</b><span>Un espace sans jugement pour déposer ce que vous vivez et mieux vous connaître.</span></div></li>
+            <li style="--dot:var(--magenta)"><div><b>Bilan de maturité par ligne d’intelligence</b><span>Votre stade sur chaque ligne, vos allergies et vos attachements, évalués ensemble.</span></div></li>
             <li style="--dot:var(--orange)"><div><b>Formation individuelle</b><span>L’approche intégrale de Ken Wilber ou la CNV, appliquées à votre vie.</span></div></li>
           </ul>
           <a class="btn btn-outline" href="accompagnement.html">Découvrir l’accompagnement</a>
         </div>
         <div class="price-card">
-          <div class="price-line"><span>Premier échange</span><strong>30&nbsp;min offertes</strong></div>
+          <div class="price-line"><span>Premier échange de 30&nbsp;min</span><strong>Offert</strong></div>
           <div class="price-line"><span>Séances suivantes</span><strong>60&nbsp;€</strong></div>
           <div class="price-line"><span>Durée d’une séance</span><strong>1&nbsp;h</strong></div>
           <a class="btn btn-light" href="rendez-vous.html?type=decouverte">Réserver mes 30 minutes offertes</a>
           <p class="fine">Sans engagement. <a href="accompagnement.html#cadre">Ce n’est pas une thérapie</a>.</p>
+          <figure class="mini-quote"><p>« J’ai repéré […] des capacités assez rares. »</p><cite>Xavier, psychologue et psychothérapeute</cite></figure>
         </div>
       </div>
     </section>
@@ -351,8 +352,8 @@
             <p>Non. Les séances sont guidées pas à pas&nbsp;: il suffit de suivre les instructions. Vous découvrirez les idées de Wilber en les pratiquant.</p>
           </details>
           <details>
-            <summary>Méditation intégrale arrive‑t‑elle sur iPhone&nbsp;?</summary>
-            <p>Oui, elle arrive bientôt sur l’App Store. Elle est déjà disponible sur Google Play. Écrivez‑moi à <a href="mailto:contact@integralsoftware.fr?subject=Pr%C3%A9venez-moi%20de%20la%20sortie%20sur%20iPhone">contact@integralsoftware.fr</a> pour être prévenu(e) de sa sortie.</p>
+            <summary>Sur quels téléphones fonctionnent les applications&nbsp;?</summary>
+            <p>Auto‑Thérapie et Méditation intégrale sont disponibles sur iPhone (App Store) et Android (Google Play). Évolignes arrivera sur les deux.</p>
           </details>
         </div>
       </div>
@@ -380,10 +381,11 @@
         <a href="politique.html">Politique de confidentialité</a>
         <a href="credits.html">Crédits</a>
         <a href="mailto:contact@integralsoftware.fr">Contact</a>
+        <a href="mentions-legales.html">Mentions légales</a>
       </nav>
     </div>
   </footer>
 
-  <script src="assets/script.js?v=5" defer></script>
+  <script src="assets/script.js?v=8" defer></script>
 </body>
 </html>

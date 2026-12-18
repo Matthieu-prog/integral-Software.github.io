@@ -608,3 +608,55 @@ section.pol{display:none;scroll-margin-top:90px}
 .site-nav.simple{position:static;display:flex;flex-direction:row;background:none;border:0;box-shadow:none;padding:0}
 @media (max-width:880px){.site-nav.simple a{padding:.45rem .7rem}}
 .coach h2{margin-bottom:1rem}
+
+/* Portrait */
+.monogram img{position:absolute;inset:11px;width:calc(100% - 22px);height:calc(100% - 22px);border-radius:50%;object-fit:cover}
+.who .monogram img{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
+@media (max-width:700px){.monogram img{inset:9px;width:calc(100% - 18px);height:calc(100% - 18px)}}
+
+/* ---------- Preuve sociale ---------- */
+.hero-proof{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.8rem;color:var(--on-night-muted);font-size:.95rem;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.35);padding-bottom:.1rem}
+.hero-proof::before{content:"";width:1.05rem;height:1.05rem;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.8l2.4 5 5.4.6-4 3.7 1.1 5.4L10 13.8l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z' fill='%2322b3b2'/%3E%3C/svg%3E") center/contain no-repeat}
+.hero-proof:hover{color:#fff;border-bottom-color:#fff}
+
+.quotes{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:1.4rem;align-items:start}
+.quote{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-m);padding:2rem 1.8rem 1.6rem;position:relative}
+.quote::before{content:"“";position:absolute;top:.2rem;left:1.3rem;font:500 4.5rem/1 var(--serif);color:var(--turquoise);opacity:.55}
+.quote blockquote{margin:1.6rem 0 1.4rem}
+.quote blockquote p{font-family:var(--serif);font-size:1.08rem;line-height:1.6;margin:0}
+.quote.featured{background:var(--night);border-color:var(--night);color:var(--on-night)}
+.quote.featured blockquote p{font-size:1.3rem;color:#fff}
+.quote figcaption{font-size:.92rem;color:var(--muted);line-height:1.45}
+.quote figcaption b{display:block;color:var(--text);font-size:1rem}
+.quote.featured figcaption{color:var(--on-night-muted)}
+.quote.featured figcaption b{color:#fff}
+@media (max-width:960px){.quotes{grid-template-columns:1fr}}
+
+.mini-quote{margin:1.6rem 0 0;padding:1.1rem 1.2rem;border-left:3px solid var(--turquoise);background:rgba(255,255,255,.05);border-radius:0 var(--radius-s) var(--radius-s) 0}
+.mini-quote p{font-family:var(--serif);font-style:italic;margin:0 0 .5rem;font-size:1rem;line-height:1.55}
+.mini-quote cite{font-style:normal;font-size:.85rem;opacity:.75}
+.price-card .mini-quote p{color:#fff}
+.aside .mini-quote{background:var(--paper)}
+
+/* ---------- Bouton collant (mobile) ---------- */
+.sticky-cta{display:none}
+@media (max-width:880px){
+  .sticky-cta{
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:90;
+    padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--night) 92%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid rgba(255,255,255,.1);
+    transform:translateY(110%);transition:transform .3s ease;
+  }
+  .sticky-cta.show{transform:none}
+  .sticky-cta .btn{width:100%}
+  body.has-sticky .site-footer{padding-bottom:6rem}
+}
+@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+
+/* Liens légaux */
+.legal dl{display:grid;grid-template-columns:12rem 1fr;gap:.5rem 1.5rem;margin:1rem 0 0}
+.legal dt{font-weight:650}
+.legal dd{margin:0}
+@media (max-width:640px){.legal dl{grid-template-columns:1fr}.legal dd{margin-bottom:.6rem}}
