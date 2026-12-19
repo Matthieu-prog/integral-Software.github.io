@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilan de vos 11 lignes d'intelligence · Évolignes</title>
+<meta name="description" content="En 10 minutes, découvrez vos points d'appui, les lignes d'intelligence à cultiver et vos priorités de croissance du moment.">
+<meta name="theme-color" content="#0E121A">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/400.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/500.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/600.css" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#0E121A; --surface:#161B26; --surface2:#1D2331; --border:#2A3142;
+  --text:#EEF1F6; --muted:#9AA3B2; --soft:#C4C9D4;
+  --blue:#5BB8F5; --blue2:#4C83B8; --green:#4FD389; --teal:#2BB7C4; --warm:#F2B45A;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;
+  background-image:radial-gradient(ellipse at 10% -5%,rgba(46,176,90,.18),transparent 45%),radial-gradient(ellipse at 100% 30%,rgba(43,183,196,.12),transparent 45%);background-attachment:fixed}
+main{max-width:560px;margin:0 auto;padding:24px 18px calc(48px + env(safe-area-inset-bottom))}
+h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.25;font-weight:600}
+h3{font-size:16px;font-weight:600}
+p{color:var(--soft)}
+em.g,.grad{font-style:normal;background:linear-gradient(90deg,var(--green),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:16px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--blue)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .08s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(90deg,#3FA9F0,#2BB7C4);color:#06121c}
+.btn-primary[disabled]{opacity:.35;cursor:not-allowed}
+.btn-ghost{border:1px solid var(--border);color:var(--text);background:var(--surface2)}
+.btn-link{min-height:44px;color:var(--muted);font-weight:500;font-size:14px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.row .btn{font-size:14px;min-height:48px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* intro */
+.facts{display:grid;gap:10px;margin-top:18px}
+.fact{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--soft)}
+.fact span:first-child{font-size:20px}
+.lines-preview{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--soft)}
+
+/* quiz */
+.progress{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:10px 0 14px;margin:-24px 0 0}
+.progress .bar{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--teal));border-radius:99px;transition:width .35s}
+.progress .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+.line-head{display:flex;gap:14px;align-items:center}
+.line-emoji{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:var(--surface2);border-radius:16px;flex:none}
+.line-q{font-style:italic;color:var(--soft);font-size:15px}
+.item{padding:18px 0;border-top:1px solid var(--border)}
+.item:first-of-type{border-top:0}
+.item p{color:var(--text);font-size:15.5px;margin-bottom:12px}
+.scale{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 2px}
+.dot{border-radius:50%;border:2px solid #3A4357;display:grid;place-items:center;transition:background .15s,border-color .15s,transform .1s;flex:none}
+.dot:active{transform:scale(.92)}
+.dot[data-v="1"],.dot[data-v="5"]{width:40px;height:40px}
+.dot[data-v="2"],.dot[data-v="4"]{width:33px;height:33px}
+.dot[data-v="3"]{width:30px;height:30px}
+.dot{border-color:#5A6782}
+.dot.on{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 4px rgba(91,184,245,.18)}
+.dot.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#0E121A}
+.ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
+.interest{margin-top:6px;padding-top:18px;border-top:1px dashed var(--border)}
+.interest h3{font-size:15px;margin-bottom:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:9px 14px;font-size:14px;color:var(--soft);min-height:40px}
+.pill.on{background:rgba(79,211,137,.15);border-color:var(--green);color:var(--text)}
+.nav{display:flex;gap:10px;margin-top:20px}
+.nav .btn-ghost{flex:0 0 120px}
+.hint{text-align:center;font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
+
+/* results */
+.radar-wrap{display:flex;justify-content:center}
+.radar{width:100%;max-width:380px;height:auto}
+.legend{display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tops .card{margin-top:0;padding:16px}
+.tops h3{font-size:14px;margin-bottom:10px}
+.mini{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:5px 0;color:var(--soft)}
+.mini b{font-weight:600;color:var(--text)}
+.insight{border-left:3px solid var(--warm);padding-left:14px;margin-top:14px}
+.insight:first-of-type{margin-top:4px}
+.insight h3{font-size:15px;margin-bottom:4px}
+.insight p{font-size:14px}
+.prio{position:relative}
+.prio .rank{position:absolute;top:16px;right:16px;font-size:12px;font-weight:600;color:var(--green);background:rgba(79,211,137,.12);border-radius:99px;padding:3px 10px}
+.prio .line-head{margin-bottom:12px;padding-right:90px}
+.kv{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tag{font-size:12px;border-radius:99px;padding:3px 10px;background:var(--surface2);border:1px solid var(--border);color:var(--soft)}
+.blk{margin-top:12px}
+.blk h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:3px}
+.blk p{font-size:14.5px;color:var(--text)}
+.blk.q p{font-style:italic;color:var(--soft)}
+.app-tip{margin-top:14px;font-size:13px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:10px 12px}
+.bars .b{padding:10px 0;border-top:1px solid var(--border)}
+.bars .b:first-child{border-top:0}
+.b-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.b-top .n{font-weight:500}
+.b-top .s{font-weight:600}
+.delta{font-size:12px;margin-left:6px;font-weight:500}
+.delta.up{color:var(--green)} .delta.down{color:#F28A8A}
+.track{height:8px;background:var(--surface2);border-radius:99px;margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue2),var(--blue))}
+.b-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.stars{letter-spacing:2px;color:var(--warm)}
+details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";color:var(--muted)}
+details[open] summary::after{content:"－"}
+.mid-cta{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,rgba(63,169,240,.14),rgba(43,183,196,.10));border:1px solid rgba(91,184,245,.35);font-size:14px;color:var(--text);text-decoration:none}
+.mid-cta b{color:var(--blue)}
+.cta{border:1px solid rgba(91,184,245,.45);background:linear-gradient(180deg,#17233A,#141A27);padding:24px 20px;margin-top:28px}
+.cta h2{font-size:22px}
+.cta ul{list-style:none;margin:14px 0 16px;display:grid;gap:9px}
+.cta li{display:flex;gap:10px;font-size:14.5px;color:var(--text)}
+.cta li::before{content:"✓";color:var(--green);font-weight:700}
+.offer{display:inline-block;font-size:13px;font-weight:600;color:#06121c;background:var(--green);border-radius:99px;padding:5px 12px;margin-bottom:14px}
+.person{display:flex;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
+.avatar{width:52px;height:52px;border-radius:50%;flex:none;object-fit:cover;background:linear-gradient(135deg,var(--blue2),var(--teal));display:grid;place-items:center;font-weight:600;color:#fff}
+.quote{margin-top:14px;font-size:13.5px;color:var(--soft);font-style:italic}
+.quote span{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-top:4px}
+.fine{font-size:12px;color:var(--muted);margin-top:12px}
+.stores{display:flex;gap:10px;margin-top:12px}
+.stores a{flex:1;text-align:center;font-size:13px;font-weight:600;text-decoration:none;color:var(--text);border:1px solid var(--border);background:var(--surface2);border-radius:12px;padding:11px 8px}
+footer{margin-top:28px;font-size:12px;color:var(--muted);display:grid;gap:8px}
+footer a{color:var(--muted)}
+.pdf input[type=email]{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:16px;padding:0 14px;margin-top:14px}
+.pdf input[type=email]:focus{outline:2px solid var(--blue);outline-offset:1px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--soft);margin:12px 0 14px;cursor:pointer}
+.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--green)}
+.err{color:#F28A8A;font-size:13px;margin-top:8px;min-height:18px;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#24304A;color:var(--text);padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (min-width:480px){h1{font-size:32px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   Évolignes · Bilan des 11 lignes d'intelligence
+   Page autonome : aucune donnée n'est envoyée. Réponses gardées sur l'appareil.
+   ========================================================================== */
+
+/* ----- Réglages faciles à modifier ----- */
+const CONFIG = {
+  bookingUrl: "https://integralsoftware.fr/rendez-vous.html?type=decouverte&utm_source=evolignes&utm_medium=bilan&utm_campaign=bilan-lignes",
+  infoUrl: "https://integralsoftware.fr/accompagnement.html",
+  email: "contact@integralsoftware.fr",
+  photo: "matthieu.jpg",           // photo de Matthieu (même dossier que cette page)
+  appStore: "https://apps.apple.com/app/%C3%A9volignes/id6747363226",
+  playStore: "https://play.google.com/store/apps/details?id=fr.integralsoftware.evolignes",
+  privacyUrl: "https://integralsoftware.fr/politique.html#evolignes",
+  // Envoi de l'e-mail de la personne vers ta boîte (service gratuit FormSubmit).
+  // Après la 1re activation, tu peux remplacer l'adresse par l'alias reçu par e-mail.
+  formEndpoint: "https://formsubmit.co/ajax/contact@integralsoftware.fr",
+  jspdf: ["https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+          "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"]
+};
+
+/* ----- Les 11 lignes : 4 affirmations (texte, inversée ?) + textes de résultats ----- */
+const LINES = [
+  {id:"cog", name:"Cognitif", emoji:"🧠", q:"De quoi suis-je conscient ?", premium:false,
+   items:[["Avant de me faire un avis sur un sujet, j'ai vérifié les faits ou consulté plusieurs sources.",0],
+          ["J'ai changé d'avis après avoir entendu un bon argument.",0],
+          ["J'ai défendu une opinion sur un sujet que je connaissais mal.",1],
+          ["Face à un problème compliqué, j'ai préféré le mettre de côté plutôt que de le décortiquer.",1]],
+   desc:"Comprendre, analyser et remettre en question ce que vous pensez.",
+   grow:"Des décisions plus justes et moins de certitudes qui enferment.",
+   action:"Avant une décision importante, notez un argument qui contredit votre premier avis.",
+   appQ:"Si mon idée préférée était fausse, qu'est-ce qui le montrerait clairement ?"},
+  {id:"bes", name:"Besoins", emoji:"🌱", q:"De quoi ai-je besoin ?", premium:true,
+   items:[["J'ai pris un moment pour me demander de quoi j'avais besoin.",0],
+          ["J'ai formulé clairement une demande pour répondre à un de mes besoins.",0],
+          ["J'ai continué à en faire beaucoup alors que j'étais à bout.",1],
+          ["J'ai ressenti de la frustration sans savoir ce qui me manquait.",1]],
+   desc:"Repérer ce dont vous avez besoin et oser le demander.",
+   grow:"Plus d'énergie, moins de frustration et des limites respectées.",
+   action:"Trois fois par jour, demandez-vous : « De quoi ai-je besoin, là, maintenant ? »",
+   appQ:"De quoi ai-je le plus besoin aujourd'hui ?"},
+  {id:"ide", name:"Identité", emoji:"🪞", q:"Qui suis-je ?", premium:false,
+   items:[["J'ai fait un choix parce qu'il me ressemblait, même s'il n'était pas celui qu'on attendait de moi.",0],
+          ["J'ai reconnu un de mes défauts sans que cela ébranle l'image que j'ai de moi.",0],
+          ["J'ai changé ma façon d'être pour plaire ou me faire accepter.",1],
+          ["Une critique ou un compliment a fortement changé l'image que j'avais de moi.",1]],
+   desc:"Savoir qui vous êtes, au-delà de vos rôles et du regard des autres.",
+   grow:"Des choix alignés et une confiance qui ne dépend plus des autres.",
+   action:"Complétez cinq fois la phrase « Je suis quelqu'un qui… », sans vous censurer.",
+   appQ:"Qui serais-je sans aucun de mes rôles du jour ?"},
+  {id:"val", name:"Valeurs", emoji:"🧭", q:"Qu'est-ce qui est important pour moi ?", premium:false,
+   items:[["Avant une décision, je me suis demandé ce qui comptait vraiment pour moi.",0],
+          ["J'ai renoncé à quelque chose d'avantageux parce que ça n'allait pas avec mes valeurs.",0],
+          ["J'ai hésité longtemps, faute de savoir ce qui comptait le plus pour moi.",1],
+          ["Mes journées ont été remplies de choses qui comptent peu pour moi.",1]],
+   desc:"Connaître ce qui compte vraiment pour vous et le vivre au quotidien.",
+   grow:"Moins de dilemmes paralysants, plus de cohérence entre dire et faire.",
+   action:"Choisissez une valeur et posez chaque jour un petit geste concret pour elle.",
+   appQ:"Quel principe guidera mon choix le plus visible aujourd'hui ?"},
+  {id:"emo", name:"Émotionnelle", emoji:"💓", q:"Qu'est-ce que je ressens à propos de cela ?", premium:false,
+   items:[["J'ai mis un mot précis sur ce que je ressentais (pas seulement « bien » ou « mal »).",0],
+          ["Face à une émotion forte, j'ai pris un temps avant de réagir.",0],
+          ["J'ai réagi sous le coup d'une émotion et je l'ai regretté ensuite.",1],
+          ["J'ai mis de côté une émotion désagréable plutôt que de chercher ce qu'elle voulait me dire.",1]],
+   desc:"Reconnaître, nommer et accueillir vos émotions.",
+   grow:"Plus de calme, moins de réactions regrettées, des relations apaisées.",
+   action:"Chaque soir, nommez l'émotion la plus forte de la journée, en un mot précis.",
+   appQ:"Quelle émotion est la plus présente maintenant (1 mot) ?"},
+  {id:"est", name:"Esthétique", emoji:"🎨", q:"Qu'est-ce qui est beau et m'attire ?", premium:true,
+   items:[["J'ai pris un moment pour apprécier quelque chose de beau (lumière, musique, lieu, objet…).",0],
+          ["J'ai créé, arrangé ou embelli quelque chose pour le plaisir (cuisine, déco, dessin, tenue…).",0],
+          ["Mes journées se sont enchaînées sans que je remarque ce qui m'entourait.",1],
+          ["J'ai écouté de la musique ou regardé des images sans vraiment y prêter attention.",1]],
+   desc:"Percevoir la beauté et vous en nourrir.",
+   grow:"Plus d'émerveillement, de créativité et un quotidien plus inspirant.",
+   action:"Chaque jour, prenez 30 secondes pour savourer un détail beau autour de vous.",
+   appQ:"Qu'est-ce qui m'éveille un sentiment de beauté ce matin ?"},
+  {id:"mor", name:"Morale", emoji:"⚖️", q:"Quelle est la chose juste à faire ?", premium:false,
+   items:[["Avant d'agir, je me suis demandé si c'était juste pour toutes les personnes concernées.",0],
+          ["J'ai pris la défense de quelqu'un qui était traité injustement.",0],
+          ["J'ai jugé une situation ou une personne en noir ou blanc, sans nuance.",1],
+          ["J'ai laissé passer une petite malhonnêteté parce que ça m'arrangeait.",1]],
+   desc:"Discerner ce qui est juste et agir en conséquence.",
+   grow:"Une intégrité solide et le courage d'agir quand c'est important.",
+   action:"Repérez une petite injustice autour de vous et posez un geste pour la réparer.",
+   appQ:"Quelle est la chose juste à faire ici-et-maintenant (et pourquoi) ?"},
+  {id:"rel", name:"Relationnelle", emoji:"🤝", q:"Comment devrions-nous interagir ?", premium:true,
+   items:[["Pendant une conversation, j'ai reformulé ce que l'autre disait pour vérifier que j'avais bien compris.",0],
+          ["J'ai abordé un sujet délicat avec un proche plutôt que de le laisser traîner.",0],
+          ["J'ai coupé la parole ou préparé ma réponse pendant que l'autre parlait.",1],
+          ["Après un désaccord, j'ai attendu que l'autre fasse le premier pas.",1]],
+   desc:"Écouter, vous exprimer et créer des liens de qualité.",
+   grow:"Moins de conflits, plus de confiance et de proximité.",
+   action:"Une fois par jour, reformulez ce que l'autre vient de dire avant de répondre.",
+   appQ:"À qui offrirai-je une écoute active (silence, reformulation) 3 minutes ?"},
+  {id:"cor", name:"Corporelle", emoji:"🕺", q:"Comment dois-je m'y prendre physiquement ?", premium:true,
+   items:[["J'ai remarqué un signal de mon corps (faim, fatigue, tension) et j'en ai tenu compte.",0],
+          ["J'ai pratiqué une activité physique qui me fait du bien.",0],
+          ["J'ai sacrifié mon sommeil ou mes repas pour faire autre chose.",1],
+          ["Je n'ai remarqué une douleur ou une tension que lorsqu'elle est devenue forte.",1]],
+   desc:"Écouter votre corps et en prendre soin.",
+   grow:"Plus d'énergie, un meilleur sommeil et un stress mieux régulé.",
+   action:"Trois fois par jour, faites un scan rapide de la tête aux pieds : où sont mes tensions ?",
+   appQ:"Comment mon corps se sent-il maintenant (3 mots) ?"},
+  {id:"spi", name:"Spirituelle", emoji:"🌌", q:"Quelle est la question la plus importante ?", premium:true,
+   items:[["J'ai pris un moment de silence, de méditation, de prière ou de contemplation.",0],
+          ["J'ai ressenti un lien avec quelque chose de plus grand que moi (nature, humanité, univers, sacré…).",0],
+          ["J'ai eu le sentiment de vivre en pilote automatique.",1],
+          ["Je me suis demandé à quoi bon ce que je faisais, sans trouver de réponse.",1]],
+   desc:"Vous relier à ce qui donne du sens et à ce qui vous dépasse.",
+   grow:"Plus de sens, de paix intérieure et de repères dans les épreuves.",
+   action:"Offrez-vous deux minutes de silence chaque matin, avant d'ouvrir vos écrans.",
+   appQ:"Qu'est-ce qui me relie à quelque chose de plus grand que moi ?"},
+  {id:"psy", name:"Psycho-sexuelle", emoji:"🫀", q:"Quel est mon rapport au désir ?", premium:true,
+   items:[["J'ai remarqué un désir ou une envie en moi, sans le juger.",0],
+          ["J'ai exprimé une envie ou une limite simplement, sans gêne excessive.",0],
+          ["J'ai ressenti de la honte ou de la culpabilité face à un de mes désirs.",1],
+          ["J'ai étouffé une envie par peur de ce qu'on en penserait.",1]],
+   desc:"Votre rapport au désir, à l'élan de vie et au plaisir.",
+   grow:"Un désir assumé, des limites claires et moins de honte.",
+   action:"Remarquez un désir dans la journée, sans le juger et sans forcément agir.",
+   appQ:"Quels désirs est-ce que je remarque ce matin ?"}
+];
+const N = LINES.length;
+const BY_ID = Object.fromEntries(LINES.map(l => [l.id, l]));
+const SCALE = ["Jamais","Rarement","Parfois","Souvent","Presque toujours"];
+/* Affirmations de contrôle (désirabilité sociale) : elles ne comptent dans aucune ligne.
+   k:"n" = situation vécue par presque tout le monde (répondre « Jamais » est peu plausible)
+   k:"p" = comportement quasi impossible (répondre « Presque toujours » est peu plausible)
+   at = index de la ligne où l'affirmation est glissée */
+const VALIDITY = [
+  {t:"J'ai ressenti de l'agacement envers quelqu'un.", k:"n", at:1},
+  {t:"J'ai remis à plus tard quelque chose que j'aurais dû faire.", k:"n", at:4},
+  {t:"J'ai gardé mon calme dans absolument toutes les situations.", k:"p", at:7},
+  {t:"J'ai parlé de quelqu'un dans son dos, même un peu.", k:"n", at:9}
+];
+const TOTAL_ANSWERS = N*5 + VALIDITY.length;
+const INTEREST = ["Pas du tout","Un peu","Moyennement","Beaucoup","Énormément"];
+
+/* ----- État + sauvegarde locale (tolérante aux erreurs) ----- */
+const KEY = "evolignes-bilan-v2";
+const params = new URLSearchParams(location.search);
+const IN_APP = params.get("src") === "app";
+let state = {answers:{}, interest:{}, val:{}, seed:1, step:0, history:[]};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === "object") state = Object.assign(state, s); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2200); }
+function toTop(){ window.scrollTo(0,0); }
+function answeredCount(){ let c=0; for (const l of LINES){ c += (state.answers[l.id]||[]).filter(Boolean).length + (state.interest[l.id]?1:0); } return c + Object.values(state.val||{}).filter(Boolean).length; }
+function valIndex(step){ return VALIDITY.findIndex(v=>v.at===step); }
+function lineDone(l, step){ const a=state.answers[l.id]||[]; const k=valIndex(step);
+  return [0,1,2,3].every(i=>a[i]) && !!state.interest[l.id] && (k<0 || !!(state.val||{})[k]); }
+function resetQuiz(){ state.answers={}; state.interest={}; state.val={}; state.seed=Math.floor(Math.random()*1e9)+1; state.step=0; state.done=false; save(); }
+/* mélange déterministe (même ordre si on revient sur la page) */
+function seededOrder(n, seed){ let x=seed>>>0||1; const a=[...Array(n).keys()];
+  for(let i=n-1;i>0;i--){ x^=x<<13; x>>>=0; x^=x>>17; x^=x<<5; x>>>=0; const j=x%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ======================= INTRO ======================= */
+function showIntro(){
+  const inProgress = answeredCount() > 0 && !state.done;
+  const hasResult = state.history && state.history.length > 0;
+  app.innerHTML = `
+  <div class="fade">
+    <div class="kicker">Évolignes · Bilan gratuit</div>
+    <h1>Quelles lignes d'intelligence <em class="g">méritent votre attention</em> ?</h1>
+    <p style="margin-top:12px">En 10 minutes, découvrez vos points d'appui, les lignes à cultiver et vos priorités de croissance du moment.</p>
+    <div class="facts">
+      <div class="fact"><span>⏱</span><span>10 à 12 minutes · ${TOTAL_ANSWERS} réponses rapides</span></div>
+      <div class="fact"><span>🗺</span><span>Une carte de vos 11 lignes et 3 priorités concrètes</span></div>
+      <div class="fact"><span>📄</span><span>Votre bilan complet en PDF, à garder</span></div>
+      <div class="fact"><span>🔒</span><span>Vos réponses restent sur votre appareil</span></div>
+    </div>
+    <div class="lines-preview">${LINES.map(l=>`<span class="chip">${l.emoji} ${l.name}</span>`).join("")}</div>
+    <div class="card">
+      <h3>Comment répondre</h3>
+      <p class="small" style="margin-top:6px">Chaque affirmation décrit une situation concrète. Indiquez <b>à quelle fréquence elle vous est arrivée au cours des 4 dernières semaines</b>, en pensant à des moments précis.</p>
+      <p class="small" style="margin-top:8px">Répondez selon ce qui s'est vraiment passé, pas selon ce que vous aimeriez faire. Personne ne voit vos réponses, et un profil contrasté est normal : c'est même ce qui rend le bilan utile.</p>
+    </div>
+    <div style="display:grid;gap:10px;margin-top:20px">
+      ${inProgress ? `<button class="btn btn-primary" id="resume">Reprendre (ligne ${Math.min(state.step+1,N)} sur ${N})</button>
+                      <button class="btn btn-ghost" id="restart">Recommencer à zéro</button>`
+                   : `<button class="btn btn-primary" id="start">Commencer mon bilan</button>`}
+      ${hasResult && !inProgress ? `<button class="btn btn-ghost" id="last">Voir mes derniers résultats</button>` : ""}
+    </div>
+    ${footerHtml()}
+  </div>`;
+  const on=(id,fn)=>{const e=document.getElementById(id); if(e) e.onclick=fn;};
+  on("start", ()=>{ resetQuiz(); showQuiz(); });
+  on("resume", ()=>showQuiz());
+  on("restart", ()=>{ resetQuiz(); showQuiz(); });
+  on("last", ()=>showResults());
+  toTop();
+}
+
+/* ======================= QUESTIONS ======================= */
+function showQuiz(){
+  const step = Math.max(0, Math.min(state.step||0, N-1));
+  const l = LINES[step];
+  const a = state.answers[l.id] || (state.answers[l.id] = [0,0,0,0]);
+  state.val = state.val || {};
+  const vk = valIndex(step);
+  // affirmations de l'écran : 4 de la ligne (+ 1 de contrôle), dans un ordre mélangé
+  const entries = l.items.map((it,i)=>({key:"i"+i, text:it[0]}));
+  if (vk>=0) entries.push({key:"v"+vk, text:VALIDITY[vk].t});
+  const order = seededOrder(entries.length, (state.seed||1) + step*7919);
+  const getV = key => key[0]==="i" ? a[+key.slice(1)] : state.val[+key.slice(1)];
+  const setV = (key,v) => { if (key[0]==="i") a[+key.slice(1)]=v; else state.val[+key.slice(1)]=v; };
+  const remainingMin = Math.max(1, Math.round((TOTAL_ANSWERS - answeredCount()) * 11 / 60));
+  app.innerHTML = `
+  <div class="progress">
+    <div class="bar"><i style="width:${(step/N)*100}%"></i></div>
+    <div class="meta"><span>Ligne ${step+1} sur ${N}</span><span>≈ ${remainingMin} min restantes</span></div>
+  </div>
+  <div class="card fade" style="margin-top:6px">
+    <div class="line-head">
+      <div class="line-emoji" aria-hidden="true">${l.emoji}</div>
+      <div><h2>${esc(l.name)}</h2><div class="line-q">« ${esc(l.q)} »</div></div>
+    </div>
+  </div>
+  <div class="card" id="items">
+    <p class="small muted" style="margin-bottom:4px">Au cours des <b>4 dernières semaines</b>, à quelle fréquence…</p>
+    ${order.map(ix=>{ const e=entries[ix], cur=getV(e.key);
+      return `<div class="item" data-key="${e.key}">
+        <p>${esc(e.text)}</p>
+        <div class="scale" role="radiogroup" aria-label="${esc(e.text)}">
+          ${[1,2,3,4,5].map(v=>`<button class="dot ${cur===v?"on":""}" data-key="${e.key}" data-v="${v}" role="radio" aria-checked="${cur===v}" aria-label="${SCALE[v-1]}"></button>`).join("")}
+        </div>
+        <div class="ends"><span>Jamais</span><span>Parfois</span><span>Presque toujours</span></div>
+      </div>`; }).join("")}
+    <div class="interest" id="interest">
+      <h3>Avez-vous envie de développer la ligne ${esc(l.name)} en ce moment ?</h3>
+      <div class="pills" role="radiogroup" aria-label="Envie de développer cette ligne">
+        ${INTEREST.map((t,k)=>`<button class="pill ${state.interest[l.id]===k+1?"on":""}" data-k="${k+1}" role="radio" aria-checked="${state.interest[l.id]===k+1}">${t}</button>`).join("")}
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn btn-ghost" id="prev">Retour</button>
+    <button class="btn btn-primary" id="next">${step===N-1?"Voir mes résultats":"Ligne suivante"}</button>
+  </div>
+  <div class="hint" id="hint"></div>`;
+
+  const refresh = () => {
+    const missing = entries.filter(e=>!getV(e.key)).length + (state.interest[l.id]?0:1);
+    document.getElementById("next").disabled = missing>0;
+    document.getElementById("hint").textContent = missing>0 ? `Encore ${missing} réponse${missing>1?"s":""} sur cette ligne` : "";
+  };
+  const goToNextUnanswered = (fromEl) => {
+    const items=[...document.querySelectorAll(".item")];
+    const next = items.find(el => !getV(el.dataset.key)) || (!state.interest[l.id] ? document.getElementById("interest") : document.getElementById("next"));
+    if (next && next!==fromEl) next.scrollIntoView({behavior:"smooth", block:"center"});
+  };
+  app.querySelectorAll(".dot").forEach(b => b.onclick = () => {
+    const key=b.dataset.key, v=+b.dataset.v; setV(key,v); save();
+    b.parentElement.querySelectorAll(".dot").forEach(d=>{ const on=+d.dataset.v===v; d.classList.toggle("on",on); d.setAttribute("aria-checked",on); });
+    refresh(); setTimeout(()=>goToNextUnanswered(b.closest(".item")), 160);
+  });
+  app.querySelectorAll(".pill").forEach(b => b.onclick = () => {
+    state.interest[l.id]=+b.dataset.k; save();
+    app.querySelectorAll(".pill").forEach(p=>{ const on=p===b; p.classList.toggle("on",on); p.setAttribute("aria-checked",on); });
+    refresh(); setTimeout(()=>goToNextUnanswered(document.getElementById("interest")), 160);
+  });
+  document.getElementById("prev").onclick = () => { if (step===0) showIntro(); else { state.step=step-1; save(); showQuiz(); } };
+  document.getElementById("next").onclick = () => {
+    if (!lineDone(l, step)) return;
+    if (step < N-1) { state.step=step+1; save(); showQuiz(); }
+    else finish();
+  };
+  refresh(); toTop();
+}
+
+/* ======================= CALCUL ======================= */
+function computeScores(){
+  const scores={}, interest={};
+  for (const l of LINES){
+    const a = state.answers[l.id]||[];
+    const vals = l.items.map((it,i)=> it[1] ? 6-(a[i]||3) : (a[i]||3));
+    const mean = vals.reduce((x,y)=>x+y,0)/vals.length;
+    scores[l.id] = Math.round((mean-1)/4*100);
+    interest[l.id] = state.interest[l.id]||3;
+  }
+  return {date:new Date().toISOString(), scores, interest, rel:reliability()};
+}
+/* Fiabilité : désirabilité sociale, tendance à acquiescer, réponses identiques */
+function reliability(){
+  const raw = []; LINES.forEach(l => (state.answers[l.id]||[]).forEach(v => v && raw.push(v)));
+  let sd = 0;
+  VALIDITY.forEach((it,k) => { const v=(state.val||{})[k]||3;
+    sd += it.k==="n" ? (v===1?2 : v===2?1 : 0) : (v===5?2 : v===4?1 : 0); });
+  const acq = raw.length ? raw.reduce((x,y)=>x+y,0)/raw.length : 3;
+  const counts = [1,2,3,4,5].map(v=>raw.filter(x=>x===v).length);
+  const same = raw.length ? Math.max(...counts)/raw.length : 0;
+  const notes = [];
+  if (sd>=5) notes.push("Vous avez répondu « jamais » à des situations que presque tout le monde vit (agacement, procrastination…). Vous avez peut-être tendance à vous présenter sous votre meilleur jour : vos scores sont sans doute un peu surestimés. Fiez-vous surtout à l'ordre de vos lignes.");
+  else if (sd>=3) notes.push("Quelques réponses semblent un peu flatteuses. Vos scores sont peut-être légèrement surestimés : l'ordre de vos lignes reste le plus parlant.");
+  if (acq>=3.9) notes.push("Vous avez souvent choisi « souvent » ou « presque toujours », même pour des situations opposées. Les écarts entre vos lignes sont plus parlants que les scores eux-mêmes.");
+  else if (acq<=2.1) notes.push("Vous avez souvent choisi « jamais » ou « rarement », même pour des situations opposées. Les écarts entre vos lignes sont plus parlants que les scores eux-mêmes.");
+  if (same>=0.7) notes.push("Beaucoup de réponses identiques : le bilan risque d'être peu précis. Vous pouvez le refaire en pensant à des situations concrètes.");
+  const level = (sd>=5 || same>=0.7) ? "À prendre avec prudence" : (notes.length ? "Correcte, à nuancer" : "Bonne");
+  if (!notes.length) notes.push("Vos réponses sont nuancées et cohérentes : ce bilan donne une image fiable de la façon dont vous vous percevez.");
+  return {level, sd, acq:Math.round(acq*100)/100, same:Math.round(same*100), notes};
+}
+function finish(){
+  const r = computeScores();
+  state.history = (state.history||[]).concat([r]).slice(-6);
+  state.done = true; state.step = 0; save();
+  showResults();
+}
+function level(s){ return s>=85?"Point fort" : s>=65?"Solide" : s>=40?"En développement" : "À cultiver"; }
+function analyse(r){
+  const ids = LINES.map(l=>l.id), s=r.scores, it=r.interest;
+  const byScoreDesc = [...ids].sort((a,b)=> s[b]-s[a] || it[b]-it[a]);
+  const byScoreAsc  = [...ids].sort((a,b)=> s[a]-s[b] || it[b]-it[a]);
+  const prioVal = id => (100-s[id]) * (0.4 + 0.6*(it[id]-1)/4);
+  const prio = [...ids].sort((a,b)=> prioVal(b)-prioVal(a) || s[a]-s[b]).slice(0,3);
+  const strengths = byScoreDesc.slice(0,3);
+  const watch = byScoreAsc.filter(id=>!strengths.includes(id)).slice(0,3);
+  const insights = [];
+  const nm = id => BY_ID[id].name;
+  if (s.cog>=65 && Math.min(s.emo,s.rel)<=50) insights.push(["La tête devant, le cœur à rattraper",
+    "Vous comprenez vite et bien, mais vos ressentis ou vos relations suivent moins. C'est un profil très courant : vos savoirs prendront toute leur force quand vous saurez aussi les ressentir et les partager."]);
+  if (s.rel>=65 && s.bes<=50) insights.push(["Les autres d'abord… et vous ?",
+    "Vous savez créer du lien, mais vos propres besoins passent souvent après. À la longue, ce déséquilibre fatigue et nourrit la frustration."]);
+  if (s.mor>=65 && s.rel<=50) insights.push(["Des convictions fortes, un lien à soigner",
+    "Vous savez ce qui est juste. Le défi : le porter dans la relation, avec souplesse, pour que votre parole soit entendue."]);
+  if (Math.max(s.cog,s.val,s.ide)>=65 && s.cor<=45) insights.push(["Un mental vif, un corps oublié",
+    "Votre corps est une source d'information précieuse. Mieux l'écouter soutient votre énergie et aide à réguler vos émotions."]);
+  if (s.emo<=45 && s.psy<=45) insights.push(["Des élans à apprivoiser",
+    "Émotions et désirs semblent difficiles à accueillir pour l'instant. Les nommer sans jugement est souvent le premier pas, et il change beaucoup de choses."]);
+  const hi=byScoreDesc[0], lo=byScoreAsc[0], spread=s[hi]-s[lo];
+  if (spread>=45) insights.push(["Un profil contrasté",
+    `${spread} points séparent votre ligne la plus forte (${nm(hi)}) de la plus en retrait (${nm(lo)}). C'est normal : chaque ligne évolue à son propre rythme. Mais la ligne la plus en retrait peut freiner les autres.`]);
+  else if (spread<=20) insights.push(["Un profil équilibré",
+    "Vos lignes avancent ensemble. Pour progresser, concentrez-vous sur une ou deux lignes qui vous attirent vraiment."]);
+  return {strengths, watch, prio, insights:insights.slice(0,2)};
+}
+
+/* ======================= RÉSULTATS ======================= */
+function radarSvg(scores, prev){
+  const W=380, C=190, R=120, n=N;
+  const ang = i => (-90 + i*360/n) * Math.PI/180;
+  const pt = (i,r) => [C + r*Math.cos(ang(i)), C + r*Math.sin(ang(i))];
+  const poly = vals => vals.map((v,i)=>pt(i, R*v/100).map(x=>x.toFixed(1)).join(",")).join(" ");
+  let g = "";
+  [25,50,75,100].forEach(p => g += `<polygon points="${poly(Array(n).fill(p))}" fill="none" stroke="#2A3142" stroke-width="1"/>`);
+  for (let i=0;i<n;i++){ const [x,y]=pt(i,R); g += `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2A3142"/>`; }
+  const cur = LINES.map(l=>scores[l.id]);
+  if (prev) g += `<polygon points="${poly(LINES.map(l=>prev[l.id]??0))}" fill="none" stroke="#8D9AB4" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  g += `<polygon points="${poly(cur)}" fill="url(#rg)" fill-opacity=".35" stroke="#5BB8F5" stroke-width="2.2" stroke-linejoin="round"/>`;
+  cur.forEach((v,i)=>{ const [x,y]=pt(i,R*v/100); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#5BB8F5"/>`; });
+  LINES.forEach((l,i)=>{ const [x,y]=pt(i,R+30);
+    g += `<text x="${x.toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="17">${l.emoji}</text>
+          <text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#C4C9D4" font-family="Poppins,system-ui,sans-serif">${scores[l.id]}</text>`; });
+  return `<svg class="radar" viewBox="0 0 ${W} ${W}" role="img" aria-label="Carte de vos 11 lignes d'intelligence">
+    <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FD389"/><stop offset="1" stop-color="#2BB7C4"/></linearGradient></defs>${g}</svg>`;
+}
+function stars(n){ return "●".repeat(n) + "○".repeat(5-n); }
+function showResults(){
+  const hist = state.history||[];
+  if (!hist.length) return showIntro();
+  const r = hist[hist.length-1], prevR = hist.length>1 ? hist[hist.length-2] : null;
+  const an = analyse(r);
+  const p1 = BY_ID[an.prio[0]];
+  const date = new Date(r.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const rel = r.rel || {level:"Bonne", notes:[]};
+
+  const prioCard = (id,k) => { const l=BY_ID[id], s=r.scores[id];
+    return `<div class="card prio">
+      <span class="rank">Priorité ${k+1}</span>
+      <div class="line-head"><div class="line-emoji" aria-hidden="true">${l.emoji}</div>
+        <div><h2>${esc(l.name)}</h2><div class="line-q">« ${esc(l.q)} »</div></div></div>
+      <div class="kv"><span class="tag">${s}/100 · ${level(s)}</span><span class="tag">Envie : ${INTEREST[r.interest[id]-1].toLowerCase()}</span></div>
+      <p class="small">${esc(l.desc)}</p>
+      <div class="blk"><h4>Ce qui change quand elle grandit</h4><p>${esc(l.grow)}</p></div>
+      <div class="blk"><h4>Votre défi de la semaine</h4><p>${esc(l.action)}</p></div>
+      <div class="blk q"><h4>Une question Évolignes pour commencer</h4><p>« ${esc(l.appQ)} »</p></div>
+      <div class="app-tip">📲 Dans Évolignes, ${l.premium ? `activez la ligne <b>${esc(l.name)}</b> dans « Mes lignes » (incluse dans la version complète)` : `gardez la ligne <b>${esc(l.name)}</b> active dans « Mes lignes »`} et passez-la en <b>Fréquent</b> pour la travailler chaque semaine.</div>
+    </div>`; };
+
+  const mini = arr => arr.map(id=>`<div class="mini"><span>${BY_ID[id].emoji} ${esc(BY_ID[id].name)}</span><b>${r.scores[id]}</b></div>`).join("");
+  const sorted = [...LINES].sort((a,b)=>r.scores[b.id]-r.scores[a.id]);
+
+  app.innerHTML = `
+  <div class="fade">
+    <div class="kicker">Votre bilan · ${date}</div>
+    <h1>Votre carte des <em class="g">11 lignes</em></h1>
+    <p style="margin-top:10px">Plus une pointe est éloignée du centre, plus cette ligne est développée selon vos réponses.</p>
+
+    <div class="card">
+      <div class="radar-wrap">${radarSvg(r.scores, prevR && prevR.scores)}</div>
+      <div class="legend"><span><i style="background:#5BB8F5"></i>Aujourd'hui</span>${prevR?`<span><i style="background:none;border:1.5px dashed #8D9AB4"></i>Bilan précédent</span>`:""}</div>
+    </div>
+
+    <div class="tops">
+      <div class="card"><h3>💪 Points d'appui</h3>${mini(an.strengths)}</div>
+      <div class="card"><h3>🔍 À surveiller</h3>${mini(an.watch)}</div>
+    </div>
+
+    <div class="card"><h3>🎯 Fiabilité de vos réponses : ${esc(rel.level.toLowerCase())}</h3>${rel.notes.map(n=>`<p class="small" style="margin-top:6px">${esc(n)}</p>`).join("")}</div>
+
+    ${an.insights.length ? `<div class="card"><h3 style="margin-bottom:10px">Ce que révèle votre profil</h3>${an.insights.map(([t,x])=>`<div class="insight"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div>` : ""}
+
+    <h2 style="margin-top:30px">Vos 3 priorités de croissance</h2>
+    <p class="small" style="margin-top:6px">Les lignes où vous avez à la fois <b>de la marge de progression</b> et <b>l'envie d'avancer</b>. C'est là que vos efforts auront le plus d'effet.</p>
+    ${prioCard(an.prio[0],0)}
+    <a class="mid-cta" href="#cta"><span style="font-size:22px">💬</span><span>Votre priorité n°1 est la ligne <b>${esc(p1.name)}</b>. C'est exactement le type de sujet qu'on peut explorer ensemble en <b>30 minutes offertes</b>.</span></a>
+    ${prioCard(an.prio[1],1)}
+    ${prioCard(an.prio[2],2)}
+
+    <details class="card">
+      <summary>Le détail de vos 11 lignes</summary>
+      <div class="bars" style="margin-top:12px">
+        ${sorted.map(l=>{ const s=r.scores[l.id]; const d = prevR ? s - (prevR.scores[l.id]??s) : null;
+          return `<div class="b"><div class="b-top"><span class="n">${l.emoji} ${esc(l.name)}</span><span class="s">${s}${d?`<span class="delta ${d>0?"up":"down"}">${d>0?"+":""}${d}</span>`:""}</span></div>
+            <div class="track"><i style="width:${Math.max(s,3)}%"></i></div>
+            <div class="b-meta"><span>${level(s)}</span><span>Envie <span class="stars">${stars(r.interest[l.id])}</span></span></div></div>`; }).join("")}
+      </div>
+    </details>
+
+    <section class="card pdf" id="pdf"></section>
+
+    <section class="card cta" id="cta">
+      <div class="kicker">Aller plus loin</div>
+      <h2>Faites le point sur votre ligne ${esc(p1.name)} avec Matthieu</h2>
+      <p style="margin-top:10px;font-size:14.5px">Ce questionnaire montre comment vous vous percevez aujourd'hui. Un <b style="color:var(--text)">bilan de maturité</b> va plus loin : on regarde ensemble où vous en êtes vraiment sur les lignes qui comptent pour vous, et ce qui vous freine.</p>
+      <ul>
+        <li>Situer où vous en êtes sur vos lignes prioritaires</li>
+        <li>Comprendre ce qui vous bloque, et pourquoi</li>
+        <li>Repartir avec des prochaines étapes concrètes, adaptées à vous</li>
+      </ul>
+      <span class="offer">30 minutes offertes · en visio · sans engagement</span>
+      <a class="btn btn-primary" id="book" href="${CONFIG.bookingUrl}">Réserver mes 30 minutes offertes</a>
+      <p class="fine" style="text-align:center">Ensuite, si vous le souhaitez : séance de 60 min à 60 €, sans forfait.</p>
+      <div class="person">
+        <img class="avatar" src="${CONFIG.photo}" alt="Matthieu Carrot" onerror="this.outerHTML='<div class=&quot;avatar&quot;>MC</div>'">
+        <div><b>Matthieu Carrot</b><div class="small muted">Accompagnement intégral et CNV · créateur d'Évolignes</div></div>
+      </div>
+      <p class="quote">« Je peux témoigner également qu'il revêt de fortes compétences tout aussi bien théoriques qu'analytiques. »<span>Xavier, psychologue et psychothérapeute</span></p>
+      <p class="fine">Accompagnement de développement personnel, pas une psychothérapie. <a href="${CONFIG.infoUrl}">En savoir plus</a></p>
+    </section>
+
+    ${IN_APP ? "" : `<div class="card"><h3>📲 Une question par jour pour progresser</h3>
+      <p class="small" style="margin-top:6px">Évolignes vous propose chaque matin une question courte sur les lignes que vous choisissez.</p>
+      <div class="stores"><a href="${CONFIG.appStore}">App Store</a><a href="${CONFIG.playStore}">Google Play</a></div></div>`}
+
+    <button class="btn btn-ghost" id="redo" style="margin-top:18px">Refaire le bilan</button>
+    <p class="fine" style="text-align:center">Refaites-le dans un mois pour voir votre évolution.</p>
+    ${footerHtml()}
+  </div>`;
+
+  document.getElementById("redo").onclick = () => { resetQuiz(); showQuiz(); };
+  renderPdfCard(r, an, state.email ? "ready" : "start");
+  loadJsPDF().catch(()=>{});
+  document.querySelector('.mid-cta').onclick = e => { e.preventDefault(); document.getElementById("cta").scrollIntoView({behavior:"smooth"}); };
+  toTop();
+}
+
+/* ======================= PDF + E-MAIL ======================= */
+let _jspdfPromise = null;
+function loadJsPDF(){
+  if (window.jspdf) return Promise.resolve(window.jspdf);
+  if (_jspdfPromise) return _jspdfPromise;
+  _jspdfPromise = new Promise((resolve, reject) => {
+    const urls = CONFIG.jspdf.slice();
+    const tryNext = () => {
+      const u = urls.shift(); if (!u) { _jspdfPromise = null; return reject(new Error("jspdf")); }
+      const sc = document.createElement("script"); sc.src = u; sc.async = true;
+      sc.onload = () => window.jspdf ? resolve(window.jspdf) : tryNext();
+      sc.onerror = () => { sc.remove(); tryNext(); };
+      document.head.appendChild(sc);
+    };
+    tryNext();
+  });
+  return _jspdfPromise;
+}
+function sendLead(email, optin, r, an){
+  const d = new Date(r.date).toLocaleDateString("fr-FR");
+  const body = {
+    _subject: "Nouveau bilan Évolignes : " + email,
+    _template: "table", _captcha: "false",
+    email: email,
+    "Accepte d'être recontacté(e)": optin ? "Oui" : "Non",
+    "Provenance": IN_APP ? "Application Évolignes" : "Site web",
+    "Date du bilan": d,
+    "Priorités": an.prio.map(id=>BY_ID[id].name).join(", "),
+    "Points d'appui": an.strengths.map(id=>`${BY_ID[id].name} (${r.scores[id]})`).join(", "),
+    "Résultats": LINES.map(l=>`${l.name} ${r.scores[l.id]}/100 · envie ${r.interest[l.id]}/5`).join(" | "),
+    "Fiabilité des réponses": r.rel ? `${r.rel.level} (désirabilité ${r.rel.sd}/8, acquiescement ${r.rel.acq}/5, réponses identiques ${r.rel.same} %)` : "-"
+  };
+  try {
+    return fetch(CONFIG.formEndpoint, {method:"POST", keepalive:true,
+      headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(body)})
+      .then(res=>res.ok).catch(()=>false);
+  } catch(e){ return Promise.resolve(false); }
+}
+/* Encart PDF en 3 temps : bouton -> formulaire e-mail -> téléchargement */
+function renderPdfCard(r, an, mode){
+  const box = document.getElementById("pdf"); if (!box) return;
+  const intro = `<h3>📄 Votre bilan complet en PDF</h3>
+    <p class="small" style="margin-top:6px">Votre carte des 11 lignes, vos 3 priorités et vos défis de la semaine, à garder et à comparer dans quelques mois.</p>`;
+  if (mode === "start") {
+    box.innerHTML = intro + `<button class="btn btn-primary" id="pdfOpen" style="margin-top:14px">Recevoir le PDF de mon bilan</button>`;
+    document.getElementById("pdfOpen").onclick = () => { renderPdfCard(r, an, "form"); const i=document.getElementById("pdfEmail"); if (i) i.focus(); };
+    return;
+  }
+  if (mode === "form") {
+    box.innerHTML = intro + `
+      <form id="pdfForm" novalidate>
+        <input type="email" id="pdfEmail" placeholder="Votre adresse e-mail" autocomplete="email" inputmode="email" aria-label="Votre adresse e-mail" required>
+        <input type="text" name="_honey" id="pdfHoney" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" id="pdfOptin"><span>J'accepte que Matthieu Carrot me recontacte au sujet de mon bilan (facultatif).</span></label>
+        <button class="btn btn-primary" type="submit">Valider mon e-mail</button>
+        <p class="err" id="pdfErr"></p>
+        <p class="fine">Votre e-mail et vos résultats sont transmis à Matthieu Carrot (Intégral Software) pour vous envoyer votre bilan. Ils ne sont ni vendus ni partagés. <a href="${CONFIG.privacyUrl}">Confidentialité</a></p>
+      </form>`;
+    document.getElementById("pdfForm").onsubmit = (e) => {
+      e.preventDefault();
+      const err = document.getElementById("pdfErr");
+      const email = document.getElementById("pdfEmail").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Merci d'indiquer une adresse e-mail valide."; return; }
+      if (document.getElementById("pdfHoney").value) return; // robot
+      const optin = document.getElementById("pdfOptin").checked;
+      state.email = email; state.optin = optin; save();
+      sendLead(email, optin, r, an);
+      renderPdfCard(r, an, "ready");
+      document.getElementById("pdf").scrollIntoView({behavior:"smooth", block:"center"});
+    };
+    return;
+  }
+  // mode "ready"
+  box.innerHTML = intro + `
+    <p class="small" style="margin-top:12px;color:var(--green)">✓ Adresse enregistrée : ${esc(state.email)}</p>
+    <button class="btn btn-primary" id="pdfDl" style="margin-top:12px">Télécharger mon bilan PDF</button>
+    <p class="err" id="pdfErr"></p>
+    <p class="fine" style="text-align:center"><a href="#" id="pdfChange">Utiliser une autre adresse</a></p>`;
+  const btn = document.getElementById("pdfDl"), err = document.getElementById("pdfErr");
+  btn.onclick = async () => {
+    err.textContent = ""; btn.disabled = true; btn.textContent = "Préparation du PDF…";
+    try { await loadJsPDF(); makePdf(r, an, state.email); toast("Votre bilan PDF est prêt"); }
+    catch(e){ err.textContent = "Le PDF n'a pas pu être créé. Vérifiez votre connexion internet et réessayez."; }
+    btn.disabled = false; btn.textContent = "Télécharger mon bilan PDF";
+  };
+  document.getElementById("pdfChange").onclick = (e) => { e.preventDefault(); delete state.email; save(); renderPdfCard(r, an, "form"); };
+}
+function pdfText(s){
+  return String(s).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/œ/g,"oe").replace(/Œ/g,"OE")
+    .replace(/…/g,"...").replace(/[–—]/g,"-").replace(/≈/g,"~").replace(/\u202F/g," ").replace(/[^\x00-\xFF]/g,"").trim();
+}
+function radarPng(scores){
+  const S=1000, C=S/2, R=300, n=N, cv=document.createElement("canvas"); cv.width=S; cv.height=S;
+  const x=cv.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,S,S);
+  const ang=i=>(-90+i*360/n)*Math.PI/180, pt=(i,r)=>[C+r*Math.cos(ang(i)), C+r*Math.sin(ang(i))];
+  x.strokeStyle="#D5DAE3"; x.lineWidth=2;
+  [25,50,75,100].forEach(p=>{ x.beginPath(); for(let i=0;i<n;i++){const [a,b]=pt(i,R*p/100); i?x.lineTo(a,b):x.moveTo(a,b);} x.closePath(); x.stroke(); });
+  for(let i=0;i<n;i++){ const [a,b]=pt(i,R); x.beginPath(); x.moveTo(C,C); x.lineTo(a,b); x.stroke(); }
+  x.beginPath(); LINES.forEach((l,i)=>{ const [a,b]=pt(i,R*scores[l.id]/100); i?x.lineTo(a,b):x.moveTo(a,b); }); x.closePath();
+  x.fillStyle="rgba(43,183,196,.28)"; x.fill(); x.strokeStyle="#2B8FD0"; x.lineWidth=5; x.lineJoin="round"; x.stroke();
+  LINES.forEach((l,i)=>{ const [a,b]=pt(i,R*scores[l.id]/100); x.beginPath(); x.arc(a,b,8,0,7); x.fillStyle="#2B8FD0"; x.fill(); });
+  x.textBaseline="middle";
+  LINES.forEach((l,i)=>{ const [a,b]=pt(i,R+44); const c=Math.cos(ang(i));
+    x.textAlign = Math.abs(c)<.2 ? "center" : (c>0 ? "left" : "right");
+    x.fillStyle="#141735"; x.font="600 30px Poppins, Helvetica, Arial, sans-serif"; x.fillText(l.name, a, b-14);
+    x.fillStyle="#4C83B8"; x.font="500 28px Poppins, Helvetica, Arial, sans-serif"; x.fillText(String(scores[l.id]), a, b+20); });
+  return cv.toDataURL("image/jpeg", 0.88);
+}
+function makePdf(r, an, email){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm", format:"a4"});
+  const W=210, H=297, M=16, CW=W-2*M, NAVY=[20,23,53], BLUE=[76,131,184], GREY=[110,118,134], LIGHT=[238,241,246];
+  const T = s => pdfText(s);
+  let y = 0;
+  const footer = () => {
+    doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(...GREY);
+    doc.text(T("Outil de réflexion, pas un test psychologique validé ni un diagnostic. Évolignes · integralsoftware.fr"), M, H-8);
+    doc.text(String(doc.internal.getNumberOfPages()), W-M, H-8, {align:"right"});
+  };
+  const ensure = h => { if (y + h > H-18) { footer(); doc.addPage(); y = 18; } };
+  const para = (s, size=10, color=NAVY, style="normal", lh=1.45) => {
+    doc.setFont("helvetica", style); doc.setFontSize(size);
+    const lines = doc.splitTextToSize(T(s), CW); const h = lines.length*size*0.3528*lh;
+    ensure(h);
+    doc.setFont("helvetica", style); doc.setFontSize(size); doc.setTextColor(...color);
+    doc.text(lines, M, y + size*0.3528, {lineHeightFactor:lh}); y += h;
+  };
+  const title = (s) => { ensure(14); y += 4; doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(...NAVY); doc.text(T(s), M, y+5); y += 9; };
+
+  // En-tête
+  doc.setFillColor(14,18,26); doc.rect(0,0,W,38,"F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(20); doc.text(T("Votre bilan Évolignes"), M, 17);
+  doc.setFont("helvetica","normal"); doc.setFontSize(10.5); doc.setTextColor(196,201,212);
+  doc.text(T("Vos 11 lignes d'intelligence"), M, 25);
+  doc.text(T(new Date(r.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}) + (email ? "  ·  " + email : "")), M, 31.5);
+  y = 46;
+
+  // Radar + points d'appui / à surveiller
+  doc.addImage(radarPng(r.scores), "JPEG", M-4, y-2, 100, 100);
+  const col = M+102; let yy = y+6;
+  const list = (head, ids) => { doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.setTextColor(...NAVY); doc.text(T(head), col, yy); yy += 6;
+    doc.setFont("helvetica","normal"); doc.setFontSize(10);
+    ids.forEach(id=>{ doc.setTextColor(...NAVY); doc.text(T(BY_ID[id].name), col, yy); doc.setTextColor(...BLUE); doc.text(String(r.scores[id]), W-M, yy, {align:"right"}); yy += 5.5; }); yy += 5; };
+  list("Points d'appui", an.strengths); list("À surveiller", an.watch); list("Vos priorités", an.prio);
+  y += 102;
+
+  // Tableau des 11 lignes
+  title("Le détail de vos 11 lignes");
+  const sorted = [...LINES].sort((a,b)=>r.scores[b.id]-r.scores[a.id]);
+  sorted.forEach(l => { ensure(8); const s=r.scores[l.id];
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(...NAVY); doc.text(T(l.name), M, y+4);
+    doc.setFillColor(...LIGHT); doc.roundedRect(M+42, y+1, 70, 4, 2, 2, "F");
+    doc.setFillColor(...BLUE); doc.roundedRect(M+42, y+1, Math.max(4, 70*s/100), 4, 2, 2, "F");
+    doc.setFont("helvetica","bold"); doc.text(String(s), M+117, y+4);
+    doc.setFont("helvetica","normal"); doc.setTextColor(...GREY); doc.setFontSize(9);
+    doc.text(T(level(s)), M+127, y+4); doc.text(T("envie " + r.interest[l.id] + "/5"), W-M, y+4, {align:"right"});
+    y += 7.5; });
+
+  // Analyse
+  if (an.insights.length){ title("Ce que révèle votre profil");
+    an.insights.forEach(([t,x])=>{ ensure(20); para(t, 11, NAVY, "bold"); y += 1; para(x, 10, [60,66,80]); y += 3; }); }
+
+  // Fiabilité
+  if (r.rel){ title("Fiabilité de vos réponses : " + r.rel.level.toLowerCase()); r.rel.notes.forEach(n=>{ para(n, 9.5, [60,66,80]); y += 1.5; }); }
+
+  // Priorités
+  title("Vos 3 priorités de croissance");
+  para("Les lignes où vous avez à la fois de la marge de progression et l'envie d'avancer.", 9.5, GREY); y += 2;
+  an.prio.forEach((id,k)=>{ const l=BY_ID[id], s=r.scores[id];
+    ensure(52);
+    doc.setDrawColor(...BLUE); doc.setLineWidth(0.6); doc.line(M, y, M, y+6);
+    doc.setFont("helvetica","bold"); doc.setFontSize(12.5); doc.setTextColor(...NAVY); doc.text(T(`${k+1}. ${l.name}`), M+3, y+4.5);
+    doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(...GREY);
+    doc.text(T(`${s}/100 · ${level(s)} · envie ${r.interest[id]}/5`), W-M, y+4.5, {align:"right"}); y += 9;
+    para(`« ${l.q} » ${l.desc}`, 10, [60,66,80]); y += 1.5;
+    para("Ce qui change quand elle grandit : " + l.grow, 10); y += 1;
+    para("Votre défi de la semaine : " + l.action, 10, NAVY, "bold"); y += 1;
+    para("Question Évolignes : « " + l.appQ + " »", 10, [60,66,80], "italic"); y += 6; });
+
+  // Aller plus loin
+  ensure(46); y += 2;
+  doc.setFillColor(234,243,251); doc.roundedRect(M, y, CW, 42, 3, 3, "F");
+  doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.setTextColor(...NAVY);
+  doc.text(T(`Aller plus loin sur votre ligne ${BY_ID[an.prio[0]].name}`), M+6, y+9);
+  doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(60,66,80);
+  doc.text(doc.splitTextToSize(T("Un bilan de maturité avec Matthieu Carrot situe où vous en êtes vraiment sur vos lignes prioritaires, ce qui vous freine, et par quoi commencer. Les 30 premières minutes sont offertes, en visio, sans engagement."), CW-12), M+6, y+16, {lineHeightFactor:1.4});
+  doc.setFont("helvetica","bold"); doc.setTextColor(...BLUE); doc.setFontSize(11);
+  doc.textWithLink(T("Réserver mes 30 minutes offertes : integralsoftware.fr/rendez-vous"), M+6, y+36, {url: CONFIG.bookingUrl.replace("utm_medium=bilan","utm_medium=pdf")});
+  y += 48;
+  footer();
+  const fname = "Bilan-Evolignes-" + new Date(r.date).toISOString().slice(0,10) + ".pdf";
+  doc.save(fname);
+}
+
+function footerHtml(){
+  return `<footer>
+    <span>Ce questionnaire est un outil de réflexion, pas un test psychologique validé ni un diagnostic. Il reflète la façon dont vous vous percevez aujourd'hui.</span>
+    <span>Vos réponses restent sur votre appareil. Rien n'est envoyé, sauf si vous demandez le PDF ou envoyez vos résultats par e-mail. <a href="${CONFIG.privacyUrl}">Confidentialité</a></span>
+    <span>Si vous traversez une période très difficile, le <a href="tel:3114">3114</a> répond 24 h/24, gratuitement.</span>
+  </footer>`;
+}
+
+/* ----- Démarrage ----- */
+if (state.done && state.history && state.history.length && params.get("view") !== "intro") showResults();
+else showIntro();
+</script>
+</body>
+</html>
