@@ -7,8 +7,14 @@
 <meta name="description" content="En 10 minutes, découvrez vos points d'appui, les lignes d'intelligence à cultiver et vos priorités de croissance du moment.">
 <meta name="theme-color" content="#141735">
 <link rel="canonical" href="https://integralsoftware.fr/bilan-lignes.html">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
+<link rel="alternate" hreflang="fr" href="https://integralsoftware.fr/bilan-lignes.html" data-path="bilan-lignes.html">
+<link rel="alternate" hreflang="en" href="https://integralsoftware.fr/en/lines-assessment.html" data-path="en/lines-assessment.html">
+<link rel="alternate" hreflang="x-default" href="https://integralsoftware.fr/en/lines-assessment.html">
+<script src="assets/lang.js?v=3"></script>
 <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(new URLSearchParams(location.search).get("src")==="app")document.documentElement.classList.add("in-app");</script>
 <style>
@@ -464,6 +470,11 @@ function reliability(){
   const acq = raw.length ? raw.reduce((x,y)=>x+y,0)/raw.length : 3;
   const counts = [1,2,3,4,5].map(v=>raw.filter(x=>x===v).length);
   const same = raw.length ? Math.max(...counts)/raw.length : 0;
+  const t = relTexts(sd, acq, same);
+  return {level:t.level, sd, acq:Math.round(acq*100)/100, same:Math.round(same*100), notes:t.notes};
+}
+/* Textes de fiabilité, recalculés à l'affichage (un bilan fait dans une langue s'affiche bien dans l'autre) */
+function relTexts(sd, acq, same){
   const notes = [];
   if (sd>=5) notes.push("Vous avez répondu « jamais » à des situations que presque tout le monde vit (agacement, procrastination…). Vous avez peut-être tendance à vous présenter sous votre meilleur jour : vos scores sont sans doute un peu surestimés. Fiez-vous surtout à l'ordre de vos lignes.");
   else if (sd>=3) notes.push("Quelques réponses semblent un peu flatteuses. Vos scores sont peut-être légèrement surestimés : l'ordre de vos lignes reste le plus parlant.");
@@ -472,7 +483,11 @@ function reliability(){
   if (same>=0.7) notes.push("Beaucoup de réponses identiques : le bilan risque d'être peu précis. Vous pouvez le refaire en pensant à des situations concrètes.");
   const level = (sd>=5 || same>=0.7) ? "À prendre avec prudence" : (notes.length ? "Correcte, à nuancer" : "Bonne");
   if (!notes.length) notes.push("Vos réponses sont nuancées et cohérentes : ce bilan donne une image fiable de la façon dont vous vous percevez.");
-  return {level, sd, acq:Math.round(acq*100)/100, same:Math.round(same*100), notes};
+  return {level, notes};
+}
+function relShown(r){
+  if (!r.rel) return relTexts(0, 3, 0);
+  return relTexts(r.rel.sd||0, r.rel.acq||3, (r.rel.same||0)/100);
 }
 function finish(){
   const r = computeScores();
@@ -536,7 +551,7 @@ function showResults(){
   const an = analyse(r);
   const p1 = BY_ID[an.prio[0]];
   const date = new Date(r.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
-  const rel = r.rel || {level:"Bonne", notes:[]};
+  const rel = relShown(r);
 
   const prioCard = (id,k) => { const l=BY_ID[id], s=r.scores[id];
     return `<div class="card prio">
@@ -815,7 +830,7 @@ function makePdf(r, an, email){
     an.insights.forEach(([t,x])=>{ ensure(20); para(t, 11, NAVY, "bold"); y += 1; para(x, 10, [60,66,80]); y += 3; }); }
 
   // Fiabilité
-  if (r.rel){ title("Fiabilité de vos réponses : " + r.rel.level.toLowerCase()); r.rel.notes.forEach(n=>{ para(n, 9.5, [60,66,80]); y += 1.5; }); }
+  if (r.rel){ const rs = relShown(r); title("Fiabilité de vos réponses : " + rs.level.toLowerCase()); rs.notes.forEach(n=>{ para(n, 9.5, [60,66,80]); y += 1.5; }); }
 
   // Priorités
   title("Vos 3 priorités de croissance");
