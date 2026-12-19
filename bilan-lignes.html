@@ -5,44 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bilan de vos 11 lignes d'intelligence · Évolignes</title>
 <meta name="description" content="En 10 minutes, découvrez vos points d'appui, les lignes d'intelligence à cultiver et vos priorités de croissance du moment.">
-<meta name="theme-color" content="#0E121A">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/400.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/500.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/600.css" media="print" onload="this.media='all'">
+<meta name="theme-color" content="#141735">
+<link rel="canonical" href="https://integralsoftware.fr/bilan-lignes.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(new URLSearchParams(location.search).get("src")==="app")document.documentElement.classList.add("in-app");</script>
 <style>
+/* Polices hébergées sur le site (aucune requête externe) */
+@font-face{font-family:"Literata";src:url("assets/fonts/literata-latin-opsz-normal.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Figtree";src:url("assets/fonts/figtree-latin-wght-normal.woff2") format("woff2");font-weight:300 900;font-display:swap}
 :root{
-  --bg:#0E121A; --surface:#161B26; --surface2:#1D2331; --border:#2A3142;
-  --text:#EEF1F6; --muted:#9AA3B2; --soft:#C4C9D4;
-  --blue:#5BB8F5; --blue2:#4C83B8; --green:#4FD389; --teal:#2BB7C4; --warm:#F2B45A;
+  --bg:#141735; --surface:#1c2050; --surface2:#252a61; --border:#343a78;
+  --text:#eceefb; --muted:#aeb3d6; --soft:#cfd2ec;
+  --blue:#9ea6ff; --blue2:#3a43c4; --green:#22b3b2; --teal:#22b3b2; --warm:#e1a31c;
   --radius:18px;
+  --serif:"Literata",Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;
-  background-image:radial-gradient(ellipse at 10% -5%,rgba(46,176,90,.18),transparent 45%),radial-gradient(ellipse at 100% 30%,rgba(43,183,196,.12),transparent 45%);background-attachment:fixed}
+body{font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(70% 45% at 85% 0%,rgba(58,67,196,.4),transparent 70%),radial-gradient(50% 35% at 0% 40%,rgba(34,179,178,.1),transparent 70%);background-attachment:fixed}
+.top{max-width:560px;margin:0 auto;padding:16px 18px 0}
+.top a{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-family:var(--serif);font-weight:550;font-size:17px}
+.top img{width:30px;height:30px;border-radius:8px}
+.in-app .top{display:none}
 main{max-width:560px;margin:0 auto;padding:24px 18px calc(48px + env(safe-area-inset-bottom))}
-h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
-h2{font-size:21px;line-height:1.25;font-weight:600}
-h3{font-size:16px;font-weight:600}
+h1{font-family:var(--serif);font-size:30px;line-height:1.15;font-weight:450;letter-spacing:-.02em}
+h2{font-family:var(--serif);font-size:22px;line-height:1.25;font-weight:500}
+h3{font-size:16px;font-weight:650}
 p{color:var(--soft)}
-em.g,.grad{font-style:normal;background:linear-gradient(90deg,var(--green),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:10px}
+em.g,.grad{font-style:normal}
+.kicker{font-size:14px;color:var(--green);font-weight:600;margin-bottom:10px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:16px}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .hidden{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 a{color:var(--blue)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .08s,opacity .2s}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .08s,opacity .2s}
 .btn:active{transform:scale(.98)}
-.btn-primary{background:linear-gradient(90deg,#3FA9F0,#2BB7C4);color:#06121c}
+.btn-primary{background:#fff;color:#141735}
+.btn-primary:hover{background:#e3e6ff}
 .btn-primary[disabled]{opacity:.35;cursor:not-allowed}
 .btn-ghost{border:1px solid var(--border);color:var(--text);background:var(--surface2)}
 .btn-link{min-height:44px;color:var(--muted);font-weight:500;font-size:14px}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
 .row .btn{font-size:14px;min-height:48px}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 
 /* intro */
 .facts{display:grid;gap:10px;margin-top:18px}
@@ -68,15 +79,15 @@ a{color:var(--blue)}
 .dot[data-v="1"],.dot[data-v="5"]{width:40px;height:40px}
 .dot[data-v="2"],.dot[data-v="4"]{width:33px;height:33px}
 .dot[data-v="3"]{width:30px;height:30px}
-.dot{border-color:#5A6782}
-.dot.on{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 4px rgba(91,184,245,.18)}
-.dot.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#0E121A}
+.dot{border-color:#6a70a8}
+.dot.on{background:var(--green);border-color:var(--green);box-shadow:0 0 0 4px rgba(34,179,178,.2)}
+.dot.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#141735}
 .ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
 .interest{margin-top:6px;padding-top:18px;border-top:1px dashed var(--border)}
 .interest h3{font-size:15px;margin-bottom:4px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pill{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:9px 14px;font-size:14px;color:var(--soft);min-height:40px}
-.pill.on{background:rgba(79,211,137,.15);border-color:var(--green);color:var(--text)}
+.pill.on{background:rgba(34,179,178,.18);border-color:var(--green);color:var(--text)}
 .nav{display:flex;gap:10px;margin-top:20px}
 .nav .btn-ghost{flex:0 0 120px}
 .hint{text-align:center;font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
@@ -96,12 +107,12 @@ a{color:var(--blue)}
 .insight h3{font-size:15px;margin-bottom:4px}
 .insight p{font-size:14px}
 .prio{position:relative}
-.prio .rank{position:absolute;top:16px;right:16px;font-size:12px;font-weight:600;color:var(--green);background:rgba(79,211,137,.12);border-radius:99px;padding:3px 10px}
+.prio .rank{position:absolute;top:16px;right:16px;font-size:12px;font-weight:600;color:var(--green);background:rgba(34,179,178,.14);border-radius:99px;padding:3px 10px}
 .prio .line-head{margin-bottom:12px;padding-right:90px}
 .kv{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
 .tag{font-size:12px;border-radius:99px;padding:3px 10px;background:var(--surface2);border:1px solid var(--border);color:var(--soft)}
 .blk{margin-top:12px}
-.blk h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:3px}
+.blk h4{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:3px}
 .blk p{font-size:14.5px;color:var(--text)}
 .blk.q p{font-style:italic;color:var(--soft)}
 .app-tip{margin-top:14px;font-size:13px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:10px 12px}
@@ -120,17 +131,17 @@ details summary{cursor:pointer;list-style:none;display:flex;justify-content:spac
 details summary::-webkit-details-marker{display:none}
 details summary::after{content:"＋";color:var(--muted)}
 details[open] summary::after{content:"－"}
-.mid-cta{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,rgba(63,169,240,.14),rgba(43,183,196,.10));border:1px solid rgba(91,184,245,.35);font-size:14px;color:var(--text);text-decoration:none}
-.mid-cta b{color:var(--blue)}
-.cta{border:1px solid rgba(91,184,245,.45);background:linear-gradient(180deg,#17233A,#141A27);padding:24px 20px;margin-top:28px}
-.cta h2{font-size:22px}
+.mid-cta{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(34,179,178,.1);border:1px solid rgba(34,179,178,.4);font-size:14px;color:var(--text);text-decoration:none}
+.mid-cta b{color:#fff}
+.cta{border:1px solid rgba(158,166,255,.4);background:linear-gradient(180deg,#232870,#1a1e4c);padding:24px 20px;margin-top:28px}
+.cta h2{font-size:24px}
 .cta ul{list-style:none;margin:14px 0 16px;display:grid;gap:9px}
 .cta li{display:flex;gap:10px;font-size:14.5px;color:var(--text)}
 .cta li::before{content:"✓";color:var(--green);font-weight:700}
-.offer{display:inline-block;font-size:13px;font-weight:600;color:#06121c;background:var(--green);border-radius:99px;padding:5px 12px;margin-bottom:14px}
+.offer{display:inline-block;font-size:13px;font-weight:650;color:#08202a;background:var(--green);border-radius:99px;padding:5px 12px;margin-bottom:14px}
 .person{display:flex;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
-.avatar{width:52px;height:52px;border-radius:50%;flex:none;object-fit:cover;background:linear-gradient(135deg,var(--blue2),var(--teal));display:grid;place-items:center;font-weight:600;color:#fff}
-.quote{margin-top:14px;font-size:13.5px;color:var(--soft);font-style:italic}
+.avatar{width:52px;height:52px;border-radius:50%;flex:none;object-fit:cover;background:linear-gradient(135deg,var(--blue2),var(--teal));border:2px solid var(--green);display:grid;place-items:center;font-weight:600;color:#fff}
+.quote{margin-top:14px;font-family:var(--serif);font-size:14px;color:var(--soft);font-style:italic}
 .quote span{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-top:4px}
 .fine{font-size:12px;color:var(--muted);margin-top:12px}
 .stores{display:flex;gap:10px;margin-top:12px}
@@ -138,19 +149,22 @@ details[open] summary::after{content:"－"}
 footer{margin-top:28px;font-size:12px;color:var(--muted);display:grid;gap:8px}
 footer a{color:var(--muted)}
 .pdf input[type=email]{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:16px;padding:0 14px;margin-top:14px}
-.pdf input[type=email]:focus{outline:2px solid var(--blue);outline-offset:1px}
+.pdf input[type=email]:focus{outline:3px solid var(--green);outline-offset:1px}
+.sent{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--soft);margin:12px 0 14px;cursor:pointer}
 .consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--green)}
 .err{color:#F28A8A;font-size:13px;margin-top:8px;min-height:18px;text-align:center}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#24304A;color:var(--text);padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a3070;color:var(--text);padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
 .toast.show{opacity:1}
 .fade{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (min-width:480px){h1{font-size:32px}}
+@media (min-width:480px){h1{font-size:36px}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.progress .bar i{transition:none}}
 </style>
 </head>
 <body>
+<header class="top"><a href="index.html" aria-label="Intégral Software, accueil"><img src="assets/favicon.svg" alt="" width="30" height="30">Intégral Software</a></header>
 <main id="app"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -168,12 +182,12 @@ const CONFIG = {
   photo: "assets/matthieu.jpg",    // photo de Matthieu (dossier assets du site)
   appStore: "https://apps.apple.com/app/%C3%A9volignes/id6747363226",
   playStore: "https://play.google.com/store/apps/details?id=fr.integralsoftware.evolignes",
-  privacyUrl: "https://integralsoftware.fr/politique.html#evolignes",
-  // Envoi de l'e-mail de la personne vers ta boîte (service gratuit FormSubmit).
+  privacyUrl: "https://integralsoftware.fr/politique.html#bilan-lignes",
+  // Envoi des résultats vers ta boîte, seulement si la personne le demande (service FormSubmit).
   // Après la 1re activation, tu peux remplacer l'adresse par l'alias reçu par e-mail.
   formEndpoint: "https://formsubmit.co/ajax/contact@integralsoftware.fr",
-  jspdf: ["https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
-          "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"]
+  // Bibliothèque PDF hébergée sur le site (jsPDF 4.2.1, licence MIT)
+  jspdf: ["assets/vendor/jspdf.umd.min.js"]
 };
 
 /* ----- Les 11 lignes : 4 affirmations (texte, inversée ?) + textes de résultats ----- */
@@ -321,7 +335,7 @@ function showIntro(){
   const hasResult = state.history && state.history.length > 0;
   app.innerHTML = `
   <div class="fade">
-    <div class="kicker">Évolignes · Bilan gratuit</div>
+    <div class="kicker">Bilan gratuit Évolignes</div>
     <h1>Quelles lignes d'intelligence <em class="g">méritent votre attention</em> ?</h1>
     <p style="margin-top:12px">En 10 minutes, découvrez vos points d'appui, les lignes à cultiver et vos priorités de croissance du moment.</p>
     <div class="facts">
@@ -502,17 +516,17 @@ function radarSvg(scores, prev){
   const pt = (i,r) => [C + r*Math.cos(ang(i)), C + r*Math.sin(ang(i))];
   const poly = vals => vals.map((v,i)=>pt(i, R*v/100).map(x=>x.toFixed(1)).join(",")).join(" ");
   let g = "";
-  [25,50,75,100].forEach(p => g += `<polygon points="${poly(Array(n).fill(p))}" fill="none" stroke="#2A3142" stroke-width="1"/>`);
-  for (let i=0;i<n;i++){ const [x,y]=pt(i,R); g += `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2A3142"/>`; }
+  [25,50,75,100].forEach(p => g += `<polygon points="${poly(Array(n).fill(p))}" fill="none" stroke="#343a78" stroke-width="1"/>`);
+  for (let i=0;i<n;i++){ const [x,y]=pt(i,R); g += `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#343a78"/>`; }
   const cur = LINES.map(l=>scores[l.id]);
   if (prev) g += `<polygon points="${poly(LINES.map(l=>prev[l.id]??0))}" fill="none" stroke="#8D9AB4" stroke-width="1.5" stroke-dasharray="4 4"/>`;
-  g += `<polygon points="${poly(cur)}" fill="url(#rg)" fill-opacity=".35" stroke="#5BB8F5" stroke-width="2.2" stroke-linejoin="round"/>`;
-  cur.forEach((v,i)=>{ const [x,y]=pt(i,R*v/100); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#5BB8F5"/>`; });
+  g += `<polygon points="${poly(cur)}" fill="url(#rg)" fill-opacity=".4" stroke="#9ea6ff" stroke-width="2.2" stroke-linejoin="round"/>`;
+  cur.forEach((v,i)=>{ const [x,y]=pt(i,R*v/100); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#ffffff"/>`; });
   LINES.forEach((l,i)=>{ const [x,y]=pt(i,R+30);
     g += `<text x="${x.toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="17">${l.emoji}</text>
-          <text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#C4C9D4" font-family="Poppins,system-ui,sans-serif">${scores[l.id]}</text>`; });
+          <text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#cfd2ec" font-family="Figtree,system-ui,sans-serif">${scores[l.id]}</text>`; });
   return `<svg class="radar" viewBox="0 0 ${W} ${W}" role="img" aria-label="Carte de vos 11 lignes d'intelligence">
-    <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FD389"/><stop offset="1" stop-color="#2BB7C4"/></linearGradient></defs>${g}</svg>`;
+    <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b3b2"/><stop offset="1" stop-color="#3a43c4"/></linearGradient></defs>${g}</svg>`;
 }
 function stars(n){ return "●".repeat(n) + "○".repeat(5-n); }
 function showResults(){
@@ -542,13 +556,13 @@ function showResults(){
 
   app.innerHTML = `
   <div class="fade">
-    <div class="kicker">Votre bilan · ${date}</div>
+    <div class="kicker">Votre bilan du ${date}</div>
     <h1>Votre carte des <em class="g">11 lignes</em></h1>
     <p style="margin-top:10px">Plus une pointe est éloignée du centre, plus cette ligne est développée selon vos réponses.</p>
 
     <div class="card">
       <div class="radar-wrap">${radarSvg(r.scores, prevR && prevR.scores)}</div>
-      <div class="legend"><span><i style="background:#5BB8F5"></i>Aujourd'hui</span>${prevR?`<span><i style="background:none;border:1.5px dashed #8D9AB4"></i>Bilan précédent</span>`:""}</div>
+      <div class="legend"><span><i style="background:#9ea6ff"></i>Aujourd'hui</span>${prevR?`<span><i style="background:none;border:1.5px dashed #8D9AB4"></i>Bilan précédent</span>`:""}</div>
     </div>
 
     <div class="tops">
@@ -609,7 +623,7 @@ function showResults(){
   </div>`;
 
   document.getElementById("redo").onclick = () => { resetQuiz(); showQuiz(); };
-  renderPdfCard(r, an, state.email ? "ready" : "start");
+  renderPdfCard(r, an);
   loadJsPDF().catch(()=>{});
   document.querySelector('.mid-cta').onclick = e => { e.preventDefault(); document.getElementById("cta").scrollIntoView({behavior:"smooth"}); };
   toTop();
@@ -633,74 +647,97 @@ function loadJsPDF(){
   });
   return _jspdfPromise;
 }
-function sendLead(email, optin, r, an){
+function sendLead(email, withResults, r, an){
   const d = new Date(r.date).toLocaleDateString("fr-FR");
+  const now = new Date().toLocaleString("fr-FR");
   const body = {
-    _subject: "Nouveau bilan Évolignes : " + email,
+    _subject: (withResults ? "Bilan Évolignes + résultats : " : "Bilan Évolignes : ") + email,
     _template: "table", _captcha: "false",
     email: email,
-    "Accepte d'être recontacté(e)": optin ? "Oui" : "Non",
+    "Demande": withResults ? "PDF téléchargé et résultats transmis" : "PDF téléchargé",
     "Provenance": IN_APP ? "Application Évolignes" : "Site web",
     "Date du bilan": d,
+    "Résultats transmis": withResults ? "Oui, case cochée le " + now : "Non"
+  };
+  if (withResults) Object.assign(body, {
     "Priorités": an.prio.map(id=>BY_ID[id].name).join(", "),
     "Points d'appui": an.strengths.map(id=>`${BY_ID[id].name} (${r.scores[id]})`).join(", "),
     "Résultats": LINES.map(l=>`${l.name} ${r.scores[l.id]}/100 · envie ${r.interest[l.id]}/5`).join(" | "),
     "Fiabilité des réponses": r.rel ? `${r.rel.level} (désirabilité ${r.rel.sd}/8, acquiescement ${r.rel.acq}/5, réponses identiques ${r.rel.same} %)` : "-"
-  };
+  });
   try {
     return fetch(CONFIG.formEndpoint, {method:"POST", keepalive:true,
       headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(body)})
       .then(res=>res.ok).catch(()=>false);
   } catch(e){ return Promise.resolve(false); }
 }
-/* Encart PDF en 3 temps : bouton -> formulaire e-mail -> téléchargement */
+async function downloadPdf(r, an, btn, err){
+  err.textContent = ""; const label = btn.textContent; btn.disabled = true; btn.textContent = "Préparation du PDF…";
+  try { await loadJsPDF(); makePdf(r, an, state.email); toast("Votre bilan PDF est prêt"); }
+  catch(e){ err.textContent = "Le PDF n'a pas pu être créé. Rechargez la page et réessayez."; }
+  btn.disabled = false; btn.textContent = label;
+}
+/* Encart PDF en 2 temps : bouton -> e-mail (+ case facultative pour les résultats) -> téléchargement */
 function renderPdfCard(r, an, mode){
   const box = document.getElementById("pdf"); if (!box) return;
+  mode = mode || (state.email ? "ready" : "start");
   const intro = `<h3>📄 Votre bilan complet en PDF</h3>
     <p class="small" style="margin-top:6px">Votre carte des 11 lignes, vos 3 priorités et vos défis de la semaine, à garder et à comparer dans quelques mois.</p>`;
   if (mode === "start") {
-    box.innerHTML = intro + `<button class="btn btn-primary" id="pdfOpen" style="margin-top:14px">Recevoir le PDF de mon bilan</button>`;
+    box.innerHTML = intro + `<button class="btn btn-primary" id="pdfOpen" style="margin-top:14px">Télécharger mon bilan PDF</button>`;
     document.getElementById("pdfOpen").onclick = () => { renderPdfCard(r, an, "form"); const i=document.getElementById("pdfEmail"); if (i) i.focus(); };
     return;
   }
   if (mode === "form") {
     box.innerHTML = intro + `
       <form id="pdfForm" novalidate>
+        <p class="small" style="margin-top:14px;color:var(--text)">Indiquez votre adresse e-mail pour recevoir votre bilan.</p>
         <input type="email" id="pdfEmail" placeholder="Votre adresse e-mail" autocomplete="email" inputmode="email" aria-label="Votre adresse e-mail" required>
         <input type="text" name="_honey" id="pdfHoney" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="consent"><input type="checkbox" id="pdfOptin"><span>J'accepte que Matthieu Carrot me recontacte au sujet de mon bilan (facultatif).</span></label>
-        <button class="btn btn-primary" type="submit">Valider mon e-mail</button>
+        <label class="consent"><input type="checkbox" id="pdfOptin"><span>Envoyer aussi mes résultats à Matthieu Carrot, pour qu'il puisse me recontacter au sujet de mon bilan (facultatif).</span></label>
+        <button class="btn btn-primary" type="submit" id="pdfGo">Recevoir mon bilan PDF</button>
         <p class="err" id="pdfErr"></p>
-        <p class="fine">Votre e-mail et vos résultats sont transmis à Matthieu Carrot (Intégral Software) pour vous envoyer votre bilan. Ils ne sont ni vendus ni partagés. <a href="${CONFIG.privacyUrl}">Confidentialité</a></p>
+        <p class="fine">Votre e-mail est transmis à Matthieu Carrot (Intégral Software), qui pourra vous écrire avec des conseils et des nouvelles d'Évolignes. Vous pouvez vous désinscrire à tout moment. Vos résultats ne sont transmis que si vous cochez la case. Rien n'est vendu ni partagé. <a href="${CONFIG.privacyUrl}">Confidentialité</a></p>
       </form>`;
     document.getElementById("pdfForm").onsubmit = (e) => {
       e.preventDefault();
       const err = document.getElementById("pdfErr");
       const email = document.getElementById("pdfEmail").value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Merci d'indiquer une adresse e-mail valide."; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Indiquez une adresse e-mail valide."; return; }
       if (document.getElementById("pdfHoney").value) return; // robot
-      const optin = document.getElementById("pdfOptin").checked;
-      state.email = email; state.optin = optin; save();
-      sendLead(email, optin, r, an);
+      const withResults = document.getElementById("pdfOptin").checked;
+      state.email = email; if (withResults) state.sentFor = r.date; save();
+      sendLead(email, withResults, r, an);
       renderPdfCard(r, an, "ready");
-      document.getElementById("pdf").scrollIntoView({behavior:"smooth", block:"center"});
+      const btn = document.getElementById("pdfDl");
+      downloadPdf(r, an, btn, document.getElementById("pdfErr"));
     };
     return;
   }
   // mode "ready"
+  const sent = state.sentFor === r.date;
   box.innerHTML = intro + `
-    <p class="small" style="margin-top:12px;color:var(--green)">✓ Adresse enregistrée : ${esc(state.email)}</p>
+    <p class="small" style="margin-top:12px;color:var(--green)">✓ Adresse enregistrée : ${esc(state.email)}${sent ? "<br>✓ Vos résultats ont été transmis à Matthieu." : ""}</p>
     <button class="btn btn-primary" id="pdfDl" style="margin-top:12px">Télécharger mon bilan PDF</button>
     <p class="err" id="pdfErr"></p>
+    ${sent ? "" : `<div class="sent">
+      <label class="consent" style="margin-top:0"><input type="checkbox" id="lateOptin"><span>Envoyer aussi mes résultats à Matthieu Carrot, pour qu'il puisse me recontacter au sujet de mon bilan.</span></label>
+      <button class="btn btn-ghost" id="lateSend">Envoyer mes résultats à Matthieu</button>
+      <p class="err" id="lateErr"></p></div>`}
     <p class="fine" style="text-align:center"><a href="#" id="pdfChange">Utiliser une autre adresse</a></p>`;
-  const btn = document.getElementById("pdfDl"), err = document.getElementById("pdfErr");
-  btn.onclick = async () => {
-    err.textContent = ""; btn.disabled = true; btn.textContent = "Préparation du PDF…";
-    try { await loadJsPDF(); makePdf(r, an, state.email); toast("Votre bilan PDF est prêt"); }
-    catch(e){ err.textContent = "Le PDF n'a pas pu être créé. Vérifiez votre connexion internet et réessayez."; }
-    btn.disabled = false; btn.textContent = "Télécharger mon bilan PDF";
+  const btn = document.getElementById("pdfDl");
+  btn.onclick = () => downloadPdf(r, an, btn, document.getElementById("pdfErr"));
+  const late = document.getElementById("lateSend");
+  if (late) late.onclick = async () => {
+    const lErr = document.getElementById("lateErr"); lErr.textContent = "";
+    if (!document.getElementById("lateOptin").checked) { lErr.textContent = "Cochez la case pour autoriser l'envoi de vos résultats."; return; }
+    late.disabled = true; late.textContent = "Envoi en cours…";
+    const ok = await sendLead(state.email, true, r, an);
+    if (ok) { state.sentFor = r.date; save(); renderPdfCard(r, an, "ready"); toast("Résultats envoyés à Matthieu"); }
+    else { late.disabled = false; late.textContent = "Envoyer mes résultats à Matthieu";
+      lErr.innerHTML = `L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez à <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.`; }
   };
-  document.getElementById("pdfChange").onclick = (e) => { e.preventDefault(); delete state.email; save(); renderPdfCard(r, an, "form"); };
+  document.getElementById("pdfChange").onclick = (e) => { e.preventDefault(); delete state.email; delete state.sentFor; save(); renderPdfCard(r, an, "form"); };
 }
 function pdfText(s){
   return String(s).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/œ/g,"oe").replace(/Œ/g,"OE")
@@ -714,19 +751,19 @@ function radarPng(scores){
   [25,50,75,100].forEach(p=>{ x.beginPath(); for(let i=0;i<n;i++){const [a,b]=pt(i,R*p/100); i?x.lineTo(a,b):x.moveTo(a,b);} x.closePath(); x.stroke(); });
   for(let i=0;i<n;i++){ const [a,b]=pt(i,R); x.beginPath(); x.moveTo(C,C); x.lineTo(a,b); x.stroke(); }
   x.beginPath(); LINES.forEach((l,i)=>{ const [a,b]=pt(i,R*scores[l.id]/100); i?x.lineTo(a,b):x.moveTo(a,b); }); x.closePath();
-  x.fillStyle="rgba(43,183,196,.28)"; x.fill(); x.strokeStyle="#2B8FD0"; x.lineWidth=5; x.lineJoin="round"; x.stroke();
-  LINES.forEach((l,i)=>{ const [a,b]=pt(i,R*scores[l.id]/100); x.beginPath(); x.arc(a,b,8,0,7); x.fillStyle="#2B8FD0"; x.fill(); });
+  x.fillStyle="rgba(34,179,178,.25)"; x.fill(); x.strokeStyle="#3a43c4"; x.lineWidth=5; x.lineJoin="round"; x.stroke();
+  LINES.forEach((l,i)=>{ const [a,b]=pt(i,R*scores[l.id]/100); x.beginPath(); x.arc(a,b,8,0,7); x.fillStyle="#3a43c4"; x.fill(); });
   x.textBaseline="middle";
   LINES.forEach((l,i)=>{ const [a,b]=pt(i,R+44); const c=Math.cos(ang(i));
     x.textAlign = Math.abs(c)<.2 ? "center" : (c>0 ? "left" : "right");
-    x.fillStyle="#141735"; x.font="600 30px Poppins, Helvetica, Arial, sans-serif"; x.fillText(l.name, a, b-14);
-    x.fillStyle="#4C83B8"; x.font="500 28px Poppins, Helvetica, Arial, sans-serif"; x.fillText(String(scores[l.id]), a, b+20); });
+    x.fillStyle="#141735"; x.font="600 30px Figtree, Helvetica, Arial, sans-serif"; x.fillText(l.name, a, b-14);
+    x.fillStyle="#3a43c4"; x.font="500 28px Figtree, Helvetica, Arial, sans-serif"; x.fillText(String(scores[l.id]), a, b+20); });
   return cv.toDataURL("image/jpeg", 0.88);
 }
 function makePdf(r, an, email){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({unit:"mm", format:"a4"});
-  const W=210, H=297, M=16, CW=W-2*M, NAVY=[20,23,53], BLUE=[76,131,184], GREY=[110,118,134], LIGHT=[238,241,246];
+  const W=210, H=297, M=16, CW=W-2*M, NAVY=[20,23,53], BLUE=[58,67,196], GREY=[110,118,134], LIGHT=[238,241,246];
   const T = s => pdfText(s);
   let y = 0;
   const footer = () => {
@@ -745,9 +782,9 @@ function makePdf(r, an, email){
   const title = (s) => { ensure(14); y += 4; doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(...NAVY); doc.text(T(s), M, y+5); y += 9; };
 
   // En-tête
-  doc.setFillColor(14,18,26); doc.rect(0,0,W,38,"F");
+  doc.setFillColor(20,23,53); doc.rect(0,0,W,38,"F");
   doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(20); doc.text(T("Votre bilan Évolignes"), M, 17);
-  doc.setFont("helvetica","normal"); doc.setFontSize(10.5); doc.setTextColor(196,201,212);
+  doc.setFont("helvetica","normal"); doc.setFontSize(10.5); doc.setTextColor(174,179,214);
   doc.text(T("Vos 11 lignes d'intelligence"), M, 25);
   doc.text(T(new Date(r.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}) + (email ? "  ·  " + email : "")), M, 31.5);
   y = 46;
@@ -812,7 +849,7 @@ function makePdf(r, an, email){
 function footerHtml(){
   return `<footer>
     <span>Ce questionnaire est un outil de réflexion, pas un test psychologique validé ni un diagnostic. Il reflète la façon dont vous vous percevez aujourd'hui.</span>
-    <span>Vos réponses restent sur votre appareil. Rien n'est envoyé, sauf si vous demandez le PDF ou envoyez vos résultats par e-mail. <a href="${CONFIG.privacyUrl}">Confidentialité</a></span>
+    <span>Vos réponses restent sur votre appareil. Rien n'est envoyé, sauf votre e-mail si vous demandez le PDF, et vos résultats si vous choisissez de les transmettre. <a href="${CONFIG.privacyUrl}">Confidentialité</a></span>
     <span>Si vous traversez une période très difficile, le <a href="tel:3114">3114</a> répond 24 h/24, gratuitement.</span>
   </footer>`;
 }
