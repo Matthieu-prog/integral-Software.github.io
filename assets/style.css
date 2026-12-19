@@ -689,3 +689,12 @@ section.pol{display:none;scroll-margin-top:90px}
   .brand img{width:30px;height:30px}
   .lang-switch{padding:.35rem .55rem}
 }
+
+/* Prix barré et réduction */
+.was{text-decoration:line-through;text-decoration-thickness:2px;opacity:.55;font-weight:400;margin-right:.4rem;font-size:.7em}
+.deal{display:inline-block;font:700 .78rem/1 var(--sans);font-style:normal;background:var(--turquoise);color:#08202a;border-radius:999px;padding:.32rem .6rem;vertical-align:middle;letter-spacing:0}
+.plan .deal{margin:-.4rem 0 .9rem}
+.price-line .deal{margin-left:.45rem}
+.choice em .was{font-size:.85em;margin-right:.3rem}
+.lang-tag{display:inline-block;font:700 .7rem/1 var(--sans);padding:.25rem .45rem;border-radius:.35rem;border:1px solid var(--line);color:var(--muted);margin-left:.4rem;vertical-align:middle}
+.plan .deal{align-self:flex-start}
