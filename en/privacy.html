@@ -293,10 +293,10 @@
       if(!a) return;
       var S=a.dataset.s==="commune"?C:M;
       if(S===C){ document.getElementById("c-name").textContent=a.dataset.n; document.getElementById("c-logo").src=a.dataset.i; }
-      S.classList.add("on"); if(scroll)S.scrollIntoView({behavior:"smooth"});
+      S.classList.add("on"); if(scroll)S.scrollIntoView({behavior:scroll==="now"?"auto":"smooth"});
     }
     window.addEventListener("hashchange",function(){show(true)});
-    show(false);
+    show(false); if(location.hash) window.addEventListener("load",function(){show("now")});
   })();
   </script>
 </body>
