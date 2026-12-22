@@ -18,7 +18,7 @@
   <script src="assets/lang.js?v=3"></script>
   <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=18">
+  <link rel="stylesheet" href="assets/style.css?v=19">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -97,24 +97,50 @@
           <div class="panel" data-panel="agace">
             <div data-step="3">
               <h2>Pensez à quelqu’un qui vous a agacé récemment.</h2>
-              <p><label for="mot">Qu’est‑ce qui vous agace chez cette personne&nbsp;? Un mot ou deux suffisent.</label></p>
-              <input type="text" id="mot" maxlength="60" autocomplete="off" placeholder="Par exemple : sa froideur">
+              <p><label for="mot">Qu’est‑ce qui vous agace chez cette personne&nbsp;? Quelques mots suffisent.</label></p>
+              <input type="text" id="mot" maxlength="60" autocomplete="off" placeholder="Par exemple : elle me coupe la parole">
               <button class="btn btn-light" type="button" data-go="2">Continuer</button>
-              <p class="fine">Ce que vous écrivez reste sur cette page. Rien n’est enregistré ni envoyé.</p>
+              <p class="fine">Prenez un petit agacement, pas une blessure. Ce que vous écrivez reste sur cette page&nbsp;: rien n’est enregistré ni envoyé.</p>
             </div>
             <div data-step="2" hidden>
-              <h2>Parlez‑lui, comme si elle était en face de vous.</h2>
-              <p class="ask">«&nbsp;<span data-word="ce qui m’agace">ce qui m’agace</span>&nbsp;»&nbsp;: qu’est‑ce que cela essaie de protéger, ou d’obtenir&nbsp;?</p>
-              <p>Laissez venir une réponse, sans la corriger.</p>
-              <button class="btn btn-light" type="button" data-go="1">J’ai une réponse</button>
+              <h2>Imaginez cette personne en face de vous.</h2>
+              <p class="recall" data-recall hidden>Ce qui vous agace&nbsp;: <b data-word></b></p>
+              <div class="talk"><p class="me"><span class="talk-by">Vous</span>Pourquoi tu es comme ça&nbsp;? Qu’est‑ce que tu cherches, au fond&nbsp;?</p></div>
+              <p class="cue">Pour une fois, elle répond sincèrement. Que dit‑elle&nbsp;?</p>
+              <div class="says">
+                <button class="say" type="button" data-say>J’ai peur de ne pas compter.</button>
+                <button class="say" type="button" data-say>Je veux qu’on me respecte.</button>
+                <button class="say" type="button" data-say>J’ai peur qu’on me juge.</button>
+                <button class="say" type="button" data-say>J’ai besoin de tout contrôler.</button>
+                <button class="say" type="button" data-say>Je suis à bout.</button>
+                <button class="say other" type="button" data-other aria-expanded="false" aria-controls="autre">Autre chose…</button>
+              </div>
+              <div class="own" id="autre" data-own hidden>
+                <p><label for="reponse">Écrivez sa réponse, avec «&nbsp;je&nbsp;».</label></p>
+                <input type="text" id="reponse" maxlength="90" autocomplete="off" placeholder="Je…">
+                <button class="btn btn-light" type="button" data-own-go>Continuer</button>
+              </div>
             </div>
             <div data-step="1" hidden>
               <h2>Et si c’était aussi une part de vous&nbsp;?</h2>
-              <p class="ask">«&nbsp;<span data-word="ce qui m’agace">ce qui m’agace</span>&nbsp;»&nbsp;: quand est‑ce que cela vous arrive, à vous aussi&nbsp;? Ou à quel moment vous l’interdisez‑vous&nbsp;?</p>
-              <button class="btn btn-light" type="button" data-go="0">C’est vu</button>
+              <div class="talk"><p class="me take"><span class="talk-by">Vous</span><span data-answer>J’ai peur de ne pas compter.</span></p></div>
+              <p>C’était sa réponse. Relisez‑la comme si elle venait de vous.</p>
+              <p class="ask">Quand est‑ce que c’est vrai pour vous aussi, même un peu&nbsp;?</p>
+              <div class="row">
+                <button class="btn btn-light" type="button" data-go="0" data-end="oui">Oui, je vois</button>
+                <button class="btn btn-ghost" type="button" data-go="0" data-end="non">Ça ne me parle pas</button>
+              </div>
+              <p class="fine">Comprendre l’autre ne veut pas dire lui donner raison.</p>
             </div>
             <div data-step="0" hidden>
-              <h2>Vous venez de faire un tout petit 3‑2‑1.</h2>
+              <div data-said="oui">
+                <h2>Vous venez de faire un tout petit 3‑2‑1.</h2>
+                <p>Trois&nbsp;: vous avez décrit l’autre. Deux&nbsp;: vous lui avez parlé. Un&nbsp;: vous avez reconnu un bout de vous.</p>
+              </div>
+              <div data-said="non" hidden>
+                <h2>C’est une réponse aussi.</h2>
+                <p>Parfois, l’autre a simplement tort. Et parfois, il faut plus d’une minute pour y voir clair.</p>
+              </div>
               <p>Dans <b>Auto‑Thérapie</b>, vous prenez le temps de chaque étape, avec des exemples pour vous aider. Les trois premiers processus sont gratuits.</p>
               <div class="row">
                 <a class="btn btn-light" href="https://apps.apple.com/app/auto-th%C3%A9rapie/id6574857150" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>App Store</a>
@@ -241,6 +267,11 @@
             </div>
             <p class="app-pitch">Ce qui vous agace chez les autres est peut‑être une part de vous.</p>
             <p class="app-body">L’application vous guide dans le Processus 3‑2‑1 de l’approche intégrale. Vous partez d’une situation réelle, et vous repartez avec un autre regard sur elle.</p>
+            <ol class="three only-small" aria-label="Un exemple en trois étapes">
+              <li><b>3</b><span>Je décris&nbsp;: <q>Elle me coupe toujours la parole.</q></span></li>
+              <li><b>2</b><span>Je lui parle, elle répond&nbsp;: <q>J’ai peur de ne pas compter.</q></span></li>
+              <li><b>1</b><span>Je reprends sa phrase&nbsp;: <q>Moi aussi, parfois.</q></span></li>
+            </ol>
             <p class="price">Trois processus gratuits, <span>puis 35,90&nbsp;€ par an si vous voulez continuer sans limite.</span></p>
             <div class="store-row">
               <a class="store" href="https://apps.apple.com/app/auto-th%C3%A9rapie/id6574857150" rel="noopener">
@@ -263,11 +294,11 @@
             </details>
           </div>
           <div class="app-visual v-shadow">
-            <h4>Le Processus 3‑2‑1, en trois temps</h4>
+            <h4>Le Processus 3‑2‑1, avec un exemple</h4>
             <ol class="steps">
-              <li><div><b>Faire face</b><span>Vous décrivez à la troisième personne ce qui vous dérange chez quelqu’un.</span></div></li>
-              <li><div><b>Dialoguer</b><span>Vous vous adressez directement à cette qualité, à la deuxième personne.</span></div></li>
-              <li><div><b>Devenir</b><span>Vous la reprenez à la première personne, comme une part de vous.</span></div></li>
+              <li><div><b>Faire face</b><span>Vous racontez ce qui vous agace.</span><q>Elle me coupe toujours la parole.</q></div></li>
+              <li><div><b>Dialoguer</b><span>Vous lui demandez pourquoi, et vous imaginez sa réponse la plus sincère.</span><q>J’ai peur de ne pas compter.</q></div></li>
+              <li><div><b>Devenir</b><span>Vous relisez cette réponse comme si elle venait de vous.</span><q>Moi aussi, parfois, j’ai peur de ne pas compter.</q></div></li>
             </ol>
           </div>
         </article>
@@ -555,6 +586,6 @@
   </footer>
 
   <script src="assets/script.js?v=11" defer></script>
-  <script src="assets/essai.js?v=1" defer></script>
+  <script src="assets/essai.js?v=2" defer></script>
 </body>
 </html>

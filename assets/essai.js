@@ -18,7 +18,7 @@
     box.querySelectorAll('[data-panel="agace"] [data-step]').forEach(function (s) {
       var on = s.getAttribute('data-step') === String(n);
       s.hidden = !on;
-      if (on && focus) { var h = s.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); show(); }
+      if (on && focus) { var h = s.querySelector('[data-said]:not([hidden]) h2') || s.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); show(); }
     });
   }
   function open(name, moved) {
@@ -40,19 +40,38 @@
     d.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); d.click(); } });
   });
 
-  // Quelqu'un m'agace : le 3-2-1 en très court
-  var word = box.querySelector('#mot');
+  // Quelqu'un m'agace : le 3-2-1 en très court, sous forme de dialogue
+  var word = box.querySelector('#mot'), own = box.querySelector('[data-own]'), mine = box.querySelector('#reponse'), other = box.querySelector('[data-other]');
+  function shut() { own.hidden = true; mine.value = ''; other.setAttribute('aria-expanded', 'false'); }
+  function answer(t) {
+    t = t.trim().slice(0, 90);
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    if (!/[.!?…]$/.test(t)) t += '.';
+    box.querySelector('[data-answer]').textContent = t;
+    step('1', true);
+  }
   box.querySelectorAll('[data-go]').forEach(function (b) {
     b.addEventListener('click', function () {
       var n = b.getAttribute('data-go');
       if (n === '2') {
-        var w = word.value.trim().slice(0, 60);
-        box.querySelectorAll('[data-word]').forEach(function (s) { s.textContent = w || s.getAttribute('data-word'); });
+        // Les mots de la personne sont rappelés à part, jamais glissés dans une phrase
+        var w = word.value.trim().slice(0, 60), r = box.querySelector('[data-recall]');
+        r.hidden = !w; r.querySelector('[data-word]').textContent = w;
+        shut();
       }
-      if (n === '3') word.value = '';
+      if (n === '0') box.querySelectorAll('[data-said]').forEach(function (s) { s.hidden = s.getAttribute('data-said') !== b.getAttribute('data-end'); });
+      if (n === '3') { word.value = ''; shut(); }
       step(n, true);
     });
   });
+  box.querySelectorAll('[data-say]').forEach(function (b) { b.addEventListener('click', function () { answer(b.textContent); }); });
+  other.addEventListener('click', function () {
+    own.hidden = !own.hidden; other.setAttribute('aria-expanded', own.hidden ? 'false' : 'true');
+    if (!own.hidden) mine.focus();
+  });
+  function ownGo() { if (mine.value.trim()) answer(mine.value); else mine.focus(); }
+  box.querySelector('[data-own-go]').addEventListener('click', ownGo);
+  mine.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ownGo(); } });
   word.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); box.querySelector('[data-go="2"]').click(); } });
 
   // Une question

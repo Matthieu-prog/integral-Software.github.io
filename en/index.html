@@ -18,7 +18,7 @@
   <script src="../assets/lang.js?v=3"></script>
   <link rel="preload" href="../assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=18">
+  <link rel="stylesheet" href="../assets/style.css?v=19">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
@@ -135,24 +135,50 @@
           <div class="panel" data-panel="agace" hidden>
             <div data-step="3">
               <h2>Think of someone who irritated you recently.</h2>
-              <p><label for="mot">What irritates you about them? A word or two is enough.</label></p>
-              <input type="text" id="mot" maxlength="60" autocomplete="off" placeholder="For example: their coldness">
+              <p><label for="mot">What irritates you about them? A few words are enough.</label></p>
+              <input type="text" id="mot" maxlength="60" autocomplete="off" placeholder="For example: she keeps interrupting me">
               <button class="btn btn-light" type="button" data-go="2">Continue</button>
-              <p class="fine">What you write stays on this page. Nothing is saved or sent.</p>
+              <p class="fine">Choose a small irritation, not a wound. What you write stays on this page: nothing is saved or sent.</p>
             </div>
             <div data-step="2" hidden>
-              <h2>Talk to it, as if it were in front of you.</h2>
-              <p class="ask">“<span data-word="what irritates me">what irritates me</span>”: what is it trying to protect, or to get?</p>
-              <p>Let an answer come, without correcting it.</p>
-              <button class="btn btn-light" type="button" data-go="1">I have an answer</button>
+              <h2>Imagine this person in front of you.</h2>
+              <p class="recall" data-recall hidden>What irritates you: <b data-word></b></p>
+              <div class="talk"><p class="me"><span class="talk-by">You</span>Why are you like this? What are you really after?</p></div>
+              <p class="cue">For once, they answer honestly. What do they say?</p>
+              <div class="says">
+                <button class="say" type="button" data-say>I’m afraid I don’t matter.</button>
+                <button class="say" type="button" data-say>I want to be respected.</button>
+                <button class="say" type="button" data-say>I’m afraid of being judged.</button>
+                <button class="say" type="button" data-say>I need to control everything.</button>
+                <button class="say" type="button" data-say>I’m exhausted.</button>
+                <button class="say other" type="button" data-other aria-expanded="false" aria-controls="autre">Something else…</button>
+              </div>
+              <div class="own" id="autre" data-own hidden>
+                <p><label for="reponse">Write their answer, starting with “I”.</label></p>
+                <input type="text" id="reponse" maxlength="90" autocomplete="off" placeholder="I…">
+                <button class="btn btn-light" type="button" data-own-go>Continue</button>
+              </div>
             </div>
             <div data-step="1" hidden>
               <h2>What if it were also a part of you?</h2>
-              <p class="ask">“<span data-word="what irritates me">what irritates me</span>”: when does this happen to you too? Or when do you forbid it to yourself?</p>
-              <button class="btn btn-light" type="button" data-go="0">I see it</button>
+              <div class="talk"><p class="me take"><span class="talk-by">You</span><span data-answer>I’m afraid I don’t matter.</span></p></div>
+              <p>That was their answer. Read it again as if it came from you.</p>
+              <p class="ask">When is it true for you too, even a little?</p>
+              <div class="row">
+                <button class="btn btn-light" type="button" data-go="0" data-end="oui">Yes, I see it</button>
+                <button class="btn btn-ghost" type="button" data-go="0" data-end="non">Not really</button>
+              </div>
+              <p class="fine">Understanding someone does not mean they are right.</p>
             </div>
             <div data-step="0" hidden>
-              <h2>You just did a tiny 3‑2‑1.</h2>
+              <div data-said="oui">
+                <h2>You just did a tiny 3‑2‑1.</h2>
+                <p>Three: you described the other person. Two: you talked to them. One: you recognised a piece of yourself.</p>
+              </div>
+              <div data-said="non" hidden>
+                <h2>That is an answer too.</h2>
+                <p>Sometimes the other person is simply wrong. And sometimes it takes more than a minute to see clearly.</p>
+              </div>
               <p>The <b>Auto‑Thérapie</b> app takes you through the full process. It is available in French only for now. In English, we can explore it together in a session.</p>
               <a class="btn btn-light" href="booking.html?type=decouverte">Book my free 30 minutes</a>
               <button class="linkish" type="button" data-go="3">Start again</button>
@@ -489,6 +515,6 @@
   </footer>
 
   <script src="../assets/script.js?v=11" defer></script>
-  <script src="../assets/essai.js?v=1" defer></script>
+  <script src="../assets/essai.js?v=2" defer></script>
 </body>
 </html>
