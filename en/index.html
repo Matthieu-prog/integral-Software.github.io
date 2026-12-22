@@ -18,7 +18,7 @@
   <script src="../assets/lang.js?v=3"></script>
   <link rel="preload" href="../assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=14">
+  <link rel="stylesheet" href="../assets/style.css?v=18">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
@@ -59,33 +59,112 @@
         <a href="#methode">The method</a>
         <a class="nav-accent" href="coaching.html">Coaching</a>
         <a href="#about">About</a>
-        <a class="nav-cta" href="#apps">Download</a>
+        <a class="nav-cta" href="lines-assessment.html">Free assessment</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
 
-    <section class="hero">
+    <section class="hero hero-try">
       <div class="wrap hero-inner">
         <div>
           <h1>Meditation that helps you grow, not just calm down.</h1>
-          <p class="lede">Integral Meditation brings together the two paths of Ken Wilber’s integral approach: waking up to pure presence, and growing up through the stages of consciousness. A calm voice guides you, from five minutes to two hours.</p>
-          <div class="hero-actions">
-            <a class="btn btn-light" href="https://apps.apple.com/app/m%C3%A9ditation-int%C3%A9grale/id6848251309" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>App Store</a>
-            <a class="btn btn-light" href="https://play.google.com/store/apps/details?id=fr.integralsoftware.MeditationIntegrale" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z" fill="currentColor"/></svg>Google Play</a>
-            <a class="btn btn-ghost" href="#meditation-integrale">Explore the app</a>
-          </div>
-          <ul class="hero-note" aria-label="Integral Meditation at a glance">
-            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 2.9 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</li>
-            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 2.9 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No account, no ads</li>
-            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 2.9 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Works offline</li>
-            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 2.9 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your data stays on your phone</li>
+          <p class="lede">Integral Meditation brings together the two paths of Ken Wilber’s integral approach: waking up to pure presence, and growing up through the stages of consciousness. It is free, and a calm voice guides you.</p>
+          <p class="doors-title">What brings you here? Choose, and try it now, with nothing to install.</p>
+          <ul class="doors">
+            <li><a class="door" style="--dot:var(--turquoise)" href="#meditation-integrale" data-door-to="pause">I need to breathe<small>One minute</small></a></li>
+            <li><a class="door" style="--dot:var(--ambre)" href="#evolignes" data-door-to="question">I want to know myself better<small>One question</small></a></li>
+            <li><a class="door" style="--dot:var(--rouge)" href="#auto-therapie" data-door-to="agace">Someone irritates me<small>Three small steps</small></a></li>
+            <li><a class="door" style="--dot:var(--magenta)" href="booking.html?type=decouverte" data-door-to="parler">I’d like to talk to someone<small>30 minutes, free</small></a></li>
           </ul>
         </div>
-        <div class="breath" aria-hidden="true">
-          <div class="ring"><div class="orb"></div></div>
-          <div class="breath-cue"><span>Breathe in…</span><span>Breathe out…</span></div>
+
+        <div class="try" id="essayer" data-first="pause" aria-live="polite">
+          <svg class="stage" viewBox="0 0 400 400" aria-hidden="true" data-door="agace" data-step="3">
+            <defs><radialGradient id="g1" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e2e3f5"/><stop offset="1" stop-color="#aeb1d8"/></radialGradient><radialGradient id="g2" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ff9a86"/><stop offset="1" stop-color="#d8432e"/></radialGradient><clipPath id="cf"><circle cx="200" cy="200" r="92"/></clipPath></defs>
+            <path class="arc a-pause" stroke="#22b3b2" d="M212.3 24.4A176 176 0 0 1 375.6 187.7"/><path class="arc a-question" stroke="#e1a31c" d="M375.6 212.3A176 176 0 0 1 212.3 375.6"/><path class="arc a-agace" stroke="#d8432e" d="M187.7 375.6A176 176 0 0 1 24.4 212.3"/><path class="arc a-parler" stroke="#b5367a" d="M24.4 187.7A176 176 0 0 1 187.7 24.4"/>
+            <path class="axes" d="M200 90v220M90 200h220"/>
+            <g class="dots"><circle cx="200.0" cy="88.0" r="8"/><circle cx="260.6" cy="105.8" r="8"/><circle cx="301.9" cy="153.5" r="8"/><circle cx="310.9" cy="215.9" r="8"/><circle cx="284.6" cy="273.3" r="8"/><circle cx="231.6" cy="307.5" r="8"/><circle cx="168.4" cy="307.5" r="8"/><circle cx="115.4" cy="273.3" r="8"/><circle cx="89.1" cy="215.9" r="8"/><circle cx="98.1" cy="153.5" r="8"/><circle cx="139.4" cy="105.8" r="8"/></g>
+            <circle class="orb" cx="200" cy="200" r="42" fill="url(#g1)"/><circle class="other" cx="200" cy="200" r="28" fill="url(#g2)"/>
+            <image class="face" href="../assets/matthieu.jpg" x="108" y="108" width="184" height="184" clip-path="url(#cf)" preserveAspectRatio="xMidYMid slice"/>
+          </svg>
+
+          <div class="panel" data-panel="pause" data-breath>
+            <div data-idle>
+              <h2>One minute, nothing else to do.</h2>
+              <p>Put your feet on the floor. Follow the sphere: it grows as you breathe in, and shrinks as you breathe out.</p>
+              <button class="btn btn-light" type="button" data-start>Start</button>
+              <p class="fine">If breathing this way feels uncomfortable, stop and go back to your usual breath.</p>
+            </div>
+            <div data-run hidden>
+              <p class="breath-word" data-in="Breathe in" data-out="Breathe out">Breathe in</p>
+              <p aria-hidden="true"><span data-left>60</span> seconds left</p>
+              <button class="linkish" type="button" data-stop>Stop</button>
+            </div>
+            <div data-done hidden>
+              <h2>How is your breath now?</h2>
+              <p>Settling down is the first half. In <b>Integral Meditation</b>, the voice goes on and helps you see what carries you away, so you can choose again. Free, from 5 minutes.</p>
+              <div class="row">
+                <a class="btn btn-light" href="https://apps.apple.com/app/m%C3%A9ditation-int%C3%A9grale/id6848251309" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>App Store</a>
+                <a class="btn btn-light" href="https://play.google.com/store/apps/details?id=fr.integralsoftware.MeditationIntegrale" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z" fill="currentColor"/></svg>Google Play</a>
+              </div>
+              <button class="linkish" type="button" data-start>One more minute</button>
+            </div>
+          </div>
+
+          <div class="panel" data-panel="question" hidden>
+            <p class="which" data-line>Emotional line</p>
+            <p class="ask" data-q>What emotion went through you today without you giving it a name?</p>
+            <button class="linkish" type="button" data-next>Another question</button>
+            <p>See where you stand on each of the eleven lines, in about ten minutes.</p>
+            <a class="btn btn-light" href="lines-assessment.html">Take the free assessment</a>
+            <p class="fine">If you read French, <a href="#evolignes">Évolignes</a> asks you one question like this every day.</p>
+            <ul data-questions hidden>
+              <li data-n="2" data-l="Emotional line">What emotion went through you today without you giving it a name?</li>
+              <li data-n="9" data-l="Relational line">Who did you answer too quickly this week, without really listening?</li>
+              <li data-n="6" data-l="Needs line">What do you need right now, and who haven’t you told?</li>
+              <li data-n="7" data-l="Values line">Which value do you defend in words, but rarely in your calendar?</li>
+              <li data-n="4" data-l="Bodily line">Where does your body tighten first when something is wrong?</li>
+              <li data-n="1" data-l="Identity line">Which role do you play so well that people forget to ask how you are?</li>
+              <li data-n="3" data-l="Moral line">When were you right recently, at the cost of something important?</li>
+              <li data-n="8" data-l="Aesthetic line">What did you find beautiful today, without stopping for it?</li>
+            </ul>
+          </div>
+
+          <div class="panel" data-panel="agace" hidden>
+            <div data-step="3">
+              <h2>Think of someone who irritated you recently.</h2>
+              <p><label for="mot">What irritates you about them? A word or two is enough.</label></p>
+              <input type="text" id="mot" maxlength="60" autocomplete="off" placeholder="For example: their coldness">
+              <button class="btn btn-light" type="button" data-go="2">Continue</button>
+              <p class="fine">What you write stays on this page. Nothing is saved or sent.</p>
+            </div>
+            <div data-step="2" hidden>
+              <h2>Talk to it, as if it were in front of you.</h2>
+              <p class="ask">“<span data-word="what irritates me">what irritates me</span>”: what is it trying to protect, or to get?</p>
+              <p>Let an answer come, without correcting it.</p>
+              <button class="btn btn-light" type="button" data-go="1">I have an answer</button>
+            </div>
+            <div data-step="1" hidden>
+              <h2>What if it were also a part of you?</h2>
+              <p class="ask">“<span data-word="what irritates me">what irritates me</span>”: when does this happen to you too? Or when do you forbid it to yourself?</p>
+              <button class="btn btn-light" type="button" data-go="0">I see it</button>
+            </div>
+            <div data-step="0" hidden>
+              <h2>You just did a tiny 3‑2‑1.</h2>
+              <p>The <b>Auto‑Thérapie</b> app takes you through the full process. It is available in French only for now. In English, we can explore it together in a session.</p>
+              <a class="btn btn-light" href="booking.html?type=decouverte">Book my free 30 minutes</a>
+              <button class="linkish" type="button" data-go="3">Start again</button>
+            </div>
+          </div>
+
+          <div class="panel" data-panel="parler" hidden>
+            <h2>My name is Matthieu. I’ll listen for 30 minutes, with nothing to sell you.</h2>
+            <p>On video, for free. You tell me what brings you here, and you see whether talking with me suits you. If it does, the following sessions in English cost €30 an hour.</p>
+            <a class="btn btn-light" href="booking.html?type=decouverte">Book my free 30 minutes</a>
+            <p class="fine">This is not therapy. If you are in distress, contact a crisis line or your local emergency services.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -118,6 +197,21 @@
             <a href="#evolignes"><img src="../assets/evolignes-logo.png" alt="" width="36" height="36">Évolignes<span class="lang-tag" title="In French">FR</span></a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section id="bilan" class="block lead">
+      <div class="wrap">
+        <div>
+          <h2>Not sure where to start?</h2>
+          <p>The 11 lines assessment shows you where you have support and what you leave aside. It takes about ten minutes. It’s free, and your result appears right away, with three priorities and a small challenge for each.</p>
+          <a class="btn btn-light" href="lines-assessment.html">Take the free assessment</a>
+          <p class="fine">Your email is only requested if you want the PDF. This is a tool for reflection, not a validated psychological test.</p>
+        </div>
+        <figure>
+          <svg viewBox="0 0 340 340" role="img" aria-label="Sample assessment: a star map with eleven branches, filled to different degrees"><g fill="none" stroke="#fff" stroke-opacity=".16"><polygon points="170.0,127.1 193.2,133.9 209.0,152.2 212.5,176.1 202.4,198.1 182.1,211.2 157.9,211.2 137.6,198.1 127.5,176.1 131.0,152.2 146.8,133.9"/><polygon points="170.0,84.2 216.4,97.8 248.0,134.4 254.9,182.2 234.8,226.2 194.2,252.3 145.8,252.3 105.2,226.2 85.1,182.2 92.0,134.4 123.6,97.8"/><polygon points="170.0,40.0 240.3,60.6 288.3,116.0 298.7,188.5 268.2,255.1 206.6,294.7 133.4,294.7 71.8,255.1 41.3,188.5 51.7,116.0 99.7,60.6"/><line x1="170" y1="170" x2="170.0" y2="40.0"/><line x1="170" y1="170" x2="240.3" y2="60.6"/><line x1="170" y1="170" x2="288.3" y2="116.0"/><line x1="170" y1="170" x2="298.7" y2="188.5"/><line x1="170" y1="170" x2="268.2" y2="255.1"/><line x1="170" y1="170" x2="206.6" y2="294.7"/><line x1="170" y1="170" x2="133.4" y2="294.7"/><line x1="170" y1="170" x2="71.8" y2="255.1"/><line x1="170" y1="170" x2="41.3" y2="188.5"/><line x1="170" y1="170" x2="51.7" y2="116.0"/><line x1="170" y1="170" x2="99.7" y2="60.6"/></g><polygon points="170.0,63.4 212.2,104.4 219.7,147.3 254.9,182.2 219.1,212.6 186.8,227.4 149.9,238.6 99.3,231.3 90.2,181.5 125.1,149.5 129.2,106.6" fill="#22b3b2" fill-opacity=".28" stroke="#22b3b2" stroke-width="3" stroke-linejoin="round"/><circle cx="170.0" cy="63.4" r="4.5" fill="#fff"/><circle cx="212.2" cy="104.4" r="4.5" fill="#fff"/><circle cx="219.7" cy="147.3" r="4.5" fill="#fff"/><circle cx="254.9" cy="182.2" r="4.5" fill="#fff"/><circle cx="219.1" cy="212.6" r="4.5" fill="#fff"/><circle cx="186.8" cy="227.4" r="4.5" fill="#fff"/><circle cx="149.9" cy="238.6" r="4.5" fill="#fff"/><circle cx="99.3" cy="231.3" r="4.5" fill="#fff"/><circle cx="90.2" cy="181.5" r="4.5" fill="#fff"/><circle cx="125.1" cy="149.5" r="4.5" fill="#fff"/><circle cx="129.2" cy="106.6" r="4.5" fill="#fff"/><text x="170" y="28" text-anchor="middle" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Cognitive</text><text x="249" y="51" text-anchor="start" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Identity</text><text x="303" y="113" text-anchor="start" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Emotions</text><text x="315" y="195" text-anchor="start" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Moral</text><text x="280" y="270" text-anchor="start" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Body</text><text x="211" y="314" text-anchor="middle" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Sexuality</text><text x="129" y="314" text-anchor="middle" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Needs</text><text x="60" y="270" text-anchor="end" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Values</text><text x="25" y="195" text-anchor="end" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Aesthetic</text><text x="37" y="113" text-anchor="end" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Relations</text><text x="91" y="51" text-anchor="end" fill="#aeb3d6" font-size="12" font-family="Figtree,sans-serif">Spiritual</text></svg>
+          <figcaption>A sample map. Yours will be different.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -227,7 +321,7 @@
             <p class="app-body">Évolignes builds on Howard Gardner’s theory of multiple intelligences and on Ken Wilber’s “lines of development”. Each day, one question targets a specific line: you answer, you reflect, you take action.</p>
             <ul class="ticks">
               <li>One daily question, a few minutes are enough</li>
-              <li>Grounded in established psychological research</li>
+              <li>Inspired by Wilber’s lines and Gardner’s multiple intelligences: frameworks for reflection, not scientific measures</li>
               <li>You choose how much time you give it</li>
             </ul>
             <div class="store-row">
@@ -263,26 +357,28 @@
       </div>
     </section>
 
-    <section class="block">
+    <section id="promesse" class="block">
       <div class="wrap">
         <div class="block-head">
-          <h2>Why it works</h2>
+          <h2>What you can expect, and what I don’t promise</h2>
         </div>
-        <div class="principles">
-          <div class="principle">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 4v24M4 16h24" stroke="currentColor" stroke-width="2"/></svg>
-            <h3>Recognized frameworks</h3>
-            <p>Ken Wilber’s integral approach, the 3‑2‑1 Process for shadow work and Howard Gardner’s multiple intelligences. No made‑up recipes.</p>
+        <div class="honest">
+          <div style="--dot:var(--vert)">
+            <h3>You can expect</h3>
+            <ul>
+              <li>more accurate words for what you live through</li>
+              <li>another way to look at reactions that keep coming back</li>
+              <li>a short, regular appointment with yourself</li>
+              <li>data that stays on your phone, with no tracking and no reselling. <a href="privacy.html">Read the privacy policy</a></li>
+            </ul>
           </div>
-          <div class="principle">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25c4-1 6-4 8-8s4-9 14-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="24" r="1.6" fill="currentColor"/><circle cx="14" cy="16" r="1.6" fill="currentColor"/><circle cx="20" cy="9.5" r="1.6" fill="currentColor"/></svg>
-            <h3>Consistency over intensity</h3>
-            <p>Small, repeated practices change more than one big resolution. A clean interface and daily reminders: everything is designed to help you practice.</p>
-          </div>
-          <div class="principle">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="14" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 14v-3.5a5 5 0 0 1 10 0V14" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            <h3>Your privacy respected</h3>
-            <p>What you share with our apps stays with you, encrypted. No mandatory account, no tracking, no reselling. <a href="privacy.html">Read the privacy policy</a>.</p>
+          <div style="--dot:var(--rouge)">
+            <h3>I don’t promise</h3>
+            <ul>
+              <li>to heal you: these tools replace neither therapy nor a doctor</li>
+              <li>a scientific truth: the integral approach is a map for reflection, not a proven theory, and my apps have not been evaluated in a study</li>
+              <li>change without practice: consistency is what counts</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -293,10 +389,16 @@
         <div class="monogram"><img src="../assets/matthieu.jpg" alt="Matthieu Carrot" width="281" height="281"></div>
         <div class="about-text">
           <h2>Why I created these apps</h2>
-          <p>Hi, I’m Matthieu Carrot. I’ve been passionate about human psychology for more than ten years, and along the way I’ve come across tools for personal transformation of astonishing power.</p>
+          <p>Hi, I’m Matthieu Carrot. I’ve been passionate about human psychology for more than ten years, and along the way I’ve come across tools that helped me a great deal.</p>
           <p>These tools often stay locked away in demanding books or expensive workshops. Since I know how to code, I decided to turn them into simple apps, so that as many people as possible can practice them at home, a few minutes a day.</p>
-          <p>Thank you for using them. I hope they help you as much as they’ve helped me.</p>
-          <p class="signature">Matthieu</p>
+          <p>I am studying for a master’s degree in work psychology in Lille, France. I am not a psychologist yet, and I’d rather you know that from the start.</p>
+          <ul class="marks">
+            <li><b>Over 200 hours</b>of Nonviolent Communication</li>
+            <li><b>68 hours</b>of Gordon Method, levels 1 and 2</li>
+            <li><b>7 months</b>of integral psychology with Johann Henry</li>
+            <li><b>Child protection</b>worked with children and families</li>
+          </ul>
+          <p class="more-link"><a href="coaching.html#parcours">See my full background</a></p>
         </div>
       </div>
     </section>
@@ -387,5 +489,6 @@
   </footer>
 
   <script src="../assets/script.js?v=11" defer></script>
+  <script src="../assets/essai.js?v=1" defer></script>
 </body>
 </html>
