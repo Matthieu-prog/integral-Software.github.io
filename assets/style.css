@@ -975,3 +975,11 @@ html[lang="en"] .steps q,html[lang="en"] .three q{quotes:"“" "”"}
 .stage[data-door="agace"][data-step="2"],.stage[data-door="agace"][data-step="1"]{width:118px;margin-bottom:1.1rem}
 @media (min-width:981px){.hero-try .hero-inner{align-items:start}.stage[data-door="agace"][data-step="2"],.stage[data-door="agace"][data-step="1"]{width:128px}}
 @media (prefers-reduced-motion:reduce){.stage{transition:none}.take,.take .talk-by{animation:none}}
+
+/* Très petits écrans : le nom ne passe plus sous le bouton de langue, les prix tiennent dans leur carte */
+@media (max-width:350px){
+  .brand{font-size:.9rem;gap:.4rem}
+  .lang-switch svg{display:none}
+  .price-line{gap:.7rem}
+  .price-line strong{font-size:1.6rem}
+}

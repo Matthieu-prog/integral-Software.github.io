@@ -684,8 +684,14 @@ function sendLead(email, withResults, r, an){
   try {
     return fetch(CONFIG.formEndpoint, {method:"POST", keepalive:true,
       headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(body)})
-      .then(res=>res.ok).catch(()=>false);
+      .then(res=>res.ok ? res.json() : {}).then(j=>String(j.success)==="true").catch(()=>false);
   } catch(e){ return Promise.resolve(false); }
+}
+/* The PDF always downloads. We only say "sent" once sending has really worked (second try after 4 s). */
+async function sendLeadTwice(email, withResults, r, an){
+  if (await sendLead(email, withResults, r, an)) return true;
+  await new Promise(ok=>setTimeout(ok, 4000));
+  return sendLead(email, withResults, r, an);
 }
 async function downloadPdf(r, an, btn, err){
   err.textContent = ""; const label = btn.textContent; btn.disabled = true; btn.textContent = "Preparing the PDF…";
@@ -694,7 +700,7 @@ async function downloadPdf(r, an, btn, err){
   btn.disabled = false; btn.textContent = label;
 }
 /* Encart PDF en 2 temps : bouton -> e-mail (+ case facultative pour les résultats) -> téléchargement */
-function renderPdfCard(r, an, mode){
+function renderPdfCard(r, an, mode, sending){
   const box = document.getElementById("pdf"); if (!box) return;
   mode = mode || (state.email ? "ready" : "start");
   const intro = `<h3>📄 Your full assessment as a PDF</h3>
@@ -722,21 +728,31 @@ function renderPdfCard(r, an, mode){
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Enter a valid email address."; return; }
       if (document.getElementById("pdfHoney").value) return; // robot
       const withResults = document.getElementById("pdfOptin").checked;
-      state.email = email; if (withResults) state.sentFor = r.date; save();
-      sendLead(email, withResults, r, an);
-      renderPdfCard(r, an, "ready");
+      state.email = email; save();
+      renderPdfCard(r, an, "ready", withResults);
       const btn = document.getElementById("pdfDl");
-      downloadPdf(r, an, btn, document.getElementById("pdfErr"));
+      const pdfDone = downloadPdf(r, an, btn, document.getElementById("pdfErr"));
+      sendLeadTwice(email, withResults, r, an).then(async ok => {
+        if (!withResults) return;
+        await pdfDone;
+        if (ok) { state.sentFor = r.date; save(); }
+        const last = state.history[state.history.length-1];
+        if (state.email !== email || !last || last.date !== r.date) return; // other address or new assessment meanwhile
+        renderPdfCard(r, an, "ready");
+        if (ok) return;
+        document.getElementById("lateOptin").checked = true;
+        document.getElementById("lateErr").innerHTML = `Your results could not be sent. Check your connection and try again, or write to <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.`;
+      });
     };
     return;
   }
   // mode "ready"
   const sent = state.sentFor === r.date;
   box.innerHTML = intro + `
-    <p class="small" style="margin-top:12px;color:var(--green)">✓ Address saved: ${esc(state.email)}${sent ? "<br>✓ Your results have been sent to Matthieu." : ""}</p>
+    <p class="small" style="margin-top:12px;color:var(--green)">✓ Address saved: ${esc(state.email)}${sent ? "<br>✓ Your results have been sent to Matthieu." : sending ? "<br>Sending your results to Matthieu…" : ""}</p>
     <button class="btn btn-primary" id="pdfDl" style="margin-top:12px">Download my PDF assessment</button>
     <p class="err" id="pdfErr"></p>
-    ${sent ? "" : `<div class="sent">
+    ${sent || sending ? "" : `<div class="sent">
       <label class="consent" style="margin-top:0"><input type="checkbox" id="lateOptin"><span>Also send my results to Matthieu Carrot, so he can get back to me about my assessment.</span></label>
       <button class="btn btn-ghost" id="lateSend">Send my results to Matthieu</button>
       <p class="err" id="lateErr"></p></div>`}
