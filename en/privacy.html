@@ -82,7 +82,7 @@
   <table>
     <thead><tr><th>Service</th><th>When</th><th>Data</th><th>Where</th></tr></thead>
     <tbody>
-      <tr><td>RevenueCat</td><td>Purchases in Auto‑Thérapie, Évolignes and Méditation intégrale (stages journey)</td><td>Random identifier and purchase information, with no link to your identity</td><td>United States</td></tr>
+      <tr><td>RevenueCat</td><td>Purchases in Auto‑Thérapie, Évolignes and Méditation intégrale (stages journey)</td><td>Random identifier, purchase information and estimated country, with no link to your identity</td><td>United States</td></tr>
       <tr><td>FormSubmit</td><td><a href="#bilan-lignes">Évolignes assessment</a> (PDF in exchange for an email), Méditation intégrale news sign‑up, and workshop requests (page in French)</td><td>Email; assessment results only if you tick the box; for a workshop request, your name and message</td><td>Possibly outside the EU</td></tr>
       <tr><td>Cal.com</td><td><a href="#rendez-vous">Booking a session</a></td><td>Name, email, time slot, message</td><td>Possibly outside the EU</td></tr>
       <tr><td>Stripe</td><td>Paying for sessions</td><td>Payment data, never passed on to us</td><td>Possibly outside the EU</td></tr>
@@ -96,7 +96,7 @@
 <!-- Auto-Thérapie et Évolignes : même politique -->
 <section class="pol" id="commune">
   <div class="head"><img id="c-logo" src="../assets/autotherapie-logo.png" alt=""><h2 id="c-name">Auto-Thérapie and Évolignes</h2></div>
-  <p class="d">Auto-Thérapie and Évolignes apps · updated December 19, 2026</p>
+  <p class="d">Auto-Thérapie and Évolignes apps · updated December 26, 2026</p>
 
   <h3>General information</h3>
   <p>These apps are published by Intégral Software (Matthieu CARROT). For any question: <a href="mailto:contact@integralsoftware.fr">contact@integralsoftware.fr</a>.</p>
@@ -108,12 +108,19 @@
   <p>Emails we receive are used only to answer your requests and are not passed on to third parties. Purchase information is used only to activate and verify your full version.</p>
 
   <h3>Data sharing</h3>
-  <p>No data is sold or used for advertising. Only purchase information is processed by RevenueCat, our technical provider.</p>
+  <p>No data is sold or used for advertising. Only RevenueCat, our technical provider, processes purchase information and the few details described below.</p>
 
   <h3>Retention</h3>
   <p>Emails are kept only as long as needed to answer your requests. Purchase information is kept by RevenueCat for as long as needed to manage your purchases.</p>
 
   <h3>Your rights</h3>
+  <p>In Auto‑Thérapie, from version 2:</p>
+  <ul>
+    <li>You can export your processes, as a PDF booklet or a text document.</li>
+    <li>Three processes are free. To do more, you need a subscription.</li>
+    <li>Export and backup are not limited, with or without a subscription.</li>
+  </ul>
+  <p>In version 1 of Auto‑Thérapie:</p>
   <ul>
     <li>You can export all your profile data in JSON format.</li>
     <li>You can copy or transfer the processes created in the app.</li>
@@ -123,17 +130,21 @@
   <h4>How to make a request</h4>
   <p>You exercise these rights directly in the app, using the buttons provided.</p>
 
+  <h3>The Auto‑Thérapie backup</h3>
+  <p>In Auto‑Thérapie, from version 2, you can turn on an automatic backup. It is off by default. Your processes are then encrypted with your password, on your phone, and the file joins your iCloud or Google backup. Neither Apple, nor Google, nor we can read it. If you lose that password, nobody can open it.</p>
+
   <h3>Data security</h3>
-  <p>All your data is stored on your phone, encrypted. Secure, encrypted online storage is planned; it is not available yet.</p>
+  <p>All your data is stored on your phone. Auto‑Thérapie keeps your processes in the phone’s encrypted storage. Évolignes keeps your settings in the space reserved for the app.</p>
 
   <h3>International transfers</h3>
-  <p>The content of your processes stays on your phone. Purchase information processed by RevenueCat, Inc. is hosted in the United States, under its data processing agreement.</p>
+  <p>The content of your processes stays on your phone, unless you export it or turn on the encrypted backup. Purchase information processed by RevenueCat, Inc. is hosted in the United States, under its data processing agreement.</p>
 
   <h3>RevenueCat (purchase management)</h3>
   <p>To know whether you have bought the full version, the app uses the RevenueCat service (RevenueCat, Inc., United States). It receives:</p>
   <ul>
     <li>a random identifier created by the app, linked neither to your name, nor to your email, nor to your Apple or Google account;</li>
     <li>technical information about the device (model, last time the app was opened);</li>
+    <li>your country, estimated from your connection’s IP address. Your precise location is never requested;</li>
     <li>purchase information sent by the App Store or Google Play (product, dates, price, renewal or refund status).</li>
   </ul>
   <p>RevenueCat receives neither your payment details, nor the content of your processes, nor any advertising identifier. It acts as a processor, to carry out your purchase.</p>
