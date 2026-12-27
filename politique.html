@@ -68,7 +68,8 @@
     <thead><tr><th>Service</th><th>Quand</th><th>Données</th><th>Où</th></tr></thead>
     <tbody>
       <tr><td>RevenueCat</td><td>Achats dans Auto-Thérapie, Évolignes et Méditation intégrale (parcours des stades)</td><td>Identifiant aléatoire, informations d’achat, pays estimé, sans lien avec votre identité</td><td>États-Unis</td></tr>
-      <tr><td>FormSubmit</td><td><a href="#bilan-lignes">Bilan Évolignes</a> (PDF contre e-mail), inscription aux nouveautés de Méditation intégrale et <a href="#rendez-vous">demande d’atelier</a></td><td>E-mail&nbsp;; résultats du bilan seulement si vous cochez la case&nbsp;; pour un atelier, votre nom et votre message</td><td>Hors UE possible</td></tr>
+      <tr><td>Google (Apps Script et Gmail)</td><td><a href="#bilan-evolignes">Bilan demandé par e‑mail</a> dans l’application Évolignes (version 2)</td><td>Adresse e‑mail et bilan</td><td>Hors UE possible</td></tr>
+      <tr><td>FormSubmit</td><td><a href="#bilan-lignes">Bilan du site et de la version 1 d’Évolignes</a> (PDF contre e-mail), inscription aux nouveautés de Méditation intégrale et <a href="#rendez-vous">demande d’atelier</a></td><td>E-mail&nbsp;; résultats du bilan seulement si vous cochez la case&nbsp;; pour un atelier, votre nom et votre message</td><td>Hors UE possible</td></tr>
       <tr><td>Cal.com</td><td><a href="#rendez-vous">Réservation d’une séance</a></td><td>Nom, e-mail, créneau, message</td><td>Hors UE possible</td></tr>
       <tr><td>Stripe</td><td>Paiement des séances</td><td>Données de paiement, jamais transmises à nous</td><td>Hors UE possible</td></tr>
       <tr><td>Apple et Google</td><td>Téléchargement, achats, sauvegardes, iCloud, Santé et Health Connect</td><td>Selon vos réglages et leurs propres règles</td><td>Selon le service</td></tr>
@@ -81,19 +82,19 @@
 <!-- Auto-Thérapie et Évolignes : même politique -->
 <section class="pol" id="commune">
   <div class="head"><img id="c-logo" src="assets/autotherapie-logo.png" alt=""><h2 id="c-name">Auto-Thérapie et Évolignes</h2></div>
-  <p class="d">Applications Auto-Thérapie et Évolignes · mise à jour le 26 décembre 2026</p>
+  <p class="d">Applications Auto-Thérapie et Évolignes · mise à jour le 27 décembre 2026</p>
 
   <h3>Informations générales</h3>
   <p>Ces applications sont éditées par Intégral Software (CARROT Matthieu). Pour toute question : <a href="mailto:contact@integralsoftware.fr">contact@integralsoftware.fr</a>.</p>
 
   <h3>Collecte des données</h3>
-  <p>Nous ne collectons aucune donnée qui permette de vous identifier, à l'exception des e-mails que vous nous envoyez à l'adresse de contact et de ce que vous choisissez de nous transmettre (voir le <a href="#bilan-lignes">bilan gratuit des 11 lignes</a>). Pour gérer les achats de la version complète, l'application utilise le service RevenueCat, décrit ci-dessous.</p>
+  <p>Nous ne collectons aucune donnée qui permette de vous identifier, à l'exception des e-mails que vous nous envoyez à l'adresse de contact et de ce que vous choisissez de nous transmettre (voir le <a href="#bilan-lignes">bilan gratuit des 11 lignes</a> et le <a href="#bilan-evolignes">bilan d’Évolignes demandé par e‑mail</a>). Pour gérer les achats de la version complète, l'application utilise le service RevenueCat, décrit ci-dessous.</p>
 
   <h3>Utilisation des données</h3>
   <p>Les e-mails reçus servent uniquement à répondre à vos demandes et ne sont pas communiqués à des tiers. Les informations d'achat servent uniquement à activer et à vérifier votre version complète.</p>
 
   <h3>Partage des données</h3>
-  <p>Aucune donnée n'est vendue ni utilisée à des fins publicitaires. Seul RevenueCat, notre prestataire technique, traite les informations d'achat et les quelques informations décrites plus bas.</p>
+  <p>Aucune donnée n'est vendue ni utilisée à des fins publicitaires. Seul RevenueCat, notre prestataire technique, traite les informations d'achat et les quelques informations décrites plus bas. Le <a href="#bilan-evolignes">bilan d’Évolignes demandé par e‑mail</a>, lui, passe par Google.</p>
 
   <h3>Durée de conservation</h3>
   <p>Les e-mails sont gardés seulement le temps nécessaire pour répondre à vos demandes. Les informations d'achat sont conservées par RevenueCat le temps nécessaire à la gestion de vos achats.</p>
@@ -118,8 +119,11 @@
   <h3>La sauvegarde d’Auto‑Thérapie</h3>
   <p>Dans Auto‑Thérapie, à partir de la version 2, vous pouvez activer une sauvegarde automatique. Elle est coupée au départ. Vos processus sont alors chiffrés avec votre mot de passe, sur votre téléphone, puis le fichier rejoint votre sauvegarde iCloud ou Google. Ni Apple, ni Google, ni nous ne pouvons le lire. Si vous perdez ce mot de passe, personne ne pourra l’ouvrir.</p>
 
+  <h3>La sauvegarde d’Évolignes</h3>
+  <p>À partir de la version 2, Évolignes garde une copie de vos lignes, de vos notes et de vos bilans, pour que vous les retrouviez sur un nouveau téléphone. Sur iPhone et iPad, cette copie va dans votre espace iCloud. Elle est activée au départ. Vous pouvez la couper dans <i>Réglages</i>, <i>Ma sauvegarde</i>&nbsp;: la copie de cet appareil est alors effacée. Sur Android, c’est la sauvegarde de votre compte Google qui s’en charge, si elle est activée sur votre téléphone. Nous n’avons accès ni à l’une ni à l’autre.</p>
+
   <h3>Sécurité des données</h3>
-  <p>Toutes vos données sont enregistrées sur votre téléphone. Auto‑Thérapie garde vos processus dans le stockage chiffré du téléphone. Évolignes garde vos réglages dans l’espace réservé à l’application.</p>
+  <p>Toutes vos données sont enregistrées sur votre téléphone. Auto‑Thérapie garde vos processus dans le stockage chiffré du téléphone. Évolignes garde vos réglages, vos notes et vos bilans dans l’espace réservé à l’application.</p>
 
   <h3>Transferts internationaux</h3>
   <p>Le contenu de vos processus reste sur votre téléphone, sauf si vous l’exportez ou si vous activez la sauvegarde chiffrée. Les informations d'achat traitées par RevenueCat, Inc. sont hébergées aux États-Unis, dans le cadre de son accord de traitement des données.</p>
@@ -207,7 +211,8 @@
 <!-- Bilan gratuit des 11 lignes -->
 <section id="bilan-lignes" style="margin-top:4rem;padding-top:3rem;border-top:1px solid var(--line);scroll-margin-top:90px">
   <h2>Bilan gratuit des 11 lignes d’intelligence</h2>
-  <p class="d">Page <a href="bilan-lignes.html">Bilan de vos 11 lignes</a> (et sa <a href="en/lines-assessment.html" hreflang="en">version anglaise</a>), sur le site et dans l’application Évolignes · mise à jour le 19 décembre 2026</p>
+  <p class="d">Page <a href="bilan-lignes.html">Bilan de vos 11 lignes</a> (et sa <a href="en/lines-assessment.html" hreflang="en">version anglaise</a>), sur le site et dans la version 1 de l’application Évolignes · mise à jour le 27 décembre 2026</p>
+  <p>À partir de la version 2 d’Évolignes, le bilan se fait dans l’application&nbsp;: voir <a href="#bilan-evolignes">le bilan d’Évolignes par e‑mail</a>.</p>
 
   <h3>Vos réponses restent sur votre appareil</h3>
   <p>Vos réponses, vos scores et l’historique de vos bilans sont calculés et enregistrés dans votre navigateur. Ils ne nous sont pas envoyés. Le PDF de votre bilan est créé sur votre appareil. Pour tout effacer, supprimez les données de ce site dans les réglages de votre navigateur.</p>
@@ -234,6 +239,11 @@
 
   <h3>Ressources techniques</h3>
   <p>Les polices et la bibliothèque de création du PDF sont hébergées sur ce site. La page ne charge aucun traceur et ne contacte aucun autre service, sauf FormSubmit lorsque vous demandez le PDF ou envoyez vos résultats.</p>
+
+  <h3 id="bilan-evolignes" style="scroll-margin-top:90px">Le bilan d’Évolignes par e‑mail (version 2)</h3>
+  <p>Dans l’application, vous pouvez faire votre bilan sans donner d’adresse. Si vous demandez à le recevoir en PDF, vous indiquez votre adresse et cochez une case. Nous recevons alors votre adresse et une copie de votre bilan. Il peut toucher à votre vie intime&nbsp;: il n’est jamais envoyé sans cette case.</p>
+  <p>Une seconde case, facultative, nous autorise à vous écrire pour vous aider à aller plus loin.</p>
+  <p>L’envoi passe par Google, qui peut traiter ces données hors de l’Union européenne. Nous les gardons au plus un an après notre dernier échange. Vous pouvez retirer votre accord et les faire effacer à tout moment, en écrivant à <a href="mailto:contact@integralsoftware.fr">contact@integralsoftware.fr</a>.</p>
 </section>
 
 <!-- Site web et prise de rendez-vous -->
@@ -289,7 +299,7 @@
       var id=location.hash.slice(1), a=null;
       for(var i=0;i<links.length;i++){ var on=links[i].getAttribute("href")==="#"+id; links[i].setAttribute("aria-current",on?"true":"false"); if(on)a=links[i]; }
       C.classList.remove("on"); M.classList.remove("on"); root.classList.toggle("js-on",!!a);
-      if(!a) return;
+      if(!a){ var T=id&&document.getElementById(id); if(T&&scroll)T.scrollIntoView(); return; }
       var S=a.dataset.s==="commune"?C:M;
       if(S===C){ document.getElementById("c-name").textContent=a.dataset.n; document.getElementById("c-logo").src=a.dataset.i; }
       S.classList.add("on"); if(scroll)S.scrollIntoView({behavior:scroll==="now"?"auto":"smooth"});
