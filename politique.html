@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Politique de confidentialité — Intégral Software</title>
-  <meta name="description" content="Politique de confidentialité des applications d’Intégral Software : Auto-Thérapie, Évolignes et Méditation intégrale.">
+  <meta name="description" content="Politique de confidentialité des applications d’Intégral Software : Auto-Thérapie, Évolignes, Méditation intégrale et Éclosion CNV.">
   <link rel="canonical" href="https://integralsoftware.fr/politique.html">
   <meta name="theme-color" content="#141735">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -17,6 +17,7 @@
   <link rel="alternate" hreflang="x-default" href="https://integralsoftware.fr/en/privacy.html">
   <script src="assets/lang.js?v=3"></script>
   <link rel="stylesheet" href="assets/style.css?v=20">
+  <style>.pick.four{grid-template-columns:repeat(4,1fr)}@media (max-width:900px){.pick.four{grid-template-columns:repeat(2,1fr)}}@media (max-width:640px){.pick.four{grid-template-columns:1fr}}</style>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -50,10 +51,11 @@
     </div>
     <div class="wrap">
       <div class="legal" style="max-width:none;padding-bottom:0">
-      <div class="pick">
+      <div class="pick four">
         <a href="#auto-therapie" data-s="commune" data-n="Auto-Thérapie" data-i="assets/autotherapie-logo.png"><img src="assets/autotherapie-logo.png" alt=""><span>Auto-Thérapie<small>Processus 3-2-1</small></span></a>
         <a href="#evolignes" data-s="commune" data-n="Évolignes" data-i="assets/evolignes-logo.png"><img src="assets/evolignes-logo.png" alt=""><span>Évolignes</span></a>
         <a href="#meditation-integrale" data-s="meditation"><img src="assets/meditation-logo.png" alt=""><span>Méditation intégrale</span></a>
+        <a href="#eclosion" data-s="eclosion"><img src="assets/eclosion-cnv-logo.png" alt=""><span>Éclosion CNV<small>En préparation</small></span></a>
       </div>
       <p class="hint">Touchez une application ci-dessus.</p>
       </div>
@@ -67,8 +69,10 @@
   <table>
     <thead><tr><th>Service</th><th>Quand</th><th>Données</th><th>Où</th></tr></thead>
     <tbody>
-      <tr><td>RevenueCat</td><td>Achats dans Auto-Thérapie, Évolignes et Méditation intégrale (parcours des stades)</td><td>Identifiant aléatoire, informations d’achat, pays estimé, sans lien avec votre identité</td><td>États-Unis</td></tr>
+      <tr><td>RevenueCat</td><td>Achats dans Auto-Thérapie, Évolignes et Méditation intégrale (parcours des stades), et plus tard dans <a href="#eclosion">Éclosion CNV</a></td><td>Identifiant aléatoire, informations d’achat, pays estimé, sans lien avec votre identité. Pour Éclosion CNV&nbsp;: identifiant relié à votre compte, si vous en avez un</td><td>États-Unis</td></tr>
       <tr><td>Google (Apps Script et Gmail)</td><td><a href="#bilan-evolignes">Bilan demandé par e‑mail</a> dans l’application Évolignes (version 2)</td><td>Adresse e‑mail et bilan</td><td>Hors UE possible</td></tr>
+      <tr><td>Google Firebase</td><td><a href="#eclosion">Éclosion CNV</a>, seulement avec un compte</td><td>E‑mail et mot de passe du compte, adresses IP de connexion, membres des groupes, dates, contenus partagés chiffrés</td><td>États-Unis et hors UE possible</td></tr>
+      <tr><td>Mistral AI</td><td><a href="#eclosion">Éclosion CNV</a>, seulement si vous utilisez l’assistant</td><td>Ce que vous venez d’écrire et les besoins choisis</td><td>France</td></tr>
       <tr><td>FormSubmit</td><td><a href="#bilan-lignes">Bilan du site et de la version 1 d’Évolignes</a> (PDF contre e-mail), inscription aux nouveautés de Méditation intégrale et <a href="#rendez-vous">demande d’atelier</a></td><td>E-mail&nbsp;; résultats du bilan seulement si vous cochez la case&nbsp;; pour un atelier, votre nom et votre message</td><td>Hors UE possible</td></tr>
       <tr><td>Cal.com</td><td><a href="#rendez-vous">Réservation d’une séance</a></td><td>Nom, e-mail, créneau, message</td><td>Hors UE possible</td></tr>
       <tr><td>Stripe</td><td>Paiement des séances</td><td>Données de paiement, jamais transmises à nous</td><td>Hors UE possible</td></tr>
@@ -208,6 +212,37 @@
   <p>Cette politique peut évoluer avec l'application. La date de mise à jour figure en haut de cette section.</p>
 </section>
 
+<!-- Éclosion CNV -->
+<section class="pol" id="eclosion">
+  <div class="head"><img src="assets/eclosion-cnv-logo.png" alt=""><h2>Éclosion CNV</h2></div>
+  <p class="d">Application Éclosion CNV, en préparation. Cette section s’appliquera dès sa sortie · mise à jour le 28 décembre 2026</p>
+  <div class="box"><p><b>En bref.</b> Vous pouvez utiliser Éclosion CNV sans compte. Ce que vous écrivez est chiffré sur votre téléphone. Aucune publicité, aucun traceur.</p></div>
+
+  <h3>Sur votre téléphone</h3>
+  <p>Vos processus, vos scores, votre prénom et vos réglages y sont enregistrés, chiffrés. Nous ne pouvons pas les lire. Vous pouvez les effacer dans Paramètres.</p>
+
+  <h3>La sauvegarde</h3>
+  <p>Elle est coupée au départ. Si vous l’activez, une copie chiffrée avec votre mot de passe rejoint votre iCloud ou votre compte Google. Ni Apple, ni Google, ni nous ne pouvons la lire. Si vous perdez ce mot de passe, personne ne pourra l’ouvrir.</p>
+
+  <h3>Le compte gratuit</h3>
+  <p>Il sert seulement à partager à plusieurs et à demander un avis à l’assistant. Il contient votre adresse e‑mail et votre mot de passe, gérés par Firebase, un service de Google, aux États‑Unis. Google garde aussi les adresses IP de connexion quelques semaines.</p>
+
+  <h3>À plusieurs</h3>
+  <p>Ce que vous partagez passe par les serveurs de Google, chiffré avec une clé que seuls les membres du groupe possèdent. Nous voyons seulement quels comptes font partie de quel groupe, et les dates.</p>
+
+  <h3>L’assistant</h3>
+  <p>Quand vous touchez son bouton, ce que vous venez d’écrire et les besoins choisis sont envoyés à Mistral AI, une entreprise française, qui prépare la réponse. Votre prénom et votre adresse e‑mail ne sont pas envoyés. Nous ne gardons pas ces textes. Mistral AI peut les conserver un temps limité pour repérer les abus. Nous avons refusé qu’ils servent à entraîner ses modèles. Évitez d’y écrire des noms ou des informations de santé.</p>
+
+  <h3>L’abonnement</h3>
+  <p>Il est vérifié par RevenueCat, aux États‑Unis. Ce service reçoit les informations d’achat, un identifiant et votre pays estimé. Si vous avez un compte, cet identifiant est relié à votre compte.</p>
+
+  <h3>Supprimer</h3>
+  <p>Paramètres, puis Supprimer mon compte. Votre compte et ce que vous avez partagé sont effacés. L’abonnement s’arrête à part, dans les réglages de votre téléphone.</p>
+
+  <h3>Vos droits</h3>
+  <p>Vous pouvez demander l’accès à vos données, leur rectification ou leur suppression à <a href="mailto:contact@integralsoftware.fr">contact@integralsoftware.fr</a>, et saisir la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
+</section>
+
 <!-- Bilan gratuit des 11 lignes -->
 <section id="bilan-lignes" style="margin-top:4rem;padding-top:3rem;border-top:1px solid var(--line);scroll-margin-top:90px">
   <h2>Bilan gratuit des 11 lignes d’intelligence</h2>
@@ -294,13 +329,13 @@
   <script>
   (function(){
     var root=document.documentElement; root.classList.remove("nojs");
-    var links=document.querySelectorAll(".pick a"), C=document.getElementById("commune"), M=document.getElementById("meditation");
+    var links=document.querySelectorAll(".pick a"), C=document.getElementById("commune"), M=document.getElementById("meditation"), E=document.getElementById("eclosion");
     function show(scroll){
       var id=location.hash.slice(1), a=null;
       for(var i=0;i<links.length;i++){ var on=links[i].getAttribute("href")==="#"+id; links[i].setAttribute("aria-current",on?"true":"false"); if(on)a=links[i]; }
-      C.classList.remove("on"); M.classList.remove("on"); root.classList.toggle("js-on",!!a);
+      C.classList.remove("on"); M.classList.remove("on"); E.classList.remove("on"); root.classList.toggle("js-on",!!a);
       if(!a){ var T=id&&document.getElementById(id); if(T&&scroll)T.scrollIntoView(); return; }
-      var S=a.dataset.s==="commune"?C:M;
+      var S=a.dataset.s==="commune"?C:a.dataset.s==="meditation"?M:E;
       if(S===C){ document.getElementById("c-name").textContent=a.dataset.n; document.getElementById("c-logo").src=a.dataset.i; }
       S.classList.add("on"); if(scroll)S.scrollIntoView({behavior:scroll==="now"?"auto":"smooth"});
     }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy — Intégral Software</title>
-  <meta name="description" content="Privacy policy for the Intégral Software apps (Auto‑Thérapie, Évolignes, Méditation intégrale), the free 11‑lines assessment and the integralsoftware.fr website.">
+  <meta name="description" content="Privacy policy for the Intégral Software apps (Auto‑Thérapie, Évolignes, Méditation intégrale, Éclosion CNV), the free 11‑lines assessment and the integralsoftware.fr website.">
   <link rel="canonical" href="https://integralsoftware.fr/en/privacy.html">
   <meta name="theme-color" content="#141735">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -19,12 +19,13 @@
   <link rel="preload" href="../assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css?v=20">
+  <style>.pick.four{grid-template-columns:repeat(4,1fr)}@media (max-width:900px){.pick.four{grid-template-columns:repeat(2,1fr)}}@media (max-width:640px){.pick.four{grid-template-columns:1fr}}</style>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:site_name" content="Intégral Software">
   <meta property="og:title" content="Privacy policy — Intégral Software">
-  <meta property="og:description" content="Privacy policy for the Intégral Software apps (Auto‑Thérapie, Évolignes, Méditation intégrale), the free 11‑lines assessment and the integralsoftware.fr website.">
+  <meta property="og:description" content="Privacy policy for the Intégral Software apps (Auto‑Thérapie, Évolignes, Méditation intégrale, Éclosion CNV), the free 11‑lines assessment and the integralsoftware.fr website.">
   <meta property="og:url" content="https://integralsoftware.fr/en/privacy.html">
   <meta property="og:image" content="https://integralsoftware.fr/assets/og-image-en.jpg">
   <meta property="og:image:width" content="1200">
@@ -66,10 +67,11 @@
     </div>
     <div class="wrap">
       <div class="legal" style="max-width:none;padding-bottom:0">
-      <div class="pick">
+      <div class="pick four">
         <a href="#auto-therapie" data-s="commune" data-n="Auto-Thérapie" data-i="../assets/autotherapie-logo.png"><img src="../assets/autotherapie-logo.png" alt=""><span>Auto-Thérapie<small>3-2-1 Process</small></span></a>
         <a href="#evolignes" data-s="commune" data-n="Évolignes" data-i="../assets/evolignes-logo.png"><img src="../assets/evolignes-logo.png" alt=""><span>Évolignes</span></a>
         <a href="#meditation-integrale" data-s="meditation"><img src="../assets/meditation-logo.png" alt=""><span>Integral Meditation<small>Méditation intégrale</small></span></a>
+        <a href="#eclosion" data-s="eclosion"><img src="../assets/eclosion-cnv-logo.png" alt=""><span>Éclosion CNV<small>In preparation</small></span></a>
       </div>
       <p class="hint">Tap an app above.</p>
       </div>
@@ -82,8 +84,10 @@
   <table>
     <thead><tr><th>Service</th><th>When</th><th>Data</th><th>Where</th></tr></thead>
     <tbody>
-      <tr><td>RevenueCat</td><td>Purchases in Auto‑Thérapie, Évolignes and Méditation intégrale (stages journey)</td><td>Random identifier, purchase information and estimated country, with no link to your identity</td><td>United States</td></tr>
+      <tr><td>RevenueCat</td><td>Purchases in Auto‑Thérapie, Évolignes and Méditation intégrale (stages journey), and later in <a href="#eclosion">Éclosion CNV</a></td><td>Random identifier, purchase information and estimated country, with no link to your identity. For Éclosion CNV: identifier linked to your account, if you have one</td><td>United States</td></tr>
       <tr><td>Google (Apps Script and Gmail)</td><td><a href="#bilan-evolignes">Assessment requested by email</a> in the Évolignes app (version 2)</td><td>Email address and assessment</td><td>Possibly outside the EU</td></tr>
+      <tr><td>Google Firebase</td><td><a href="#eclosion">Éclosion CNV</a>, only with an account</td><td>Account email and password, login IP addresses, group members, dates, encrypted shared content</td><td>United States and possibly elsewhere outside the EU</td></tr>
+      <tr><td>Mistral AI</td><td><a href="#eclosion">Éclosion CNV</a>, only if you use the assistant</td><td>What you have just written and the needs you chose</td><td>France</td></tr>
       <tr><td>FormSubmit</td><td><a href="#bilan-lignes">Assessment on the website and in version 1 of Évolignes</a> (PDF in exchange for an email), Méditation intégrale news sign‑up, and workshop requests (page in French)</td><td>Email; assessment results only if you tick the box; for a workshop request, your name and message</td><td>Possibly outside the EU</td></tr>
       <tr><td>Cal.com</td><td><a href="#rendez-vous">Booking a session</a></td><td>Name, email, time slot, message</td><td>Possibly outside the EU</td></tr>
       <tr><td>Stripe</td><td>Paying for sessions</td><td>Payment data, never passed on to us</td><td>Possibly outside the EU</td></tr>
@@ -223,6 +227,37 @@
   <p>This policy may change along with the app. The date of the latest update is shown at the top of this section.</p>
 </section>
 
+<!-- Éclosion CNV -->
+<section class="pol" id="eclosion">
+  <div class="head"><img src="../assets/eclosion-cnv-logo.png" alt=""><h2>Éclosion CNV</h2></div>
+  <p class="d">Éclosion CNV app, in preparation. This section will apply from its release · updated December 28, 2026</p>
+  <div class="box"><p><b>In short.</b> You can use Éclosion CNV without an account. What you write is encrypted on your phone. No advertising and no trackers.</p></div>
+
+  <h3>On your phone</h3>
+  <p>Your processes, scores, first name and settings are stored there, encrypted. We cannot read them. You can delete them in Settings.</p>
+
+  <h3>Backup</h3>
+  <p>It is off by default. If you turn it on, a copy encrypted with your password joins your iCloud or your Google account. Neither Apple, nor Google, nor we can read it. If you lose that password, nobody can open it.</p>
+
+  <h3>The free account</h3>
+  <p>It is only used to share with others and to ask the assistant for feedback. It holds your email address and password, managed by Firebase, a Google service, in the United States. Google also keeps login IP addresses for a few weeks.</p>
+
+  <h3>With others</h3>
+  <p>What you share goes through Google’s servers, encrypted with a key that only the group members have. We only see which accounts belong to which group, and the dates.</p>
+
+  <h3>The assistant</h3>
+  <p>When you tap its button, what you have just written and the needs you chose are sent to Mistral AI, a French company, which prepares the answer. Your first name and email address are not sent. We do not keep these texts. Mistral AI may keep them for a limited time to detect abuse. We have opted out of their use to train its models. Avoid writing names or health information.</p>
+
+  <h3>The subscription</h3>
+  <p>It is checked by RevenueCat, in the United States. This service receives purchase information, an identifier and your estimated country. If you have an account, that identifier is linked to it.</p>
+
+  <h3>Deleting</h3>
+  <p>Settings, then Delete my account. Your account and what you shared are deleted. The subscription is stopped separately, in your phone’s settings.</p>
+
+  <h3>Your rights</h3>
+  <p>You can ask to access, correct or delete your data by writing to <a href="mailto:contact@integralsoftware.fr">contact@integralsoftware.fr</a>. You can also lodge a complaint with the CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
+</section>
+
 <section id="bilan-lignes" style="margin-top:4rem;padding-top:3rem;border-top:1px solid var(--line);scroll-margin-top:90px">
   <h2>Free assessment of the 11 lines of intelligence</h2>
   <p class="d"><a href="lines-assessment.html">11‑lines assessment</a> page (also available <a href="../bilan-lignes.html" hreflang="fr">in French</a>), on the website and in version 1 of the Évolignes app · updated December 27, 2026</p>
@@ -306,13 +341,13 @@
   <script>
   (function(){
     var root=document.documentElement; root.classList.remove("nojs");
-    var links=document.querySelectorAll(".pick a"), C=document.getElementById("commune"), M=document.getElementById("meditation");
+    var links=document.querySelectorAll(".pick a"), C=document.getElementById("commune"), M=document.getElementById("meditation"), E=document.getElementById("eclosion");
     function show(scroll){
       var id=location.hash.slice(1), a=null;
       for(var i=0;i<links.length;i++){ var on=links[i].getAttribute("href")==="#"+id; links[i].setAttribute("aria-current",on?"true":"false"); if(on)a=links[i]; }
-      C.classList.remove("on"); M.classList.remove("on"); root.classList.toggle("js-on",!!a);
+      C.classList.remove("on"); M.classList.remove("on"); E.classList.remove("on"); root.classList.toggle("js-on",!!a);
       if(!a){ var T=id&&document.getElementById(id); if(T&&scroll)T.scrollIntoView(); return; }
-      var S=a.dataset.s==="commune"?C:M;
+      var S=a.dataset.s==="commune"?C:a.dataset.s==="meditation"?M:E;
       if(S===C){ document.getElementById("c-name").textContent=a.dataset.n; document.getElementById("c-logo").src=a.dataset.i; }
       S.classList.add("on"); if(scroll)S.scrollIntoView({behavior:scroll==="now"?"auto":"smooth"});
     }
