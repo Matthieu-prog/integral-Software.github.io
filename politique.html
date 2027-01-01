@@ -37,7 +37,7 @@
         <a class="nav-accent" href="accompagnement.html">Accompagnement</a>
         <a href="ateliers.html">Groupes et entreprises</a>
         <a href="index.html#about">À propos</a>
-        <a class="nav-cta" href="bilan-lignes.html">Bilan gratuit</a>
+        <a class="nav-cta" href="bilan-integral.html">Bilan gratuit</a>
       </nav>
     </div>
   </header>
@@ -73,7 +73,7 @@
       <tr><td>Google (Apps Script et Gmail)</td><td><a href="#bilan-evolignes">Bilan demandé par e-mail</a> dans l’application Évolignes (version 2)</td><td>Adresse e-mail et bilan</td><td>Hors UE possible</td></tr>
       <tr><td>Google Firebase</td><td><a href="#eclosion">Éclosion CNV</a>, seulement avec un compte</td><td>E-mail et mot de passe du compte, adresses IP de connexion, membres des groupes, dates, contenus partagés chiffrés</td><td>États-Unis et hors UE possible</td></tr>
       <tr><td>Mistral AI</td><td><a href="#eclosion">Éclosion CNV</a>, seulement si vous utilisez l’assistant</td><td>Ce que vous venez d’écrire et les besoins choisis</td><td>France</td></tr>
-      <tr><td>Google (Apps Script et Gmail)</td><td><a href="#bilan-lignes">Bilan du site et de la version 1 d’Évolignes</a> (PDF contre e-mail) et <a href="#rendez-vous">demande d’atelier</a></td><td>E-mail&nbsp;; résultats du bilan seulement si vous cochez la case&nbsp;; pour un atelier, votre nom et votre message</td><td>Hors UE possible</td></tr>
+      <tr><td>Google (Apps Script et Gmail)</td><td><a href="#bilan-integral">Bilan intégral</a>, seulement si vous envoyez votre carte, <a href="#bilan-lignes">bilan des 11 lignes</a> (PDF contre e-mail) et <a href="#rendez-vous">demande d’atelier</a></td><td>E-mail&nbsp;; réponses et résultats d’un bilan seulement si vous cochez la case&nbsp;; pour un atelier, votre nom et votre message</td><td>Hors UE possible</td></tr>
       <tr><td>FormSubmit</td><td>Inscription aux nouveautés de Méditation intégrale</td><td>E-mail</td><td>Hors UE possible</td></tr>
       <tr><td>Cal.com</td><td><a href="#rendez-vous">Réservation d’une séance</a></td><td>Nom, e-mail, créneau, message</td><td>Hors UE possible</td></tr>
       <tr><td>Stripe</td><td>Paiement des séances</td><td>Données de paiement, jamais transmises à nous</td><td>Hors UE possible</td></tr>
@@ -93,7 +93,7 @@
   <p>Ces applications sont éditées par Intégral Software (CARROT Matthieu). Pour toute question : <a href="mailto:contact@integralsoftware.fr">contact@integralsoftware.fr</a>.</p>
 
   <h3>Collecte des données</h3>
-  <p>Nous ne collectons aucune donnée qui permette de vous identifier, à l'exception des e-mails que vous nous envoyez à l'adresse de contact et de ce que vous choisissez de nous transmettre (voir le <a href="#bilan-lignes">bilan gratuit des 11 lignes</a> et le <a href="#bilan-evolignes">bilan d’Évolignes demandé par e-mail</a>). Pour gérer les achats de la version complète, l'application utilise le service RevenueCat, décrit ci-dessous.</p>
+  <p>Nous ne collectons aucune donnée qui permette de vous identifier, à l'exception des e-mails que vous nous envoyez à l'adresse de contact et de ce que vous choisissez de nous transmettre (voir le <a href="#bilan-integral">bilan intégral</a>, le <a href="#bilan-lignes">bilan des 11 lignes</a> et le <a href="#bilan-evolignes">bilan d’Évolignes demandé par e-mail</a>). Pour gérer les achats de la version complète, l'application utilise le service RevenueCat, décrit ci-dessous.</p>
 
   <h3>Utilisation des données</h3>
   <p>Les e-mails reçus servent uniquement à répondre à vos demandes et ne sont pas communiqués à des tiers. Les informations d'achat servent uniquement à activer et à vérifier votre version complète.</p>
@@ -244,9 +244,35 @@
   <p>Vous pouvez demander l’accès à vos données, leur rectification ou leur suppression à <a href="mailto:contact@integralsoftware.fr">contact@integralsoftware.fr</a>, et saisir la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
 </section>
 
+<!-- Bilan intégral gratuit -->
+<section id="bilan-integral" style="margin-top:4rem;padding-top:3rem;border-top:1px solid var(--line);scroll-margin-top:90px">
+  <h2>Bilan intégral gratuit</h2>
+  <p class="d">Page <a href="bilan-integral.html">Bilan intégral</a>, sur le site · mise à jour le 1er janvier 2027</p>
+
+  <h3>Vos réponses restent sur votre appareil</h3>
+  <p>Vos réponses, votre question de départ et votre carte sont calculées et enregistrées dans votre navigateur. Elles ne nous sont pas envoyées. Le PDF est créé sur votre appareil, et il ne demande pas votre adresse. Pour tout effacer, touchez «&nbsp;Refaire le bilan&nbsp;» en bas de votre carte, ou supprimez les données de ce site dans les réglages de votre navigateur.</p>
+
+  <h3>Envoi facultatif de votre carte</h3>
+  <p>Si vous choisissez d’envoyer votre carte à Matthieu Carrot, et si vous cochez la case prévue, nous recevons votre adresse e-mail, votre prénom et votre message si vous les indiquez, la date du bilan, vos réponses, votre question de départ et vos résultats. Nous recevons aussi un lien qui rouvre votre carte&nbsp;: il contient vos réponses sous forme de code, sans votre nom ni votre question. Avant l’envoi, vous pouvez voir exactement ce qui part.</p>
+  <p>Ces réponses peuvent toucher à votre santé, à vos convictions ou à votre vie intime. Elles ne partent jamais sans cette case.</p>
+  <ul>
+    <li><b>Pourquoi :</b> préparer notre échange et vous répondre.</li>
+    <li><b>Sur quelle base :</b> votre consentement explicite, que vous pouvez retirer à tout moment.</li>
+    <li><b>Combien de temps :</b> au plus un an après notre dernier échange. Si vous réservez ensuite une séance, les règles de la section «&nbsp;Site web et prise de rendez-vous&nbsp;» s’appliquent.</li>
+  </ul>
+  <p>Une seconde case, facultative, nous autorise à vous écrire de temps en temps, avec des conseils et des nouvelles. Vous pouvez vous désinscrire à tout moment, et nous gardons votre adresse au plus trois ans après notre dernier échange.</p>
+
+  <h3>Avec qui</h3>
+  <p>Personne. L’envoi passe par Google (Apps Script et Gmail), sur un compte d’Intégral Software, jusqu’à notre boîte <a href="mailto:contact@integralsoftware.fr">contact@integralsoftware.fr</a>. Google agit comme intermédiaire technique et peut traiter ces données hors de l’Union européenne, selon ses propres garanties. Rien n’est vendu ni loué.</p>
+  <p>Ces envois sont réservés aux personnes de 15 ans et plus. Pour accéder à vos données, les corriger ou les faire supprimer, écrivez à <a href="mailto:contact@integralsoftware.fr">contact@integralsoftware.fr</a>.</p>
+
+  <h3>Ressources techniques</h3>
+  <p>Les polices et la bibliothèque de création du PDF sont hébergées sur ce site. La page ne charge aucun traceur et ne contacte aucun autre service, sauf Google si vous envoyez votre carte.</p>
+</section>
+
 <!-- Bilan gratuit des 11 lignes -->
 <section id="bilan-lignes" style="margin-top:4rem;padding-top:3rem;border-top:1px solid var(--line);scroll-margin-top:90px">
-  <h2>Bilan gratuit des 11 lignes d’intelligence</h2>
+  <h2>Bilan des 11 lignes d’intelligence</h2>
   <p class="d">Page <a href="bilan-lignes.html">Bilan de vos 11 lignes</a> (et sa <a href="en/lines-assessment.html" hreflang="en">version anglaise</a>), sur le site et dans la version 1 de l’application Évolignes · mise à jour le 1er janvier 2027</p>
   <p>À partir de la version 2 d’Évolignes, le bilan se fait dans l’application&nbsp;: voir <a href="#bilan-evolignes">le bilan d’Évolignes par e-mail</a>.</p>
 
