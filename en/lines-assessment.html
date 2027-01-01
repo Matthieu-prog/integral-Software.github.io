@@ -376,6 +376,7 @@ function showIntro(){
                    : `<button class="btn btn-primary" id="start">Start my assessment</button>`}
       ${hasResult && !inProgress ? `<button class="btn btn-ghost" id="last">See my latest results</button>` : ""}
     </div>
+    ${IN_APP ? "" : `<p class="small" style="margin-top:20px;text-align:center">New: <a href="integral-assessment.html">the integral assessment</a> goes all the way around you in five steps, not only your 11 lines.</p>`}
     ${footerHtml()}
   </div>`;
   const on=(id,fn)=>{const e=document.getElementById(id); if(e) e.onclick=fn;};

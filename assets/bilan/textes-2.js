@@ -404,3 +404,35 @@ BILAN.r = {
       "Expliquer, minimiser ou faire l’inverse de ce que l’on ressent : la recherche décrit bien ces protections. L’idée que ce qui nous hérisse chez l’autre parle aussi de nous est plus discutée : prenez-la comme une question." ],
   },
 };
+
+/* Les mots de l'affichage, et tout ce qui change avec la langue. Mêmes clés que dans textes-2-en.js. */
+BILAN.t = {
+  base: "",
+  liens: { rdv: "rendez-vous.html?type=decouverte", plus: "accompagnement.html", accueil: "index.html", politique: "politique.html#bilan-integral", mentions: "mentions-legales.html", apps: "index.html#", adresse: "https://integralsoftware.fr/bilan-integral.html" },
+  autre: { code: "en", sigle: "EN", nom: "English version", page: "en/integral-assessment.html" },
+  date: t => new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }).replace(/^1 /, "1er "),
+  jour: t => new Date(t).toLocaleDateString("fr-FR"), heure: () => new Date().toLocaleString("fr-FR"),
+  g: ["« ", " »"], dp: " : ", pv: " ; ", et: " et ",
+  /* Le calcul */
+  gens: "la personne qui ", appui: { rev: "Un retour sur vous", res: "Rester avec ce que vous ressentez", calme: "Un calme que vous fréquentez", cotes: "Quatre côtés équilibrés", chemin: "Un chemin déjà fait", regard: "Votre regard : « {n} »" }, ombre: "L’ombre", eveil: "L’éveil",
+  /* La page */
+  avancement: "Avancement", confidentialite: "Confidentialité", mentions: "Mentions légales",
+  legende: ["Au centre : votre présence", "Autour : vos quatre côtés", "Les pétales : vos onze capacités", "Le bord : vos façons de voir", "Rayé : une allergie", "Un nœud : un attachement"],
+  carte: "Votre carte", carteTitre: "Votre carte : vos quatre côtés, vos onze capacités, vos façons de voir, votre présence",
+  enPremier: "C’est le côté qui vous vient en premier.", enDernier: "C’est le côté qui vous vient en dernier.", gesteImpossible: "Impossible en ce moment, dans vos journées.", gesteJours: "Dans vos journées, ces quatre semaines : ",
+  ressemble: "Cette façon de voir vous ressemble.", presence: "Votre présence",
+  porte: "Ce qui porte : ", attend: "Ce qui attend : ", sansReponse: "sans réponse",
+  tRessemble: "Ce qui vous ressemble", tHerisse: "Ce qui vous hérisse", tTient: "Ce qui vous tient", rien: "rien de particulier", gout: "un goût, sans plus",
+  mouvement: "Votre premier mouvement", moinsMontree: "L’émotion que vous montrez le moins", reproche: "Le reproche qui pique", eblouit: "Ce qui vous éblouit", resumeEmotion: "émotion la moins montrée : ",
+  indices: "{n} indices, dans {p} parties du bilan.", indicesPlus: "{n} indices, dans {p} parties du bilan. Voici les plus parlants.",
+  pdfRessemble: "Vous ressemble : ",
+  apercu: "Aperçu : rien n’a été envoyé. Sur le site, votre carte partirait maintenant.",
+  /* Ce que la personne envoie. Le relais n'accepte que les objets qu'il connaît : garder « Bilan intégral » au début. */
+  envoi: {
+    objet: "Bilan intégral : ", prenom: "Prénom", message: "Message", date: "Date du bilan", accord: "Accord pour l’envoi", nouvelles: "Conseils et nouvelles", oui: "Oui, case cochée le ", non: "Non",
+    amene: "Ce qui l’amène", moment: "En ce moment", bien: "Ce qui lui ferait le plus de bien", fil: "Fil rouge", peu: " (peu d’indices)", avis: "Son avis : ", avisO: { oui: "oui, vraiment", moitie: "en partie", non: "pas du tout" }, avisSans: "pas donné", inverse: "À l’inverse : ", autreFil: "Autre fil possible : ", aucunFil: "Aucun fil net",
+    cotes: "Quatre côtés", premier: "En premier : ", dernier: "En dernier : ", impossible: "impossible en ce moment", lignes: "Onze capacités", psy: "Envies", remercie: " ; on l’en remercie", souhaite: " ; on aimerait plus",
+    voir: "Façons de voir", vie: "Une bonne vie : ", trancher: "Pour trancher : ", avant: "Il y a quelques années : ", herisse: "Hérisse : ", al: { nette: "allergie", possible: "allergie possible", facile: "agacement sans manque apparent", non: "simple désaccord" }, reste: "reste ", cote: "de son côté : ", tient: "Tient : ", at: { nette: "attachement", possible: "attachement possible", non: "simple goût" }, sans: "sans cela : ", coute: "a déjà coûté : ",
+    ombre: "Ombre", mouvement: "Premier mouvement : ", emotion: "Émotion la moins montrée : ", reproche: "Reproche qui pique : ", eblouit: "Ce qui éblouit : ", lendemain: "Le lendemain d’une réaction : ",
+    eveil: "Éveil", pause: "Pendant la pause : ", pauseSans: "Pause passée", journees: "Journées sans un arrêt : ", rdv: "Rendez-vous avec le calme : ", ensemble: "À regarder ensemble", pistes: "Pistes proposées", question: "Question à emporter", rouvrir: "Rouvrir sa carte" },
+};

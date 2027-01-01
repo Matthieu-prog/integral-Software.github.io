@@ -3,14 +3,13 @@
 (function () {
   /* ------------------------------------------------------------------ À configurer */
   const CONFIG = {
-    rdv: "rendez-vous.html?type=decouverte", plus: "accompagnement.html", accueil: "index.html", politique: "politique.html#bilan-integral", mentions: "mentions-legales.html", apps: "index.html#",
-    photo: "assets/matthieu.jpg", logo: "assets/favicon.svg", pdf: ["assets/vendor/jspdf.umd.min.js", "assets/bilan/pdf.js"],
-    adresse: "https://integralsoftware.fr/bilan-integral.html",
+    ...BILAN.t.liens,                               /* les adresses changent avec la langue : textes-2.js et textes-2-en.js */
+    photo: BILAN.t.base + "assets/matthieu.jpg", logo: BILAN.t.base + "assets/favicon.svg", pdf: [BILAN.t.base + "assets/vendor/jspdf.umd.min.js", BILAN.t.base + "assets/bilan/pdf.js?v=2"],
     siteReel: /(^|\.)integralsoftware\.fr$/,        /* ailleurs (aperçu, essais), rien n'est jamais envoyé */
   };
   const CLE = "bilan-integral-v1", PAUSE = 20;
 
-  const Q = BILAN.q, R = BILAN.r, M = BILAN.moteur, I = BILAN.icones, C = BILAN.carte, mettre = M.mettre;
+  const Q = BILAN.q, R = BILAN.r, M = BILAN.moteur, I = BILAN.icones, C = BILAN.carte, T = BILAN.t, mettre = M.mettre, guil = s => T.g[0] + s + T.g[1];
   /* Espaces insécables avant ? ! ; : » et après « */
   const typo = s => s.replace(/ ([?!;:»€])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
   (function passe(o) { for (const k in o) { if (typeof o[k] === "string") o[k] = typo(o[k]); else if (o[k] && typeof o[k] === "object") passe(o[k]); } })({ q: Q, r: R });
@@ -31,10 +30,10 @@
   const app = $("#bilan");
   const DUREE = { intro: 7, cote: 15, geste: 6, ligne: 12, mots: 15, deux: 15, "un-stade": 8, gens: 15, "suite-al": 9, tient: 11, "suite-at": 9, reflexe: 12, nuage: 9, choix: 7, respirer: 24, fois: 6, texte: 10, "pause-dur": 10 };
   function haut(E, n) {
-    if (n == null) return `<header class="haut"><a class="marque" href="${CONFIG.accueil}"><img src="${CONFIG.logo}" alt="" width="30" height="30">Intégral Software</a></header>`;
+    if (n == null) return `<header class="haut"><a class="marque" href="${CONFIG.accueil}"><img src="${CONFIG.logo}" alt="" width="30" height="30">Intégral Software</a><a class="langue" href="${T.autre.page}${lecture ? h(location.hash) : ""}" hreflang="${T.autre.code}" lang="${T.autre.code}" data-langue="${T.autre.code}" aria-label="${T.autre.nom}">${T.autre.sigle}</a></header>`;
     const fait = p => { const L = E.filter(e => e.partie === p), i = E.findIndex(e => e.partie === p); return L.length ? Math.max(0, Math.min(1, (n - i) / L.length)) : 0; };
     const s = E.slice(n).reduce((a, e) => a + (DUREE[e.type] || 8), 0), m = Math.max(1, Math.round(s / 60));
-    return `<header class="haut"><button class="ret" data-ret aria-label="${Q.ui.retour}">${I.svg("retour")}</button><div class="avance" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(100 * n / E.length)}" aria-label="Avancement">${PARTIES.map(p => `<i><b style="width:${100 * fait(p)}%;background:${COULEUR[p]}"></b></i>`).join("")}</div><div class="temps">${s < 50 ? Q.ui.resteFin : mettre(Q.ui.reste, { m })}</div></header>`;
+    return `<header class="haut"><button class="ret" data-ret aria-label="${Q.ui.retour}">${I.svg("retour")}</button><div class="avance" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(100 * n / E.length)}" aria-label="${T.avancement}">${PARTIES.map(p => `<i><b style="width:${100 * fait(p)}%;background:${COULEUR[p]}"></b></i>`).join("")}</div><div class="temps">${s < 50 ? Q.ui.resteFin : mettre(Q.ui.reste, { m })}</div></header>`;
   }
   let deja = false;
   function montrer(partie, html, opt) {
@@ -42,10 +41,11 @@
     app.innerHTML = (opt.haut || "") + `<main><div class="ecran ${opt.classe || ""}">${html}</div></main>` + (opt.pied || "");
     window.scrollTo(0, 0); const t = $("h1,h2", app); if (t && deja) { t.tabIndex = -1; t.focus({ preventScroll: true }); } deja = true;   /* au premier affichage, la page garde le focus normal du navigateur */
     const b = $("[data-ret]", app); if (b) b.onclick = retour;
+    const l = $("[data-langue]", app); if (l) l.onclick = () => { try { localStorage.setItem("lang", l.dataset.langue); } catch (e) { /* le lien marche quand même */ } };   /* le même choix que sur les autres pages du site */
   }
   /* Effacer demande deux touches : la première prévient, la seconde efface. */
   const enDeux = (b, sur, faire) => { b.onclick = () => { if (b.dataset.sur) return faire(); b.dataset.sur = 1; b.textContent = typo(sur); b.style.color = "#ffb3a8"; }; };
-  const pied = () => `<footer class="pied"><span>© ${new Date().getFullYear()} Intégral Software, Matthieu Carrot</span><a href="${CONFIG.politique}">Confidentialité</a><a href="${CONFIG.mentions}">Mentions légales</a></footer>`;
+  const pied = () => `<footer class="pied"><span>© ${new Date().getFullYear()} Intégral Software, Matthieu Carrot</span><a href="${CONFIG.politique}">${T.confidentialite}</a><a href="${CONFIG.mentions}">${T.mentions}</a></footer>`;
 
   /* ------------------------------------------------------------------ Accueil */
   /* Une personne inventée, pour montrer à quoi ressemble la carte */
@@ -199,12 +199,12 @@
 
   /* ================================================================== La page de résultats */
   const LEGENDE = [
-    [`<svg viewBox="-12 -12 24 24"><circle r="10" fill="none" stroke="#9ea6ff" stroke-width="2"/><circle r="4.500" fill="#fff"/></svg>`, "Au centre : votre présence"],
-    [`<svg viewBox="-12 -12 24 24"><path d="M-1.500 -1.500V-10A10 10 0 0 0 -10 -1.500z" fill="#b5367a"/><path d="M1.500 -1.500V-10A10 10 0 0 1 10 -1.500z" fill="#22b3b2"/><path d="M-1.500 1.500V10A10 10 0 0 1 -10 1.500z" fill="#d8432e"/><path d="M1.500 1.500V10A10 10 0 0 0 10 1.500z" fill="#e1a31c"/></svg>`, "Autour : vos quatre côtés"],
-    [`<svg viewBox="0 0 24 24"><path d="M9 21 5 4a20 20 0 0 1 14 0l-4 17z" fill="#f3c65a"/></svg>`, "Les pétales : vos onze capacités"],
-    [`<svg viewBox="0 0 24 24"><path d="M2 15A14 14 0 0 1 22 15" fill="none" stroke="#45a957" stroke-width="6"/></svg>`, "Le bord : vos façons de voir"],
-    [`<svg viewBox="0 0 24 24"><path d="M2 8h20v8H2zM5 16l4-8M10 16l4-8M15 16l4-8" fill="none" stroke="#d8432e" stroke-width="1.800"/></svg>`, "Rayé : une allergie"],
-    [`<svg viewBox="-12 -12 24 24"><circle r="9" fill="#141735" stroke="#fff" stroke-width="2"/><circle r="4.500" fill="#ee7a24"/></svg>`, "Un nœud : un attachement"],
+    [`<svg viewBox="-12 -12 24 24"><circle r="10" fill="none" stroke="#9ea6ff" stroke-width="2"/><circle r="4.500" fill="#fff"/></svg>`, T.legende[0]],
+    [`<svg viewBox="-12 -12 24 24"><path d="M-1.500 -1.500V-10A10 10 0 0 0 -10 -1.500z" fill="#b5367a"/><path d="M1.500 -1.500V-10A10 10 0 0 1 10 -1.500z" fill="#22b3b2"/><path d="M-1.500 1.500V10A10 10 0 0 1 -10 1.500z" fill="#d8432e"/><path d="M1.500 1.500V10A10 10 0 0 0 10 1.500z" fill="#e1a31c"/></svg>`, T.legende[1]],
+    [`<svg viewBox="0 0 24 24"><path d="M9 21 5 4a20 20 0 0 1 14 0l-4 17z" fill="#f3c65a"/></svg>`, T.legende[2]],
+    [`<svg viewBox="0 0 24 24"><path d="M2 15A14 14 0 0 1 22 15" fill="none" stroke="#45a957" stroke-width="6"/></svg>`, T.legende[3]],
+    [`<svg viewBox="0 0 24 24"><path d="M2 8h20v8H2zM5 16l4-8M10 16l4-8M15 16l4-8" fill="none" stroke="#d8432e" stroke-width="1.800"/></svg>`, T.legende[4]],
+    [`<svg viewBox="-12 -12 24 24"><circle r="9" fill="#141735" stroke="#fff" stroke-width="2"/><circle r="4.500" fill="#ee7a24"/></svg>`, T.legende[5]],
   ];
   const POINT = { cotes: "#9ea6ff", lignes: "#f3c65a", voir: "#ffa27a", ombre: "#eb9fcb", eveil: "#6fe0dc", envie: "#eceefb" };
   const pas = t => `<div class="pas">${I.svg("coche")}<span><strong>${h(R.ui.pas)}.</strong> ${h(t)}</span></div>`;
@@ -214,11 +214,11 @@
   /* Ce que dit chaque zone de la carte quand on la touche */
   function zone(x, id) {
     const [g, k] = id.split(":"), r = rep();
-    if (g === "l") { const o = x.lignes.o[k], n = Q.lignes.noms[k]; return [`${n.nom} : ${o.niveau == null ? R.lignes.sansReponse.toLowerCase() : R.lignes.niveaux[o.niveau]}`, o.s != null ? M.citeLigne(k, o.s) : ""]; }
-    if (g === "c") { const o = x.cotes.o[k], n = Q.cotes.noms[k]; return [n.nom, [x.cotes.premier === k ? "C’est le côté qui vous vient en premier." : x.cotes.dernier === k ? "C’est le côté qui vous vient en dernier." : "", o.geste < 0 ? "Impossible en ce moment, dans vos journées." : "Dans vos journées, ces quatre semaines : " + M.min(Q.cotes.gestes.echelle[o.geste]) + "."].filter(Boolean).join(" ")]; }
-    if (g === "s") { const n = Q.stades.noms[k], f = R.stades.familier[k], a = nets(x.stades.al).find(y => y.k === k), b = nets(x.stades.at).find(y => y.k === k); return [`${n.nom} (${n.terme})`, [f[0], x.stades.compte[k] ? "Cette façon de voir vous ressemble." : "", a ? M.titreAl(a) + "." : "", b ? M.titreAt(b) + "." : ""].filter(Boolean).join(" ")]; }
-    if (g === "o") return ["L’ombre", R.ombre.apres[r.apres]];
-    return ["Votre présence", R.eveil.cas[x.eveil.cas][0]];
+    if (g === "l") { const o = x.lignes.o[k], n = Q.lignes.noms[k]; return [`${n.nom}${T.dp}${o.niveau == null ? R.lignes.sansReponse.toLowerCase() : R.lignes.niveaux[o.niveau]}`, o.s != null ? M.citeLigne(k, o.s) : ""]; }
+    if (g === "c") { const o = x.cotes.o[k], n = Q.cotes.noms[k]; return [n.nom, [x.cotes.premier === k ? T.enPremier : x.cotes.dernier === k ? T.enDernier : "", o.geste < 0 ? T.gesteImpossible : T.gesteJours + M.min(Q.cotes.gestes.echelle[o.geste]) + "."].filter(Boolean).join(" ")]; }
+    if (g === "s") { const n = Q.stades.noms[k], f = R.stades.familier[k], a = nets(x.stades.al).find(y => y.k === k), b = nets(x.stades.at).find(y => y.k === k); return [`${n.nom} (${n.terme})`, [f[0], x.stades.compte[k] ? T.ressemble : "", a ? M.titreAl(a) + "." : "", b ? M.titreAt(b) + "." : ""].filter(Boolean).join(" ")]; }
+    if (g === "o") return [T.ombre, R.ombre.apres[r.apres]];
+    return [T.presence, R.eveil.cas[x.eveil.cas][0]];
   }
 
   function parties(x) {
@@ -226,33 +226,33 @@
     const bloc = (p, resume, corps) => out.push(`<details class="p" data-partie="${p}"><summary>${I.illus[p]()}<div><b>${h(Q.parties[p].nom)}</b><span>${h(resume)}</span></div>${I.svg("bas")}</summary><div class="corps">${corps}</div></details>`);
     /* 1 */
     { const c = x.cotes, a = k => N[k].a, res = c.premier && c.dernier ? mettre(R.cotes.phrase, { p: a(c.premier), d: a(c.dernier) }) : c.premier ? mettre(R.cotes.phraseUn, { p: a(c.premier) }) : c.dernier ? mettre(R.cotes.phraseDer, { d: a(c.dernier) }) : R.cotes.equilibre;
-      const rang = k => c.o[k].regard >= 2 ? "vient vite" : c.o[k].regard <= -2 ? "vient tard" : "entre les deux";
+      const rang = k => c.o[k].regard >= 2 ? R.pdf.cotesRang[0] : c.o[k].regard <= -2 ? R.pdf.cotesRang[2] : R.pdf.cotesRang[1];
       let t = `<div class="barres">${M.COTES.map(k => `<div class="barre" style="--k:${C.COTES[k][0]};grid-template-columns:128px 1fr auto"><span>${h(N[k].nom)}</span><span class="v"><i style="width:${Math.round(100 * Math.max(.06, c.o[k].niveau))}%"></i></span><small>${rang(k)}</small></div>`).join("")}</div>`;
-      if (c.premier) t += `<h4 class="app">${h(R.ui.appui)} : ${h(M.min(N[c.premier].nom))}</h4><p>${h(R.cotes[c.premier].premier)} ${h(c.o[c.premier].geste >= 2 ? R.cotes.nourri : c.o[c.premier].geste >= 0 && c.o[c.premier].geste <= 1 ? R.cotes.rare : "")}</p>`;
-      if (c.dernier) t += `<h4 class="nou">${h(R.ui.nourrir)} : ${h(M.min(N[c.dernier].nom))}</h4><p>${h(R.cotes[c.dernier].dernier)} ${h(c.o[c.dernier].geste < 0 ? R.cotes.impossible : "")}</p>${P(R.cotes[c.dernier].pas)}`;
+      if (c.premier) t += `<h4 class="app">${h(R.ui.appui + T.dp + M.min(N[c.premier].nom))}</h4><p>${h(R.cotes[c.premier].premier)} ${h(c.o[c.premier].geste >= 2 ? R.cotes.nourri : c.o[c.premier].geste >= 0 && c.o[c.premier].geste <= 1 ? R.cotes.rare : "")}</p>`;
+      if (c.dernier) t += `<h4 class="nou">${h(R.ui.nourrir + T.dp + M.min(N[c.dernier].nom))}</h4><p>${h(R.cotes[c.dernier].dernier)} ${h(c.o[c.dernier].geste < 0 ? R.cotes.impossible : "")}</p>${P(R.cotes[c.dernier].pas)}`;
       if (!c.premier && !c.dernier) t += `<h4 class="app">${h(R.ui.appui)}</h4><p>${h(R.cotes.equilibre)}</p>`;
       bloc("cotes", res, t); }
     /* 2 */
     { const l = x.lignes, L = M.LIGNES.slice().sort((a, b) => (l.o[b].v == null ? -1 : l.o[b].v) - (l.o[a].v == null ? -1 : l.o[a].v)), nom = k => LN[k].nom;
-      const res = [l.hautes.length ? "Ce qui porte : " + l.hautes.map(nom).join(", ").toLowerCase() + "." : "", l.basses.length ? "Ce qui attend : " + l.basses.map(nom).join(", ").toLowerCase() + "." : ""].filter(Boolean).join(" ");
-      let t = `<div class="barres">${L.map(k => `<div class="barre" style="--k:${LN[k].c}"><span>${h(nom(k))}</span><span class="v"><i style="width:${l.o[k].v == null ? 0 : Math.round(100 * Math.max(.08, (l.o[k].v + .5) / 4))}%"></i></span><small>${h(l.o[k].niveau == null ? "sans réponse" : R.lignes.niveaux[l.o[k].niveau])}</small></div>`).join("")}</div>`;
+      const res = [l.hautes.length ? T.porte + l.hautes.map(nom).join(", ").toLowerCase() + "." : "", l.basses.length ? T.attend + l.basses.map(nom).join(", ").toLowerCase() + "." : ""].filter(Boolean).join(" ");
+      let t = `<div class="barres">${L.map(k => `<div class="barre" style="--k:${LN[k].c}"><span>${h(nom(k))}</span><span class="v"><i style="width:${l.o[k].v == null ? 0 : Math.round(100 * Math.max(.08, (l.o[k].v + .5) / 4))}%"></i></span><small>${h(l.o[k].niveau == null ? T.sansReponse : R.lignes.niveaux[l.o[k].niveau])}</small></div>`).join("")}</div>`;
       if (l.hautes.length) t += `<h4 class="app">${h(R.ui.appui)}</h4>` + l.hautes.map(k => `<div class="item" style="--k:${LN[k].c}"><b><i></i>${h(nom(k))}</b><p>${h(R.lignes.haut[k])}</p>${cite([M.citeLigne(k, l.o[k].s), l.o[k].m ? mettre(R.indices.m, { x: Q.lignes.merci.o[k] }) : ""])}</div>`).join("");
       t += `<h4 class="nou">${h(R.ui.nourrir)}</h4>` + (l.basses.length ? (l.nBasses > 5 ? `<p>${h(R.lignes.beaucoup)}</p>` : "") + l.basses.map(k => `<div class="item" style="--k:${LN[k].c}"><b><i></i>${h(nom(k))}</b><p>${h(R.lignes.bas[k][0])} ${h(mettre(R.lignes.quand, { x: R.lignes.bas[k][1] }))}</p>${cite([M.citeLigne(k, l.o[k].s), l.o[k].w ? mettre(R.indices.s, { x: Q.lignes.souhait.o[k] }) : ""])}${P(R.lignes.geste[k])}</div>`).join("") : `<p>${h(R.lignes.aucuneBasse)}</p>`);
       bloc("lignes", res || R.lignes.aucuneBasse, t); }
     /* 3 */
-    { const s = x.stades, al = nets(s.al), at = nets(s.at), res = [s.familiers.slice(0, 2).map(k => "« " + SN[k].nom + " »").join(" et "), al.length ? M.min(M.titreAl(al[0])) : "", at.length ? M.min(M.titreAt(at[0])) : ""].filter(Boolean).map(M.maj).join(". ") + ".";
-      let t = `<h4 class="app">Ce qui vous ressemble</h4><div class="puces">${s.tous.map(k => `<span style="--k:${SN[k].c}">${h(SN[k].nom)}</span>`).join("")}</div>` + s.familiers.slice(0, 2).map(k => `<div class="item" style="--k:${SN[k].c}"><b><i></i>${h(SN[k].nom)} (${h(SN[k].terme)})</b><p>${h(R.stades.familier[k][0])} ${h(mettre(R.stades.sert, { x: R.stades.familier[k][1], y: R.stades.familier[k][2] }))}</p></div>`).join("");
+    { const s = x.stades, al = nets(s.al), at = nets(s.at), res = [s.familiers.slice(0, 2).map(k => guil(SN[k].nom)).join(T.et), al.length ? M.min(M.titreAl(al[0])) : "", at.length ? M.min(M.titreAt(at[0])) : ""].filter(Boolean).map(M.maj).join(". ") + ".";
+      let t = `<h4 class="app">${h(T.tRessemble)}</h4><div class="puces">${s.tous.map(k => `<span style="--k:${SN[k].c}">${h(SN[k].nom)}</span>`).join("")}</div>` + s.familiers.slice(0, 2).map(k => `<div class="item" style="--k:${SN[k].c}"><b><i></i>${h(SN[k].nom)} (${h(SN[k].terme)})</b><p>${h(R.stades.familier[k][0])} ${h(mettre(R.stades.sert, { x: R.stades.familier[k][1], y: R.stades.familier[k][2] }))}</p></div>`).join("");
       if (s.avant) t += `<p>${h(s.bouge ? mettre(R.stades.mouvement, { a: Q.stades.vie.o[s.avant], b: Q.stades.vie.o[r.vie[0]] }) : mettre(R.stades.stable, { a: Q.stades.vie.o[s.avant] }))}</p>`;
-      t += `<p class="def">${h(R.stades.pasUnNiveau)}</p><h4 class="nou">Ce qui vous hérisse</h4><p class="def" style="margin-top:0">${h(R.stades.allergie)}</p>` + (s.al.length ? s.al.map(y => `<div class="item" style="--k:${SN[y.k].c}"><b><i></i>${h(M.titreAl(y) || "« " + SN[y.k].nom + " » : rien de particulier")}</b><p>${h(M.phraseAl(y))}</p>${y.type === "nette" || y.type === "possible" ? `<p>${h(mettre(R.stades.alReprendre, { x: R.stades.al[y.k][1] }))}</p>` + P(R.stades.al[y.k][2]) : ""}</div>`).join("") : `<p>${h(R.stades.aucuneAl)}</p>`);
-      t += `<h4 class="nou">Ce qui vous tient</h4><p class="def" style="margin-top:0">${h(R.stades.attache)}</p>` + (s.at.length ? s.at.map(y => `<div class="item" style="--k:${SN[y.k].c}"><b><i></i>${h(M.titreAt(y) || "« " + SN[y.k].nom + " » : un goût, sans plus")}</b><p>${h(M.phraseAt(y))}</p>${y.type === "nette" || y.type === "possible" ? P(R.stades.at[y.k][1]) : ""}</div>`).join("") : `<p>${h(R.stades.aucunAt)}</p>`);
+      t += `<p class="def">${h(R.stades.pasUnNiveau)}</p><h4 class="nou">${h(T.tHerisse)}</h4><p class="def" style="margin-top:0">${h(R.stades.allergie)}</p>` + (s.al.length ? s.al.map(y => `<div class="item" style="--k:${SN[y.k].c}"><b><i></i>${h(M.titreAl(y) || guil(SN[y.k].nom) + T.dp + T.rien)}</b><p>${h(M.phraseAl(y))}</p>${y.type === "nette" || y.type === "possible" ? `<p>${h(mettre(R.stades.alReprendre, { x: R.stades.al[y.k][1] }))}</p>` + P(R.stades.al[y.k][2]) : ""}</div>`).join("") : `<p>${h(R.stades.aucuneAl)}</p>`);
+      t += `<h4 class="nou">${h(T.tTient)}</h4><p class="def" style="margin-top:0">${h(R.stades.attache)}</p>` + (s.at.length ? s.at.map(y => `<div class="item" style="--k:${SN[y.k].c}"><b><i></i>${h(M.titreAt(y) || guil(SN[y.k].nom) + T.dp + T.gout)}</b><p>${h(M.phraseAt(y))}</p>${y.type === "nette" || y.type === "possible" ? P(R.stades.at[y.k][1]) : ""}</div>`).join("") : `<p>${h(R.stades.aucunAt)}</p>`);
       bloc("voir", M.maj(res), t); }
     /* 4 */
     { const O = R.ombre, e = r.emotion, g = (r.reflexe || []).map(k => `<p>${h(k === "res" ? mettre(O.gesteRes, { A: O.geste[k][0], b: O.geste[k][1] }) : mettre(O.gestePhrase, { A: O.geste[k][0], b: O.geste[k][1], c: O.geste[k][2] }))}</p>`).join("");
-      let t = `<h4>Votre premier mouvement</h4>${g}<h4>L’émotion que vous montrez le moins</h4><p>${h(O.emotion[e])}</p>`;
-      if (r.reproche) t += `<h4>Le reproche qui pique</h4><p>${h(mettre(O.reprochePhrase, { a: O.reproche[r.reproche][0], b: O.reproche[r.reproche][1] }))}</p>`;
-      if (r.eblouit && r.eblouit !== "aucun") t += `<h4>Ce qui vous éblouit</h4><p>${h(mettre(O.eblouitPhrase, { a: O.eblouit[r.eblouit] }))}</p>`;
+      let t = `<h4>${h(T.mouvement)}</h4>${g}<h4>${h(T.moinsMontree)}</h4><p>${h(O.emotion[e])}</p>`;
+      if (r.reproche) t += `<h4>${h(T.reproche)}</h4><p>${h(mettre(O.reprochePhrase, { a: O.reproche[r.reproche][0], b: O.reproche[r.reproche][1] }))}</p>`;
+      if (r.eblouit && r.eblouit !== "aucun") t += `<h4>${h(T.eblouit)}</h4><p>${h(mettre(O.eblouitPhrase, { a: O.eblouit[r.eblouit] }))}</p>`;
       t += `<h4 class="${r.apres === "rev" ? "app" : "nou"}">${h(O.investi[r.apres])}</h4><p>${h(O.apres[r.apres])}</p>${P(O.pas[r.apres])}`;
-      bloc("ombre", O.investi[r.apres] + (e !== "aucune" ? " ; émotion la moins montrée : " + M.min(M.texte(Q.ombre.emotion.o, e)) : ""), t); }
+      bloc("ombre", O.investi[r.apres] + (e !== "aucune" ? T.pv + T.resumeEmotion + M.min(M.texte(Q.ombre.emotion.o, e)) : ""), t); }
     /* 5 */
     { const E = R.eveil, v = x.eveil, c = { gro: "#b9db6b", sub: "#9ea6ff", tem: "#eceefb", uni: "#6fe0dc" };
       bloc("eveil", E.cas[v.cas][0].split(". ")[0].replace(/\.?$/, "."), `<div class="barres">${Object.keys(E.portes).map(k => `<div class="barre" style="--k:${c[k]};grid-template-columns:minmax(118px,1.200fr) 1fr auto"><span>${h(E.portes[k].nom)}</span><span class="v"><i style="width:${[6, 36, 68, 100][v[k]]}%"></i></span><small>${h(E.niveaux[v[k]])}</small></div>`).join("")}</div><p style="margin-top:16px">${h(E.cas[v.cas][0])}</p>${v.vu ? cite([E.pause[v.vu]]) : ""}${P(E.cas[v.cas][1])}<p class="def">${h(E.passager)}</p>`); }
@@ -262,7 +262,7 @@
   function leFil(x) {
     if (!x.fil) return `<div class="fil"><h3 class="s">${h(R.ui.filAucunTitre)}</h3><p class="gros">${h(R.ui.filAucun)}</p></div>`;
     const f = R.fils[x.fil.id], n = x.fil.total;
-    return `<div class="fil"><h3 class="s">${h(f.titre)}</h3><p class="gros">${h(f.texte)}</p><p class="force">${h(mettre(n > x.fil.indices.length ? "{n} indices, dans {p} parties du bilan. Voici les plus parlants." : "{n} indices, dans {p} parties du bilan.", { n, p: x.fil.parties }))} ${x.fil.net ? "" : h(R.ui.filPrudence)}</p>
+    return `<div class="fil"><h3 class="s">${h(f.titre)}</h3><p class="gros">${h(f.texte)}</p><p class="force">${h(mettre(n > x.fil.indices.length ? T.indicesPlus : T.indices, { n, p: x.fil.parties }))} ${x.fil.net ? "" : h(R.ui.filPrudence)}</p>
       <h4>${h(R.ui.filMontre)}</h4><ul class="preuves">${x.fil.indices.map(i => `<li style="--k:${POINT[i.partie]}"><i></i><span>${h(i.t)}</span></li>`).join("")}</ul>
       ${x.fil.contre.length ? `<h4>${h(R.ui.filContre)}</h4><ul class="preuves non">${x.fil.contre.map(i => `<li><i></i><span>${h(i.t)}</span></li>`).join("")}</ul>` : ""}
       <div class="face"><div><h4>${h(R.ui.filRaison)}</h4><p>${h(f.raison)}</p></div><div><h4>${h(R.ui.filPrix)}</h4><p>${h(f.prix)}</p></div></div>
@@ -276,7 +276,7 @@
     const a = x.app && R.apps[x.app];
     montrer("envie", `
       ${lecture ? `<p class="recue">${h(u.recue)}</p>` : ""}<h1>${h(lecture ? u.titreRecue : u.titre)}</h1><p class="date">${h(mettre(u.date, { d }))}</p>
-      ${C.svg(x, { anime: !!neuve, zones: true, ombre: true, titre: "Votre carte : vos quatre côtés, vos onze capacités, vos façons de voir, votre présence" })}
+      ${C.svg(x, { anime: !!neuve, zones: true, ombre: true, titre: T.carteTitre })}
       <div class="lire" aria-live="polite">${h(u.lecture)}</div>
       <div class="legende">${LEGENDE.map(([s, t]) => `<span>${s}${h(t)}</span>`).join("")}</div>
 
@@ -291,11 +291,11 @@
       ${x.tensions.length ? `<section class="b"><h2>${h(u.tensions)}</h2><p class="sous">${h(u.tensionsTexte)}</p>${x.tensions.map(t => `<p class="frotte">${h(t.t)}</p>`).join("")}</section>` : ""}
 
       <section class="b"><h2>${h(u.pistes)}</h2><p class="sous">${h(u.pistesTexte)}</p>
-        ${x.pistes.map((p, i) => { const o = R.outils[p.outil]; return `<article class="piste"><span class="n">${i + 1}</span><h3 class="s">${h(o.nom)}</h3><p class="po">${h(p.pourquoi)}</p><p class="co">${h(o.x)}</p><p class="em"><b>${h(u.emporter)} :</b> ${h(o.pars)}.</p>${o.note ? `<p class="no">${h(o.note)}</p>` : ""}</article>`; }).join("")}
+        ${x.pistes.map((p, i) => { const o = R.outils[p.outil]; return `<article class="piste"><span class="n">${i + 1}</span><h3 class="s">${h(o.nom)}</h3><p class="po">${h(p.pourquoi)}</p><p class="co">${h(o.x)}</p><p class="em"><b>${h(u.emporter + T.dp.trimEnd())}</b> ${h(o.pars)}.</p>${o.note ? `<p class="no">${h(o.note)}</p>` : ""}</article>`; }).join("")}
         ${lecture ? "" : rdv(x)}</section>
 
       <section class="b"><h2>${h(u.semaine)}</h2><div class="bloc" style="margin-top:18px"><p style="font-size:17.5px">${h(x.pas)}</p></div>
-        ${a ? `<div class="apps">${I.svg("fleche")}<p>${h(u.app)} : <a href="${CONFIG.apps + a.ancre}">${h(a.nom)}</a>. ${h(a.x)}</p></div>` : ""}</section>
+        ${a ? `<div class="apps">${I.svg("fleche")}<p>${h(u.app)}${h(T.dp)}<a href="${CONFIG.apps + a.ancre}">${h(a.nom)}</a>. ${h(a.x)}</p></div>` : ""}</section>
 
       <section class="b garder"><h2>${h(R.garder.titre)}</h2><p class="sous">${h(R.garder.texte)}</p><button class="btn plein" data-pdf>${I.svg("pdf")}<span>${h(R.garder.bouton)}</span></button><p class="erreur" data-pdf-dire aria-live="polite"></p>
         ${lecture ? "" : `<div class="bloc"><h3 class="s" style="font-size:22px">${h(R.garder.envoyer)}</h3><p style="color:var(--doux);margin-top:4px">${h(x.dur ? R.garder.envoyerDur : R.garder.envoyerTexte)}</p><div data-envoi><button class="btn creux" data-ouvrir style="margin-top:16px">${I.svg("envoi")}<span>${h(R.garder.envoyer)}</span></button></div></div>`}</section>
@@ -311,7 +311,7 @@
     const av = $("[data-avant]"); if (av) av.onclick = () => { const o = $("[data-ouvrir]"); if (o) formulaire(x); $("[data-envoi]").closest(".bloc").scrollIntoView({ block: "start" }); };
   }
 
-  const leJour = t => new Date(t || Date.now()).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }).replace(/^1 /, "1er ");
+  const leJour = t => T.date(t || Date.now());
 
   function rdv(x) {
     const v = R.rdv; if (x.dur) return `<div class="rdv calme"><p style="margin-top:0">${h(v.dur)}</p></div>`;
@@ -330,20 +330,20 @@
 
   /* ------------------------------------------------------------------ Envoi à Matthieu, seulement si la personne le demande */
   function contenu(x) {
-    const r = rep(), N = Q.cotes.noms, LN = Q.lignes.noms, SN = Q.stades.noms, o = {}, t = M.texte, liste = L => { const k = L.filter(Boolean); return k.length > 1 ? k.map(x => "• " + x).join("\n") : k.join(""); };   /* les puces restent lisibles même si la messagerie enlève les retours à la ligne */
-    o["Ce qui l’amène"] = liste([t(Q.depart.sujet.o, r.sujet), r.question && "« " + r.question + " »"]);
-    o["En ce moment"] = (Q.depart.energie.o.find(y => y.v === r.energie) || {}).t;
-    o["Ce qui lui ferait le plus de bien"] = t(Q.envie.o, r.envie);
-    o["Fil rouge"] = x.fil ? liste([R.fils[x.fil.id].titre + (x.fil.net ? "" : " (peu d’indices)"), "Son avis : " + ({ oui: "oui, vraiment", moitie: "en partie", non: "pas du tout" }[r.fil] || "pas donné"), ...x.fil.indices.map(i => i.t), ...x.fil.contre.map(i => "À l’inverse : " + i.t), x.second && "Autre fil possible : " + R.fils[x.second.id].titre]) : "Aucun fil net";
-    o["Quatre côtés"] = liste([x.cotes.premier && "En premier : " + N[x.cotes.premier].nom, x.cotes.dernier && "En dernier : " + N[x.cotes.dernier].nom, ...M.COTES.map(k => `${N[k].nom} : ${x.cotes.o[k].geste < 0 ? "impossible en ce moment" : M.min(Q.cotes.gestes.echelle[x.cotes.o[k].geste])}`)]);
-    o["Onze capacités"] = liste(M.LIGNES.slice().sort((a, b) => (x.lignes.o[b].v || 0) - (x.lignes.o[a].v || 0)).map(k => { const l = x.lignes.o[k]; return `${k === "psy" ? "Envies" : LN[k].nom} : ${l.niveau == null ? "sans réponse" : R.lignes.niveaux[l.niveau]}${l.s != null ? " (« " + Q.lignes.scenes[k].o[l.s] + " »)" : ""}${l.m ? " ; on l’en remercie" : ""}${l.w ? " ; on aimerait plus" : ""}`; }));
-    o["Façons de voir"] = liste(["Une bonne vie : " + (r.vie || []).map(k => `${SN[k].nom} (${SN[k].terme})`).join(", "), "Pour trancher : " + (r.trancher || []).map(k => `${SN[k].nom} (${SN[k].terme})`).join(", "), "Il y a quelques années : " + (r.avant ? `${SN[r.avant].nom} (${SN[r.avant].terme})` : ""), ...x.stades.al.map(y => `Hérisse : ${SN[y.k].terme}, ${{ nette: "allergie", possible: "allergie possible", facile: "agacement sans manque apparent", non: "simple désaccord" }[y.type]} (reste ${Q.stades.herisse.reste.o[y.t]} ; de son côté : ${M.min(Q.stades.herisse.vous.e[y.v])})`), ...x.stades.at.map(y => `Tient : ${SN[y.k].terme}, ${{ nette: "attachement", possible: "attachement possible", non: "simple goût" }[y.type]} (sans cela : ${Q.stades.tient.manque.o[y.m]} ; a déjà coûté : ${M.min(Q.stades.tient.prix.o[y.p])})`)]);
-    o["Ombre"] = liste(["Premier mouvement : " + (r.reflexe || []).map(k => t(Q.ombre.geste.o, k)).join(" ; "), "Émotion la moins montrée : " + t(Q.ombre.emotion.o, r.emotion), r.reproche && "Reproche qui pique : " + t(Q.ombre.reproche.o, r.reproche), r.eblouit && "Ce qui éblouit : " + t(Q.ombre.eblouit.o, r.eblouit), "Le lendemain d’une réaction : " + t(Q.ombre.apres.o, r.apres)]);
-    o["Éveil"] = liste([...Object.keys(R.eveil.portes).map(k => `${R.eveil.portes[k].nom} : ${R.eveil.niveaux[x.eveil[k]]}`), x.eveil.vu ? "Pendant la pause : " + M.min(t(Q.eveil.vu.o, x.eveil.vu)) : "Pause passée", "Journées sans un arrêt : " + M.min(Q.eveil.journees.o[x.eveil.journees]), "Rendez-vous avec le calme : " + M.min(Q.eveil.rdv.o[x.eveil.rdv])]);
-    if (x.tensions.length) o["À regarder ensemble"] = liste(x.tensions.map(y => y.t));
-    o["Pistes proposées"] = liste(x.pistes.map(p => `${R.outils[p.outil].nom} : ${M.min(p.pourquoi)}`));
-    o["Question à emporter"] = x.question;
-    o["Rouvrir sa carte"] = CONFIG.adresse + "#c=" + M.coder(r, etat.fini);
+    const r = rep(), N = Q.cotes.noms, LN = Q.lignes.noms, SN = Q.stades.noms, o = {}, e = T.envoi, t = M.texte, terme = k => `${SN[k].nom} (${SN[k].terme})`, liste = L => { const k = L.filter(Boolean); return k.length > 1 ? k.map(x => "• " + x).join("\n") : k.join(""); };   /* les puces restent lisibles même si la messagerie enlève les retours à la ligne */
+    o[e.amene] = liste([t(Q.depart.sujet.o, r.sujet), r.question && guil(r.question)]);
+    o[e.moment] = (Q.depart.energie.o.find(y => y.v === r.energie) || {}).t;
+    o[e.bien] = t(Q.envie.o, r.envie);
+    o[e.fil] = x.fil ? liste([R.fils[x.fil.id].titre + (x.fil.net ? "" : e.peu), e.avis + (e.avisO[r.fil] || e.avisSans), ...x.fil.indices.map(i => i.t), ...x.fil.contre.map(i => e.inverse + i.t), x.second && e.autreFil + R.fils[x.second.id].titre]) : e.aucunFil;
+    o[e.cotes] = liste([x.cotes.premier && e.premier + N[x.cotes.premier].nom, x.cotes.dernier && e.dernier + N[x.cotes.dernier].nom, ...M.COTES.map(k => `${N[k].nom}${T.dp}${x.cotes.o[k].geste < 0 ? e.impossible : M.min(Q.cotes.gestes.echelle[x.cotes.o[k].geste])}`)]);
+    o[e.lignes] = liste(M.LIGNES.slice().sort((a, b) => (x.lignes.o[b].v || 0) - (x.lignes.o[a].v || 0)).map(k => { const l = x.lignes.o[k]; return `${k === "psy" ? e.psy : LN[k].nom}${T.dp}${l.niveau == null ? T.sansReponse : R.lignes.niveaux[l.niveau]}${l.s != null ? " (" + guil(Q.lignes.scenes[k].o[l.s]) + ")" : ""}${l.m ? e.remercie : ""}${l.w ? e.souhaite : ""}`; }));
+    o[e.voir] = liste([e.vie + (r.vie || []).map(terme).join(", "), e.trancher + (r.trancher || []).map(terme).join(", "), e.avant + (r.avant ? terme(r.avant) : ""), ...x.stades.al.map(y => `${e.herisse}${SN[y.k].terme}, ${e.al[y.type]} (${e.reste}${Q.stades.herisse.reste.o[y.t]}${T.pv}${e.cote}${M.min(Q.stades.herisse.vous.e[y.v])})`), ...x.stades.at.map(y => `${e.tient}${SN[y.k].terme}, ${e.at[y.type]} (${e.sans}${Q.stades.tient.manque.o[y.m]}${T.pv}${e.coute}${M.min(Q.stades.tient.prix.o[y.p])})`)]);
+    o[e.ombre] = liste([e.mouvement + (r.reflexe || []).map(k => t(Q.ombre.geste.o, k)).join(T.pv), e.emotion + t(Q.ombre.emotion.o, r.emotion), r.reproche && e.reproche + t(Q.ombre.reproche.o, r.reproche), r.eblouit && e.eblouit + t(Q.ombre.eblouit.o, r.eblouit), e.lendemain + t(Q.ombre.apres.o, r.apres)]);
+    o[e.eveil] = liste([...Object.keys(R.eveil.portes).map(k => `${R.eveil.portes[k].nom}${T.dp}${R.eveil.niveaux[x.eveil[k]]}`), x.eveil.vu ? e.pause + M.min(t(Q.eveil.vu.o, x.eveil.vu)) : e.pauseSans, e.journees + M.min(Q.eveil.journees.o[x.eveil.journees]), e.rdv + M.min(Q.eveil.rdv.o[x.eveil.rdv])]);
+    if (x.tensions.length) o[e.ensemble] = liste(x.tensions.map(y => y.t));
+    o[e.pistes] = liste(x.pistes.map(p => `${R.outils[p.outil].nom}${T.dp}${M.min(p.pourquoi)}`));
+    o[e.question] = x.question;
+    o[e.rouvrir] = CONFIG.adresse + "#c=" + M.coder(r, etat.fini);
     return o;
   }
   function formulaire(x) {
@@ -357,10 +357,10 @@
       ev.preventDefault(); er.textContent = ""; if (f._honey.value) return; const email = f.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { er.textContent = g.errEmail; f.email.focus(); return; }
       if (!f.accord.checked) { er.textContent = g.errAccord; f.accord.focus(); return; }
-      b.disabled = true; b.textContent = g.enCours; const le = new Date().toLocaleString("fr-FR"), prenom = f.prenom.value.trim();
-      const corps = Object.assign({ objet: "Bilan intégral : " + (prenom || email), email }, prenom ? { "Prénom": prenom } : {}, f.message.value.trim() ? { "Message": f.message.value.trim() } : {}, { "Date du bilan": new Date(etat.fini).toLocaleDateString("fr-FR"), "Accord pour l’envoi": "Oui, case cochée le " + le, "Conseils et nouvelles": f.nouvelles.checked ? "Oui, case cochée le " + le : "Non" }, contenu(M.analyser(rep())));
+      b.disabled = true; b.textContent = g.enCours; const le = T.heure(), v = T.envoi, prenom = f.prenom.value.trim();
+      const corps = Object.assign({ objet: v.objet + (prenom || email), email }, prenom ? { [v.prenom]: prenom } : {}, f.message.value.trim() ? { [v.message]: f.message.value.trim() } : {}, { [v.date]: T.jour(etat.fini), [v.accord]: v.oui + le, [v.nouvelles]: f.nouvelles.checked ? v.oui + le : v.non }, contenu(M.analyser(rep())));
       const ok = await envoyer(corps) || (await new Promise(y => setTimeout(y, 4000)), await envoyer(corps));
-      if (ok) z.innerHTML = `<p class="pas">${I.svg("coche")}<span>${h(ok === "apercu" ? "Aperçu : rien n’a été envoyé. Sur le site, votre carte partirait maintenant." : g.fait)}</span></p>`; else { er.textContent = g.echec; b.disabled = false; b.textContent = g.envoi; }
+      if (ok) z.innerHTML = `<p class="pas">${I.svg("coche")}<span>${h(ok === "apercu" ? T.apercu : g.fait)}</span></p>`; else { er.textContent = g.echec; b.disabled = false; b.textContent = g.envoi; }
     };
   }
   async function envoyer(corps) {

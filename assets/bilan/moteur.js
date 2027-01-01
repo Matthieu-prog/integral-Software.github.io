@@ -4,11 +4,11 @@
    Principe : une réponse seule est un indice. Un « fil rouge » n'est montré que si des indices venus d'au moins trois parties vont dans le même sens. */
 'use strict';
 BILAN.moteur = (function () {
-  const Q = BILAN.q, R = BILAN.r;
+  const Q = BILAN.q, R = BILAN.r, MOTS = BILAN.t;
   const COTES = ["je", "ca", "nous", "cadre"], LIGNES = Q.lignes.ordre, STADES = Q.stades.ordre;
   const mettre = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] == null ? "" : v[k]);
   const maj = s => s.charAt(0).toUpperCase() + s.slice(1);
-  const min = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const min = s => /^I[ ’]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);   /* en anglais, « I » garde sa majuscule */
   const texte = (L, id) => { const o = L.find(x => x.id === id); return o ? o.t : ""; };
   const a = (L, x) => Array.isArray(L) && L.includes(x);
 
@@ -104,7 +104,7 @@ BILAN.moteur = (function () {
 
   /* ------------------------------------------------------------------ Les indices, en phrases */
   const I = R.indices, H = Q.stades.herisse, T = Q.stades.tient;
-  const gens = k => "la personne qui " + H.o[k], resteT = t => H.reste.o[t];
+  const gens = k => MOTS.gens + H.o[k], resteT = t => H.reste.o[t];
   const citeLigne = (k, s) => mettre(I.l, { c: Q.lignes.scenes[k].court, r: Q.lignes.scenes[k].o[s] });
 
   /* ------------------------------------------------------------------ Les fils rouges
@@ -192,13 +192,13 @@ BILAN.moteur = (function () {
   function appuis(rep, C, L, S, E) {
     const c = [], p = (partie, note, titre, t, preuve) => c.push({ partie, note, titre, t, preuve });
     L.hautes.forEach(k => p("lignes", L.o[k].v + (L.o[k].m ? .3 : 0), Q.lignes.noms[k].nom, R.lignes.haut[k], [citeLigne(k, L.o[k].s), L.o[k].m ? mettre(I.m, { x: Q.lignes.merci.o[k] }) : ""].filter(Boolean)));
-    if (rep.apres === "rev") p("ombre", 3.3, "Un retour sur vous", R.ombre.apres.rev, [mettre(I.a, { x: texte(Q.ombre.apres.o, "rev") })]);
-    else if (a(rep.reflexe, "res")) p("ombre", 2.9, "Rester avec ce que vous ressentez", mettre(R.ombre.gesteRes, { A: R.ombre.geste.res[0], b: R.ombre.geste.res[1] }), [mettre(I.g, { x: texte(Q.ombre.geste.o, "res") })]);
-    if (E.cas === "habite") p("eveil", 3.1, "Un calme que vous fréquentez", R.eveil.cas.habite[0], [I.rdv]);
+    if (rep.apres === "rev") p("ombre", 3.3, MOTS.appui.rev, R.ombre.apres.rev, [mettre(I.a, { x: texte(Q.ombre.apres.o, "rev") })]);
+    else if (a(rep.reflexe, "res")) p("ombre", 2.9, MOTS.appui.res, mettre(R.ombre.gesteRes, { A: R.ombre.geste.res[0], b: R.ombre.geste.res[1] }), [mettre(I.g, { x: texte(Q.ombre.geste.o, "res") })]);
+    if (E.cas === "habite") p("eveil", 3.1, MOTS.appui.calme, R.eveil.cas.habite[0], [I.rdv]);
     if (C.premier) p("cotes", 2.6 + (C.o[C.premier].geste >= 2 ? .3 : 0), Q.cotes.noms[C.premier].nom, R.cotes[C.premier].premier, [I.c1[C.premier]]);
-    else if (!C.dernier) p("cotes", 2.3, "Quatre côtés équilibrés", R.cotes.equilibre, []);
-    if (S.bouge && rep.energie !== 0 && rep.vie[0] !== "beige") p("voir", 2.45, "Un chemin déjà fait", mettre(R.stades.mouvement, { a: Q.stades.vie.o[S.avant], b: Q.stades.vie.o[rep.vie[0]] }), []);
-    S.familiers.slice(0, 1).forEach(k => p("voir", 2, "Votre regard : « " + Q.stades.noms[k].nom + " »", mettre(R.stades.force, { d: R.stades.familier[k][0], x: R.stades.familier[k][1] }), []));
+    else if (!C.dernier) p("cotes", 2.3, MOTS.appui.cotes, R.cotes.equilibre, []);
+    if (S.bouge && rep.energie !== 0 && rep.vie[0] !== "beige") p("voir", 2.45, MOTS.appui.chemin, mettre(R.stades.mouvement, { a: Q.stades.vie.o[S.avant], b: Q.stades.vie.o[rep.vie[0]] }), []);
+    S.familiers.slice(0, 1).forEach(k => p("voir", 2, mettre(MOTS.appui.regard, { n: Q.stades.noms[k].nom }), mettre(R.stades.force, { d: R.stades.familier[k][0], x: R.stades.familier[k][1] }), []));
     c.sort((x, y) => y.note - x.note);
     return varier(c, 3, 2);
   }
@@ -217,8 +217,8 @@ BILAN.moteur = (function () {
     if (rep.energie === 0) { c.sort((m, n) => n.note - m.note); return varier(c, 2, 2); }   /* on soutient, on n'ouvre rien */
     if (x && (!z || x.n >= z.n)) p("voir", 2 + x.n * .25, titreAl(x), phraseAl(x), R.stades.al[x.k][2]);
     else if (z) p("voir", 2 + z.n * .25, titreAt(z), phraseAt(z), R.stades.at[z.k][1]);
-    if (rep.apres && rep.apres !== "rev") p("ombre", rep.apres === "par" ? 1.7 : 2.2, "L’ombre", R.ombre.apres[rep.apres], R.ombre.pas[rep.apres]);
-    if (E.cas !== "habite" && E.cas !== "mixte") p("eveil", E.cas === "faire" ? 2.6 : E.cas === "peu" ? 2 : 1.8, "L’éveil", R.eveil.cas[E.cas][0], R.eveil.cas[E.cas][1]);
+    if (rep.apres && rep.apres !== "rev") p("ombre", rep.apres === "par" ? 1.7 : 2.2, MOTS.ombre, R.ombre.apres[rep.apres], R.ombre.pas[rep.apres]);
+    if (E.cas !== "habite" && E.cas !== "mixte") p("eveil", E.cas === "faire" ? 2.6 : E.cas === "peu" ? 2 : 1.8, MOTS.eveil, R.eveil.cas[E.cas][0], R.eveil.cas[E.cas][1]);
     c.sort((m, n) => n.note - m.note);
     return varier(c, 3, 2);
   }
@@ -255,7 +255,7 @@ BILAN.moteur = (function () {
     const attente = attend(rep, C, L, S, E), dur = rep.energie === 0;
     const question = dur ? R.dur.question : fil ? R.fils[fil.id].q[sujet] : R.questionsSansFil[sujet];
     const pas = dur ? R.dur.pas : fil ? R.fils[fil.id].pas : attente.length ? attente[0].pas : R.eveil.cas[E.cas][1];
-    const app = dur ? null : P.some(x => x.outil === "p321") ? "autotherapie" : ["faire", "goute", "peu", "subtil"].includes(E.cas) ? "meditation" : "evolignes";
+    const app = dur ? null : R.appSeule ? R.appSeule : P.some(x => x.outil === "p321") ? "autotherapie" : ["faire", "goute", "peu", "subtil"].includes(E.cas) ? "meditation" : "evolignes";
     return { dur, sujet, cotes: C, lignes: L, stades: S, eveil: E, fils: F, fil, second, tensions: tensions(rep, C, L, S, E), appuis: appuis(rep, C, L, S, E), attend: attente, pistes: P, question, pas, app,
       ombre: { reflexe: rep.reflexe || [], emotion: rep.emotion, reproche: rep.reproche, eblouit: rep.eblouit, apres: rep.apres } };
   }

@@ -3,7 +3,7 @@
    formes(x) -> une liste de formes simples, dessinées en SVG à l'écran (svg) et en vectoriel dans le PDF (pdf.js). */
 'use strict';
 BILAN.carte = (function () {
-  const Q = BILAN.q, I = BILAN.icones, CX = 410, CY = 400;
+  const Q = BILAN.q, I = BILAN.icones, T = BILAN.t, CX = 410, CY = 400;
   const COTES = { je: ["#b5367a", 270, 360], ca: ["#22b3b2", 0, 90], nous: ["#d8432e", 180, 270], cadre: ["#e1a31c", 90, 180] };
   const R = { uni: 21, tem: 34, sub: 46, gro: 58, q0: 70, q1: 130, p0: 142, p1: 240, s0: 254, s1: 277, nom: 297 };
 
@@ -58,8 +58,8 @@ BILAN.carte = (function () {
       Object.keys(COTES).forEach(k => zones += z(R.gro + 6, R.q1 + 6, COTES[k][1], COTES[k][2], "c:" + k));
       zones += `<circle class="zone" data-zone="e" r="${R.gro + 6}"/>`;
     }
-    const om = opt.ombre ? `<g class="lune" data-zone="o" transform="translate(${CX + 312} ${CY + 306})"><circle r="52" fill="#070819"/><path d="M-37 -37A52 52 0 1 0 37 37A62 62 0 0 1 -37 -37z" fill="#e58fc0" opacity=".9"/><text class="nom" y="88" text-anchor="middle">L’ombre</text></g>` : "";
-    return `<svg class="carte${opt.anime ? " anime" : ""}" viewBox="0 0 820 ${opt.ombre ? 810 : 800}" role="img" aria-label="${esc(opt.titre || "Votre carte")}"><defs>${defs}</defs><g ${tr}>${corps}<g class="noms">${noms}</g>${zones}</g>${om}</svg>`;
+    const om = opt.ombre ? `<g class="lune" data-zone="o" transform="translate(${CX + 312} ${CY + 306})"><circle r="52" fill="#070819"/><path d="M-37 -37A52 52 0 1 0 37 37A62 62 0 0 1 -37 -37z" fill="#e58fc0" opacity=".9"/><text class="nom" y="88" text-anchor="middle">${esc(T.ombre)}</text></g>` : "";
+    return `<svg class="carte${opt.anime ? " anime" : ""}" viewBox="0 0 820 ${opt.ombre ? 810 : 800}" role="img" aria-label="${esc(opt.titre || T.carte)}"><defs>${defs}</defs><g ${tr}>${corps}<g class="noms">${noms}</g>${zones}</g>${om}</svg>`;
   }
   return { formes, svg, pos, R, COTES, CX, CY };
 })();
