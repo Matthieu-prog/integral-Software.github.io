@@ -88,6 +88,8 @@ a{color:var(--blue)}
 .dot{border-color:#6a70a8}
 .dot.on{background:var(--green);border-color:var(--green);box-shadow:0 0 0 4px rgba(34,179,178,.2)}
 .dot.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#141735}
+.na{display:block;margin:10px auto 0;min-height:40px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;font-size:13px;color:var(--muted);transition:background .15s,border-color .15s}
+.na.on{background:rgba(34,179,178,.18);border-color:var(--green);color:var(--text)}
 .ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
 .interest{margin-top:6px;padding-top:18px;border-top:1px dashed var(--border)}
 .interest h3{font-size:15px;margin-bottom:4px}
@@ -106,8 +108,8 @@ a{color:var(--blue)}
 .tops{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .tops .card{margin-top:0;padding:16px}
 .tops h3{font-size:14px;margin-bottom:10px}
-.mini{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:5px 0;color:var(--soft)}
-.mini b{font-weight:600;color:var(--text)}
+.mini{font-size:13px;padding:6px 0;color:var(--muted)}
+.mini b{display:block;font-weight:600;font-size:13.5px;color:var(--text)}
 .insight{border-left:3px solid var(--warm);padding-left:14px;margin-top:14px}
 .insight:first-of-type{margin-top:4px}
 .insight h3{font-size:15px;margin-bottom:4px}
@@ -127,10 +129,10 @@ a{color:var(--blue)}
 .b-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
 .b-top .n{font-weight:500}
 .b-top .s{font-weight:600}
-.delta{font-size:12px;margin-left:6px;font-weight:500}
-.delta.up{color:var(--green)} .delta.down{color:#F28A8A}
-.track{height:8px;background:var(--surface2);border-radius:99px;margin-top:6px;overflow:hidden}
-.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue2),var(--blue))}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.track i{display:block;height:8px;border-radius:99px;background:var(--surface2)}
+.track i.on{background:var(--blue)}
+.choose{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .b-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
 .stars{letter-spacing:2px;color:var(--warm)}
 details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:600}
@@ -210,7 +212,7 @@ const LINES = [
   {id:"bes", name:"Besoins", emoji:"🌱", q:"De quoi ai-je besoin ?", premium:true,
    items:[["J'ai pris un moment pour me demander de quoi j'avais besoin.",0],
           ["J'ai formulé clairement une demande pour répondre à un de mes besoins.",0],
-          ["J'ai continué à en faire beaucoup alors que j'étais à bout.",1],
+          ["J'ai dit oui alors que j'avais besoin de dire non.",1],
           ["J'ai ressenti de la frustration sans savoir ce qui me manquait.",1]],
    desc:"Repérer ce dont vous avez besoin et oser le demander.",
    grow:"Plus d'énergie, moins de frustration et des limites respectées.",
@@ -272,18 +274,18 @@ const LINES = [
    appQ:"À qui offrirai-je une écoute active (silence, reformulation) 3 minutes ?"},
   {id:"cor", name:"Corporelle", emoji:"🕺", q:"Comment dois-je m'y prendre physiquement ?", premium:true,
    items:[["J'ai remarqué un signal de mon corps (faim, fatigue, tension) et j'en ai tenu compte.",0],
-          ["J'ai pratiqué une activité physique qui me fait du bien.",0],
-          ["J'ai sacrifié mon sommeil ou mes repas pour faire autre chose.",1],
+          ["J'ai bougé d'une façon qui me fait du bien, même un peu.",0],
+          ["J'ai continué sans pause alors que j'aurais pu m'arrêter.",1],
           ["Je n'ai remarqué une douleur ou une tension que lorsqu'elle est devenue forte.",1]],
    desc:"Écouter votre corps et en prendre soin.",
-   grow:"Plus d'énergie, un meilleur sommeil et un stress mieux régulé.",
+   grow:"Des signaux entendus plus tôt, et des pauses prises à temps.",
    action:"Trois fois par jour, faites un scan rapide de la tête aux pieds : où sont mes tensions ?",
    appQ:"Comment mon corps se sent-il maintenant (3 mots) ?"},
   {id:"spi", name:"Spirituelle", emoji:"🌌", q:"Quelle est la question la plus importante ?", premium:true,
    items:[["J'ai pris un moment de silence, de méditation, de prière ou de contemplation.",0],
           ["J'ai ressenti un lien avec quelque chose de plus grand que moi (nature, humanité, univers, sacré…).",0],
           ["J'ai eu le sentiment de vivre en pilote automatique.",1],
-          ["Je me suis demandé à quoi bon ce que je faisais, sans trouver de réponse.",1]],
+          ["J'ai repoussé une question importante sur ma vie, faute de m'arrêter.",1]],
    desc:"Vous relier à ce qui donne du sens et à ce qui vous dépasse.",
    grow:"Plus de sens, de paix intérieure et de repères dans les épreuves.",
    action:"Offrez-vous deux minutes de silence chaque matin, avant d'ouvrir vos écrans.",
@@ -291,7 +293,7 @@ const LINES = [
   {id:"psy", name:"Psycho-sexuelle", emoji:"🫀", q:"Quel est mon rapport au désir ?", premium:true,
    items:[["J'ai remarqué un désir ou une envie en moi, sans le juger.",0],
           ["J'ai exprimé une envie ou une limite simplement, sans gêne excessive.",0],
-          ["J'ai ressenti de la honte ou de la culpabilité face à un de mes désirs.",1],
+          ["J'ai fait comme si un de mes désirs n'existait pas.",1],
           ["J'ai étouffé une envie par peur de ce qu'on en penserait.",1]],
    desc:"Votre rapport au désir, à l'élan de vie et au plaisir.",
    grow:"Un désir assumé, des limites claires et moins de honte.",
@@ -300,6 +302,8 @@ const LINES = [
 ];
 const N = LINES.length;
 const BY_ID = Object.fromEntries(LINES.map(l => [l.id, l]));
+/* Sixième réponse : elle compte comme une réponse donnée, mais n'entre dans aucun calcul */
+const NA = 9, NA_TXT = "Pas eu l'occasion";
 const SCALE = ["Jamais","Rarement","Parfois","Souvent","Presque toujours"];
 /* Affirmations de contrôle (désirabilité sociale) : elles ne comptent dans aucune ligne.
    k:"n" = situation vécue par presque tout le monde (répondre « Jamais » est peu plausible)
@@ -316,10 +320,19 @@ const INTEREST = ["Pas du tout","Un peu","Moyennement","Beaucoup","Énormément"
 
 /* ----- État + sauvegarde locale (tolérante aux erreurs) ----- */
 const KEY = "evolignes-bilan-v2";
+/* Version des questions. Les bilans gardés sur l'appareil sans ce numéro viennent des anciennes questions : on ne les compare pas aux nouveaux. */
+const QV = 3;
+const CHANGED = {bes:[2], cor:[1,2], spi:[3], psy:[2]}; // phrases remplacées en version 3
 const params = new URLSearchParams(location.search);
 const IN_APP = params.get("src") === "app";
 let state = {answers:{}, interest:{}, val:{}, seed:1, step:0, history:[]};
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === "object") state = Object.assign(state, s); } catch(e) {}
+if (state.qv !== QV) { // bilan commencé avec les anciennes questions : on repose seulement les phrases remplacées
+  for (const id in CHANGED) { const a = (state.answers||{})[id]; if (a) CHANGED[id].forEach(i => a[i] = 0); }
+  const k = LINES.findIndex((l,i) => i < (state.step||0) && !lineDone(l, i));
+  if (!state.done && k >= 0) state.step = k;
+  state.qv = QV;
+}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
 
 const app = document.getElementById("app");
@@ -354,6 +367,7 @@ function showIntro(){
     <div class="card">
       <h3>Comment répondre</h3>
       <p class="small" style="margin-top:6px">Chaque affirmation décrit une situation concrète. Indiquez <b>à quelle fréquence elle vous est arrivée au cours des 4 dernières semaines</b>, en pensant à des moments précis.</p>
+      <p class="small" style="margin-top:8px">Si la situation ne s'est pas présentée, choisissez « Pas eu l'occasion » : cette réponse ne compte pas.</p>
       <p class="small" style="margin-top:8px">Répondez selon ce qui s'est vraiment passé, pas selon ce que vous aimeriez faire. Personne ne voit vos réponses, et un profil contrasté est normal : c'est même ce qui rend le bilan utile.</p>
     </div>
     <div style="display:grid;gap:10px;margin-top:20px">
@@ -402,10 +416,11 @@ function showQuiz(){
     ${order.map(ix=>{ const e=entries[ix], cur=getV(e.key);
       return `<div class="item" data-key="${e.key}">
         <p>${esc(e.text)}</p>
-        <div class="scale" role="radiogroup" aria-label="${esc(e.text)}">
-          ${[1,2,3,4,5].map(v=>`<button class="dot ${cur===v?"on":""}" data-key="${e.key}" data-v="${v}" role="radio" aria-checked="${cur===v}" aria-label="${SCALE[v-1]}"></button>`).join("")}
+        <div class="rep" role="radiogroup" aria-label="${esc(e.text)}"><div class="scale">
+          ${[1,2,3,4,5].map(v=>`<button class="dot ${cur===v?"on":""}" type="button" data-key="${e.key}" data-v="${v}" role="radio" aria-checked="${cur===v}" aria-label="${SCALE[v-1]}"></button>`).join("")}
         </div>
         <div class="ends"><span>Jamais</span><span>Parfois</span><span>Presque toujours</span></div>
+        <button class="na ${cur===NA?"on":""}" type="button" data-key="${e.key}" data-v="${NA}" role="radio" aria-checked="${cur===NA}">${NA_TXT}</button></div>
       </div>`; }).join("")}
     <div class="interest" id="interest">
       <h3>Avez-vous envie de développer la ligne ${esc(l.name)} en ce moment ?</h3>
@@ -430,9 +445,9 @@ function showQuiz(){
     const next = items.find(el => !getV(el.dataset.key)) || (!state.interest[l.id] ? document.getElementById("interest") : document.getElementById("next"));
     if (next && next!==fromEl) next.scrollIntoView({behavior:"smooth", block:"center"});
   };
-  app.querySelectorAll(".dot").forEach(b => b.onclick = () => {
+  app.querySelectorAll(".dot, .na").forEach(b => b.onclick = () => {
     const key=b.dataset.key, v=+b.dataset.v; setV(key,v); save();
-    b.parentElement.querySelectorAll(".dot").forEach(d=>{ const on=+d.dataset.v===v; d.classList.toggle("on",on); d.setAttribute("aria-checked",on); });
+    b.closest(".rep").querySelectorAll(".dot, .na").forEach(d=>{ const on=+d.dataset.v===v; d.classList.toggle("on",on); d.setAttribute("aria-checked",on); });
     refresh(); setTimeout(()=>goToNextUnanswered(b.closest(".item")), 160);
   });
   app.querySelectorAll(".pill").forEach(b => b.onclick = () => {
@@ -454,40 +469,42 @@ function computeScores(){
   const scores={}, interest={};
   for (const l of LINES){
     const a = state.answers[l.id]||[];
-    const vals = l.items.map((it,i)=> it[1] ? 6-(a[i]||3) : (a[i]||3));
-    const mean = vals.reduce((x,y)=>x+y,0)/vals.length;
-    scores[l.id] = Math.round((mean-1)/4*100);
+    const vals = l.items.map((it,i)=> a[i]>=1 && a[i]<=5 ? (it[1] ? 6-a[i] : a[i]) : 0).filter(Boolean);
+    // moins de trois réponses qui comptent : pas assez d'éléments (null), jamais un résultat bas
+    scores[l.id] = vals.length < 3 ? null : Math.round((vals.reduce((x,y)=>x+y,0)/vals.length-1)/4*100);
     interest[l.id] = state.interest[l.id]||3;
   }
-  return {date:new Date().toISOString(), scores, interest, rel:reliability()};
+  return {qv:QV, date:new Date().toISOString(), scores, interest, rel:reliability()};
 }
 /* Fiabilité : désirabilité sociale, tendance à acquiescer, réponses identiques */
 function reliability(){
-  const raw = []; LINES.forEach(l => (state.answers[l.id]||[]).forEach(v => v && raw.push(v)));
+  const raw = []; LINES.forEach(l => (state.answers[l.id]||[]).forEach(v => v>=1 && v<=5 && raw.push(v)));
   let sd = 0;
-  VALIDITY.forEach((it,k) => { const v=(state.val||{})[k]||3;
+  VALIDITY.forEach((it,k) => { let v=(state.val||{})[k]; if (!(v>=1 && v<=5)) v=3;
     sd += it.k==="n" ? (v===1?2 : v===2?1 : 0) : (v===5?2 : v===4?1 : 0); });
   const acq = raw.length ? raw.reduce((x,y)=>x+y,0)/raw.length : 3;
   const counts = [1,2,3,4,5].map(v=>raw.filter(x=>x===v).length);
   const same = raw.length ? Math.max(...counts)/raw.length : 0;
-  const t = relTexts(sd, acq, same);
-  return {level:t.level, sd, acq:Math.round(acq*100)/100, same:Math.round(same*100), notes:t.notes};
+  const t = relTexts(sd, acq, same, raw.length);
+  return {level:t.level, sd, acq:Math.round(acq*100)/100, same:Math.round(same*100), n:raw.length, notes:t.notes};
 }
 /* Textes de fiabilité, recalculés à l'affichage (un bilan fait dans une langue s'affiche bien dans l'autre) */
-function relTexts(sd, acq, same){
+function relTexts(sd, acq, same, n){
   const notes = [];
-  if (sd>=5) notes.push("Vous avez répondu « jamais » à des situations que presque tout le monde vit (agacement, procrastination…). Vous avez peut-être tendance à vous présenter sous votre meilleur jour : vos scores sont sans doute un peu surestimés. Fiez-vous surtout à l'ordre de vos lignes.");
-  else if (sd>=3) notes.push("Quelques réponses semblent un peu flatteuses. Vos scores sont peut-être légèrement surestimés : l'ordre de vos lignes reste le plus parlant.");
-  if (acq>=3.9) notes.push("Vous avez souvent choisi « souvent » ou « presque toujours », même pour des situations opposées. Les écarts entre vos lignes sont plus parlants que les scores eux-mêmes.");
-  else if (acq<=2.1) notes.push("Vous avez souvent choisi « jamais » ou « rarement », même pour des situations opposées. Les écarts entre vos lignes sont plus parlants que les scores eux-mêmes.");
+  if (n<12) return {level:"À prendre avec prudence", notes:["Peu de situations se sont présentées ces quatre dernières semaines : ce bilan ne peut pas dire grand-chose pour l'instant."]};
+  if (sd>=5) notes.push("Vous avez répondu « jamais » à des situations que presque tout le monde vit (agacement, procrastination…). Vous avez peut-être tendance à vous présenter sous votre meilleur jour : vos lignes paraissent sans doute un peu plus présentes qu'elles ne le sont. Gardez surtout ce qui vous parle.");
+  else if (sd>=3) notes.push("Quelques réponses semblent un peu flatteuses. Vos lignes paraissent peut-être un peu plus présentes qu'elles ne le sont.");
+  if (acq>=3.9) notes.push("Vous avez souvent choisi « souvent » ou « presque toujours », même pour des situations opposées. Le résultat risque d'être peu précis : gardez surtout ce qui vous parle.");
+  else if (acq<=2.1) notes.push("Vous avez souvent choisi « jamais » ou « rarement », même pour des situations opposées. Le résultat risque d'être peu précis : gardez surtout ce qui vous parle.");
   if (same>=0.7) notes.push("Beaucoup de réponses identiques : le bilan risque d'être peu précis. Vous pouvez le refaire en pensant à des situations concrètes.");
-  const level = (sd>=5 || same>=0.7) ? "À prendre avec prudence" : (notes.length ? "Correcte, à nuancer" : "Bonne");
-  if (!notes.length) notes.push("Vos réponses sont nuancées et cohérentes : ce bilan donne une image fiable de la façon dont vous vous percevez.");
+  const level = (sd>=5 || same>=0.7) ? "À prendre avec prudence" : (notes.length ? "À nuancer" : "Rien à signaler");
+  if (!notes.length) notes.push("Vos réponses sont nuancées. Lisez ce bilan comme une photo du moment, et gardez ce qui vous parle.");
   return {level, notes};
 }
+const OLD_NOTE = "Ce bilan a été fait avec les anciennes questions. Si vous le refaites, les deux ne se comparent pas.";
 function relShown(r){
   if (!r.rel) return relTexts(0, 3, 0);
-  return relTexts(r.rel.sd||0, r.rel.acq||3, (r.rel.same||0)/100);
+  return relTexts(r.rel.sd||0, r.rel.acq||3, (r.rel.same||0)/100, r.rel.n);
 }
 function finish(){
   const r = computeScores();
@@ -495,33 +512,48 @@ function finish(){
   state.done = true; state.step = 0; save();
   showResults();
 }
-function level(s){ return s>=85?"Point fort" : s>=65?"Solide" : s>=40?"En développement" : "À cultiver"; }
-function analyse(r){
-  const ids = LINES.map(l=>l.id), s=r.scores, it=r.interest;
+/* Le résultat s'écrit avec un mot, jamais avec une note. Le mot est celui de la réponse la plus proche de la moyenne :
+   presque toujours = Très présente, souvent = Présente, parfois = Par moments, rarement ou jamais = Discrète. */
+const WORDS = ["Pas assez d'éléments","Discrète","Par moments","Présente","Très présente"];
+function rank(s){ return s==null?0 : s>=87.5?4 : s>=62.5?3 : s>=37.5?2 : 1; }
+function level(s){ return WORDS[rank(s)]; }
+const STEP = 6.25; // une réponse déplacée d'un cran : en dessous de cet écart, deux lignes sont proches
+/* without : ligne à laisser de côté (l'e-mail ne contient jamais la ligne psycho-sexuelle) */
+function analyse(r, without){
+  const all = LINES.map(l=>l.id).filter(id=>id!==without), s=r.scores, it=r.interest;
+  const ids = all.filter(id=>s[id]!=null), none = all.filter(id=>s[id]==null).sort((a,b)=>it[b]-it[a]);
+  const up = id => s[id]!=null && s[id]>=62.5, down = (id,max) => s[id]!=null && s[id]<=max;
   const byScoreDesc = [...ids].sort((a,b)=> s[b]-s[a] || it[b]-it[a]);
   const byScoreAsc  = [...ids].sort((a,b)=> s[a]-s[b] || it[b]-it[a]);
   const prioVal = id => (100-s[id]) * (0.4 + 0.6*(it[id]-1)/4);
-  const prio = [...ids].sort((a,b)=> prioVal(b)-prioVal(a) || s[a]-s[b]).slice(0,3);
-  const strengths = byScoreDesc.slice(0,3);
-  const watch = byScoreAsc.filter(id=>!strengths.includes(id)).slice(0,3);
+  const order = [...ids].sort((a,b)=> prioVal(b)-prioVal(a) || s[a]-s[b]);
+  const base = order.concat(none).slice(0,3);
+  // lignes toutes proches de la troisième : la personne choisit elle-même celle qu'elle veut explorer
+  const near = ids.length<3 ? [] : order.slice(3).filter(id=>prioVal(base[2])-prioVal(id) <= STEP).slice(0,3);
+  const choices = base.concat(near);
+  const close = near.length>0 || (ids.length>1 && prioVal(order[0])-prioVal(order[1]) <= STEP);
+  const prio = choices.includes(r.choice) ? [r.choice, ...base.filter(id=>id!==r.choice)].slice(0,3) : base;
+  const strengths = byScoreDesc.filter(id=>rank(s[id])>1).slice(0,3);
+  const floor = strengths.length ? rank(s[strengths[strengths.length-1]]) : 5;
+  const watch = byScoreAsc.filter(id=>rank(s[id])<floor).slice(0,3); // jamais le même mot qu'un point d'appui
   const insights = [];
   const nm = id => BY_ID[id].name;
-  if (s.cog>=65 && Math.min(s.emo,s.rel)<=50) insights.push(["La tête devant, le cœur à rattraper",
-    "Vous comprenez vite et bien, mais vos ressentis ou vos relations suivent moins. C'est un profil très courant : vos savoirs prendront toute leur force quand vous saurez aussi les ressentir et les partager."]);
-  if (s.rel>=65 && s.bes<=50) insights.push(["Les autres d'abord… et vous ?",
+  if (up("cog") && (down("emo",50) || down("rel",50))) insights.push(["La tête devant, le cœur à rattraper",
+    "Vous prenez le temps de vérifier et de nuancer, mais vos ressentis ou vos relations suivent moins. C'est un profil très courant : vos savoirs prendront toute leur force quand vous saurez aussi les ressentir et les partager."]);
+  if (up("rel") && down("bes",50)) insights.push(["Les autres d'abord… et vous ?",
     "Vous savez créer du lien, mais vos propres besoins passent souvent après. À la longue, ce déséquilibre fatigue et nourrit la frustration."]);
-  if (s.mor>=65 && s.rel<=50) insights.push(["Des convictions fortes, un lien à soigner",
+  if (up("mor") && down("rel",50)) insights.push(["Des convictions fortes, un lien à soigner",
     "Vous savez ce qui est juste. Le défi : le porter dans la relation, avec souplesse, pour que votre parole soit entendue."]);
-  if (Math.max(s.cog,s.val,s.ide)>=65 && s.cor<=45) insights.push(["Un mental vif, un corps oublié",
+  if ((up("cog") || up("val") || up("ide")) && down("cor",45)) insights.push(["Un mental vif, un corps oublié",
     "Votre corps est une source d'information précieuse. Mieux l'écouter soutient votre énergie et aide à réguler vos émotions."]);
-  if (s.emo<=45 && s.psy<=45) insights.push(["Des élans à apprivoiser",
+  if (down("emo",45) && down("psy",45)) insights.push(["Des élans à apprivoiser",
     "Émotions et désirs semblent difficiles à accueillir pour l'instant. Les nommer sans jugement est souvent le premier pas, et il change beaucoup de choses."]);
-  const hi=byScoreDesc[0], lo=byScoreAsc[0], spread=s[hi]-s[lo];
+  const hi=byScoreDesc[0], lo=byScoreAsc[0], spread = ids.length<6 ? 30 : s[hi]-s[lo];
   if (spread>=45) insights.push(["Un profil contrasté",
-    `${spread} points séparent votre ligne la plus forte (${nm(hi)}) de la plus en retrait (${nm(lo)}). C'est normal : chaque ligne évolue à son propre rythme. Mais la ligne la plus en retrait peut freiner les autres.`]);
+    `En ce moment, votre ligne la plus présente est ${nm(hi)} et la plus discrète est ${nm(lo)}. C'est normal : chaque ligne évolue à son propre rythme.`]);
   else if (spread<=20) insights.push(["Un profil équilibré",
     "Vos lignes avancent ensemble. Pour progresser, concentrez-vous sur une ou deux lignes qui vous attirent vraiment."]);
-  return {strengths, watch, prio, insights:insights.slice(0,2)};
+  return {strengths, watch, prio, choices, close, none, guess:ids.length<3, insights:insights.slice(0,2)};
 }
 
 /* ======================= RÉSULTATS ======================= */
@@ -529,17 +561,18 @@ function radarSvg(scores, prev){
   const W=380, C=190, R=120, n=N;
   const ang = i => (-90 + i*360/n) * Math.PI/180;
   const pt = (i,r) => [C + r*Math.cos(ang(i)), C + r*Math.sin(ang(i))];
-  const poly = vals => vals.map((v,i)=>pt(i, R*v/100).map(x=>x.toFixed(1)).join(",")).join(" ");
+  // une ligne sans assez d'éléments n'a pas de pointe : on ne la dessine pas au centre
+  const poly = vals => vals.map((v,i)=>v==null?"":pt(i, R*v/100).map(x=>x.toFixed(1)).join(",")).filter(Boolean).join(" ");
   let g = "";
   [25,50,75,100].forEach(p => g += `<polygon points="${poly(Array(n).fill(p))}" fill="none" stroke="#343a78" stroke-width="1"/>`);
-  for (let i=0;i<n;i++){ const [x,y]=pt(i,R); g += `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#343a78"/>`; }
+  for (let i=0;i<n;i++){ const [x,y]=pt(i,R); g += `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#343a78"${scores[LINES[i].id]==null?' stroke-dasharray="3 5"':""}/>`; }
   const cur = LINES.map(l=>scores[l.id]);
-  if (prev) g += `<polygon points="${poly(LINES.map(l=>prev[l.id]??0))}" fill="none" stroke="#8D9AB4" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  if (prev) g += `<polygon points="${poly(LINES.map(l=>prev[l.id]??null))}" fill="none" stroke="#8D9AB4" stroke-width="1.5" stroke-dasharray="4 4"/>`;
   g += `<polygon points="${poly(cur)}" fill="url(#rg)" fill-opacity=".4" stroke="#9ea6ff" stroke-width="2.2" stroke-linejoin="round"/>`;
-  cur.forEach((v,i)=>{ const [x,y]=pt(i,R*v/100); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#ffffff"/>`; });
+  cur.forEach((v,i)=>{ if (v==null) return; const [x,y]=pt(i,R*v/100); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#ffffff"/>`; });
   LINES.forEach((l,i)=>{ const [x,y]=pt(i,R+30);
     g += `<text x="${x.toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="17">${l.emoji}</text>
-          <text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#cfd2ec" font-family="Figtree,system-ui,sans-serif">${scores[l.id]}</text>`; });
+          <text x="${x.toFixed(1)}" y="${(y+14).toFixed(1)}" text-anchor="middle" font-size="12.5" fill="${scores[l.id]==null?"#8088b8":"#cfd2ec"}" font-family="Figtree,system-ui,sans-serif">${esc(l.name)}</text>`; });
   return `<svg class="radar" viewBox="0 0 ${W} ${W}" role="img" aria-label="Carte de vos 11 lignes d'intelligence">
     <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b3b2"/><stop offset="1" stop-color="#3a43c4"/></linearGradient></defs>${g}</svg>`;
 }
@@ -547,7 +580,8 @@ function stars(n){ return "●".repeat(n) + "○".repeat(5-n); }
 function showResults(){
   const hist = state.history||[];
   if (!hist.length) return showIntro();
-  const r = hist[hist.length-1], prevR = hist.length>1 ? hist[hist.length-2] : null;
+  const r = hist[hist.length-1], older = hist.length>1 ? hist[hist.length-2] : null;
+  const prevR = older && older.qv===r.qv ? older : null; // jamais un ancien questionnaire à côté du nouveau
   const an = analyse(r);
   const p1 = BY_ID[an.prio[0]];
   const date = new Date(r.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
@@ -558,7 +592,7 @@ function showResults(){
       <span class="rank">Priorité ${k+1}</span>
       <div class="line-head"><div class="line-emoji" aria-hidden="true">${l.emoji}</div>
         <div><h2>${esc(l.name)}</h2><div class="line-q">« ${esc(l.q)} »</div></div></div>
-      <div class="kv"><span class="tag">${s}/100 · ${level(s)}</span><span class="tag">Envie : ${INTEREST[r.interest[id]-1].toLowerCase()}</span></div>
+      <div class="kv"><span class="tag">${level(s)}</span><span class="tag">Envie : ${INTEREST[r.interest[id]-1].toLowerCase()}</span></div>
       <p class="small">${esc(l.desc)}</p>
       <div class="blk"><h4>Ce qui change quand elle grandit</h4><p>${esc(l.grow)}</p></div>
       <div class="blk"><h4>Votre défi de la semaine</h4><p>${esc(l.action)}</p></div>
@@ -566,18 +600,19 @@ function showResults(){
       <div class="app-tip">📲 Dans Évolignes, ${l.premium ? `activez la ligne <b>${esc(l.name)}</b> dans « Mes lignes » (incluse dans la version complète)` : `gardez la ligne <b>${esc(l.name)}</b> active dans « Mes lignes »`} et passez-la en <b>Fréquent</b> pour la travailler chaque semaine.</div>
     </div>`; };
 
-  const mini = arr => arr.map(id=>`<div class="mini"><span>${BY_ID[id].emoji} ${esc(BY_ID[id].name)}</span><b>${r.scores[id]}</b></div>`).join("");
-  const sorted = [...LINES].sort((a,b)=>r.scores[b.id]-r.scores[a.id]);
+  const mini = arr => arr.map(id=>`<div class="mini"><b>${BY_ID[id].emoji} ${esc(BY_ID[id].name)}</b><span>${level(r.scores[id])}</span></div>`).join("") || `<p class="small">${an.none.length>8 ? WORDS[0]+"." : "Aucune ligne ne ressort en ce moment."}</p>`;
+  const sorted = [...LINES].sort((a,b)=>rank(r.scores[b.id])-rank(r.scores[a.id]));
 
   app.innerHTML = `
   <div class="fade">
     <div class="kicker">Votre bilan du ${date}</div>
     <h1>Votre carte des <em class="g">11 lignes</em></h1>
-    <p style="margin-top:10px">Plus une pointe est éloignée du centre, plus cette ligne est développée selon vos réponses.</p>
+    <p style="margin-top:10px">Plus une pointe est éloignée du centre, plus cette ligne a été présente dans vos quatre dernières semaines, selon vos réponses.</p>
 
     <div class="card">
       <div class="radar-wrap">${radarSvg(r.scores, prevR && prevR.scores)}</div>
       <div class="legend"><span><i style="background:#9ea6ff"></i>Aujourd'hui</span>${prevR?`<span><i style="background:none;border:1.5px dashed #8D9AB4"></i>Bilan précédent</span>`:""}</div>
+      ${an.none.length ? `<p class="small" style="margin-top:14px"><b>Pas assez d'éléments :</b> ${an.none.map(id=>esc(BY_ID[id].name)).join(", ")}. Ces situations ne se sont pas assez présentées. Ce n'est ni bon ni mauvais.</p>` : ""}
     </div>
 
     <div class="tops">
@@ -585,12 +620,13 @@ function showResults(){
       <div class="card"><h3>🔍 À surveiller</h3>${mini(an.watch)}</div>
     </div>
 
-    <div class="card"><h3>🎯 Fiabilité de vos réponses : ${esc(rel.level.toLowerCase())}</h3>${rel.notes.map(n=>`<p class="small" style="margin-top:6px">${esc(n)}</p>`).join("")}</div>
+    <div class="card"><h3>🎯 Comment lire vos réponses</h3>${r.qv===QV ? "" : `<p class="small" style="margin-top:6px">${OLD_NOTE}</p>`}${rel.notes.map(n=>`<p class="small" style="margin-top:6px">${esc(n)}</p>`).join("")}</div>
 
     ${an.insights.length ? `<div class="card"><h3 style="margin-bottom:10px">Ce que révèle votre profil</h3>${an.insights.map(([t,x])=>`<div class="insight"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div>` : ""}
 
     <h2 style="margin-top:30px">Vos 3 priorités de croissance</h2>
-    <p class="small" style="margin-top:6px">Les lignes où vous avez à la fois <b>de la marge de progression</b> et <b>l'envie d'avancer</b>. C'est là que vos efforts auront le plus d'effet.</p>
+    <p class="small" style="margin-top:6px">${an.guess ? "Il manque des éléments : cette liste suit donc surtout <b>vos envies</b>. " : "Les lignes où vous avez à la fois <b>de la marge de progression</b> et <b>l'envie d'avancer</b>. "}${an.close ? "Plusieurs sont très proches : c'est vous qui choisissez. " : ""}Par laquelle voulez-vous commencer ?</p>
+    <div class="choose" role="radiogroup" aria-label="Ligne par laquelle commencer">${an.choices.map(id=>`<button class="pill ${id===an.prio[0]?"on":""}" type="button" data-choice="${id}" role="radio" aria-checked="${id===an.prio[0]}">${BY_ID[id].emoji} ${esc(BY_ID[id].name)}</button>`).join("")}</div>
     ${prioCard(an.prio[0],0)}
     <a class="mid-cta" href="#cta"><span style="font-size:22px">💬</span><span>Votre priorité n°1 est la ligne <b>${esc(p1.name)}</b>. C'est exactement le type de sujet qu'on peut explorer ensemble en <b>30 minutes offertes</b>.</span></a>
     ${prioCard(an.prio[1],1)}
@@ -599,10 +635,10 @@ function showResults(){
     <details class="card">
       <summary>Le détail de vos 11 lignes</summary>
       <div class="bars" style="margin-top:12px">
-        ${sorted.map(l=>{ const s=r.scores[l.id]; const d = prevR ? s - (prevR.scores[l.id]??s) : null;
-          return `<div class="b"><div class="b-top"><span class="n">${l.emoji} ${esc(l.name)}</span><span class="s">${s}${d?`<span class="delta ${d>0?"up":"down"}">${d>0?"+":""}${d}</span>`:""}</span></div>
-            <div class="track"><i style="width:${Math.max(s,3)}%"></i></div>
-            <div class="b-meta"><span>${level(s)}</span><span>Envie <span class="stars">${stars(r.interest[l.id])}</span></span></div></div>`; }).join("")}
+        ${sorted.map(l=>{ const s=r.scores[l.id], n=rank(s), b=prevR ? rank(prevR.scores[l.id]) : 0;
+          return `<div class="b"><div class="b-top"><span class="n">${l.emoji} ${esc(l.name)}</span><span class="s">${level(s)}</span></div>
+            <div class="track" aria-hidden="true">${[1,2,3,4].map(k=>`<i${k<=n?' class="on"':""}></i>`).join("")}</div>
+            <div class="b-meta"><span>${n && b && b!==n ? "La dernière fois : " + WORDS[b].toLowerCase() : ""}</span><span>Envie <span class="stars">${stars(r.interest[l.id])}</span></span></div></div>`; }).join("")}
       </div>
     </details>
 
@@ -611,7 +647,7 @@ function showResults(){
     <section class="card cta" id="cta">
       <div class="kicker">Aller plus loin</div>
       <h2>Faites le point sur votre ligne ${esc(p1.name)} avec Matthieu</h2>
-      <p style="margin-top:10px;font-size:14.5px">Ce questionnaire montre comment vous vous percevez aujourd'hui. Un <b style="color:var(--text)">bilan de maturité</b> va plus loin : on regarde ensemble où vous en êtes vraiment sur les lignes qui comptent pour vous, et ce qui vous freine.</p>
+      <p style="margin-top:10px;font-size:14.5px">Ce questionnaire montre comment vous vous percevez aujourd'hui. Un <b style="color:var(--text)">bilan de maturité</b> va plus loin : on regarde ensemble, à partir de moments de votre vie, les lignes qui comptent pour vous, et ce qui vous freine.</p>
       <ul>
         <li>Situer où vous en êtes sur vos lignes prioritaires</li>
         <li>Comprendre ce qui vous bloque, et pourquoi</li>
@@ -633,10 +669,15 @@ function showResults(){
       <div class="stores"><a href="${CONFIG.appStore}">App Store</a><a href="${CONFIG.playStore}">Google Play</a></div></div>`}
 
     <button class="btn btn-ghost" id="redo" style="margin-top:18px">Refaire le bilan</button>
-    <p class="fine" style="text-align:center">Refaites-le dans un mois pour voir votre évolution.</p>
+    <p class="fine" style="text-align:center">Refaites-le dans un mois si vous en avez envie. Un résultat plus bas peut vouloir dire que vous remarquez mieux ce qui se passe.</p>
     ${footerHtml()}
   </div>`;
 
+  app.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => {
+    r.choice = b.dataset.choice; save();
+    const y = window.scrollY; showResults(); app.firstElementChild.classList.remove("fade"); window.scrollTo(0, y);
+    const again = app.querySelector(`[data-choice="${r.choice}"]`); if (again) again.focus({preventScroll:true});
+  });
   document.getElementById("redo").onclick = () => { resetQuiz(); showQuiz(); };
   renderPdfCard(r, an);
   loadJsPDF().catch(()=>{});
@@ -674,11 +715,14 @@ function sendLead(email, withResults, r, an){
     "Date du bilan": d,
     "Résultats transmis": withResults ? "Oui, case cochée le " + now : "Non"
   };
+  // La vie intime ne part jamais par e-mail : la ligne psycho-sexuelle reste sur l'appareil, même si c'est une priorité.
+  an = analyse(r, "psy");
   if (withResults) Object.assign(body, {
     "Priorités": an.prio.map(id=>BY_ID[id].name).join(", "),
-    "Points d'appui": an.strengths.map(id=>`${BY_ID[id].name} (${r.scores[id]})`).join(", "),
-    "Résultats": LINES.map(l=>`${l.name} ${r.scores[l.id]}/100 · envie ${r.interest[l.id]}/5`).join(" | "),
-    "Fiabilité des réponses": r.rel ? `${r.rel.level} (désirabilité ${r.rel.sd}/8, acquiescement ${r.rel.acq}/5, réponses identiques ${r.rel.same} %)` : "-"
+    "Points d'appui": an.strengths.map(id=>`${BY_ID[id].name} (${level(r.scores[id]).toLowerCase()})`).join(", ") || "-",
+    "Résultats": LINES.filter(l=>l.id!=="psy").map(l=>`${l.name} : ${level(r.scores[l.id]).toLowerCase()} · envie ${r.interest[l.id]}/5`).join(" | "),
+    "Ligne psycho-sexuelle": "Jamais transmise, elle reste sur l'appareil",
+    "Lecture des réponses": r.rel ? `${r.rel.level} (désirabilité ${r.rel.sd}/8, acquiescement ${r.rel.acq}/5, réponses identiques ${r.rel.same} %)` : "-"
   });
   try {
     return fetch(CONFIG.formEndpoint, {method:"POST", keepalive:true,
@@ -715,7 +759,7 @@ function renderPdfCard(r, an, mode, sending){
         <p class="small" style="margin-top:14px;color:var(--text)">Indiquez votre adresse e-mail pour recevoir votre bilan.</p>
         <input type="email" id="pdfEmail" placeholder="Votre adresse e-mail" autocomplete="email" inputmode="email" aria-label="Votre adresse e-mail" required>
         <input type="text" name="_honey" id="pdfHoney" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="consent"><input type="checkbox" id="pdfOptin"><span>Envoyer aussi mes résultats à Matthieu Carrot, pour qu'il puisse me recontacter au sujet de mon bilan (facultatif).</span></label>
+        <label class="consent"><input type="checkbox" id="pdfOptin"><span>Envoyer aussi mes résultats à Matthieu Carrot, pour qu'il puisse me recontacter au sujet de mon bilan (facultatif). La ligne psycho-sexuelle n'est jamais envoyée.</span></label>
         <button class="btn btn-primary" type="submit" id="pdfGo">Recevoir mon bilan PDF</button>
         <p class="err" id="pdfErr"></p>
         <p class="fine">Votre e-mail est transmis à Matthieu Carrot (Intégral Software), qui pourra vous écrire avec des conseils et des nouvelles d'Évolignes. Vous pouvez vous désinscrire à tout moment. Vos résultats ne sont transmis que si vous cochez la case. Rien n'est vendu ni partagé. <a href="${CONFIG.privacyUrl}">Confidentialité</a></p>
@@ -752,7 +796,7 @@ function renderPdfCard(r, an, mode, sending){
     <button class="btn btn-primary" id="pdfDl" style="margin-top:12px">Télécharger mon bilan PDF</button>
     <p class="err" id="pdfErr"></p>
     ${sent || sending ? "" : `<div class="sent">
-      <label class="consent" style="margin-top:0"><input type="checkbox" id="lateOptin"><span>Envoyer aussi mes résultats à Matthieu Carrot, pour qu'il puisse me recontacter au sujet de mon bilan.</span></label>
+      <label class="consent" style="margin-top:0"><input type="checkbox" id="lateOptin"><span>Envoyer aussi mes résultats à Matthieu Carrot, pour qu'il puisse me recontacter au sujet de mon bilan. La ligne psycho-sexuelle n'est jamais envoyée.</span></label>
       <button class="btn btn-ghost" id="lateSend">Envoyer mes résultats à Matthieu</button>
       <p class="err" id="lateErr"></p></div>`}
     <p class="fine" style="text-align:center"><a href="#" id="pdfChange">Utiliser une autre adresse</a></p>`;
@@ -781,14 +825,15 @@ function radarPng(scores){
   x.strokeStyle="#D5DAE3"; x.lineWidth=2;
   [25,50,75,100].forEach(p=>{ x.beginPath(); for(let i=0;i<n;i++){const [a,b]=pt(i,R*p/100); i?x.lineTo(a,b):x.moveTo(a,b);} x.closePath(); x.stroke(); });
   for(let i=0;i<n;i++){ const [a,b]=pt(i,R); x.beginPath(); x.moveTo(C,C); x.lineTo(a,b); x.stroke(); }
-  x.beginPath(); LINES.forEach((l,i)=>{ const [a,b]=pt(i,R*scores[l.id]/100); i?x.lineTo(a,b):x.moveTo(a,b); }); x.closePath();
+  const seen = LINES.map((l,i)=>i).filter(i=>scores[LINES[i].id]!=null);
+  x.beginPath(); seen.forEach((i,k)=>{ const [a,b]=pt(i,R*scores[LINES[i].id]/100); k?x.lineTo(a,b):x.moveTo(a,b); }); x.closePath();
   x.fillStyle="rgba(34,179,178,.25)"; x.fill(); x.strokeStyle="#3a43c4"; x.lineWidth=5; x.lineJoin="round"; x.stroke();
-  LINES.forEach((l,i)=>{ const [a,b]=pt(i,R*scores[l.id]/100); x.beginPath(); x.arc(a,b,8,0,7); x.fillStyle="#3a43c4"; x.fill(); });
+  seen.forEach(i=>{ const [a,b]=pt(i,R*scores[LINES[i].id]/100); x.beginPath(); x.arc(a,b,8,0,7); x.fillStyle="#3a43c4"; x.fill(); });
   x.textBaseline="middle";
   LINES.forEach((l,i)=>{ const [a,b]=pt(i,R+44); const c=Math.cos(ang(i));
     x.textAlign = Math.abs(c)<.2 ? "center" : (c>0 ? "left" : "right");
-    x.fillStyle="#141735"; x.font="600 30px Figtree, Helvetica, Arial, sans-serif"; x.fillText(l.name, a, b-14);
-    x.fillStyle="#3a43c4"; x.font="500 28px Figtree, Helvetica, Arial, sans-serif"; x.fillText(String(scores[l.id]), a, b+20); });
+    x.fillStyle=scores[l.id]==null?"#8a90a8":"#141735"; x.font="600 30px Figtree, Helvetica, Arial, sans-serif"; x.fillText(l.name, a, b-14);
+    x.fillStyle="#3a43c4"; x.font="500 25px Figtree, Helvetica, Arial, sans-serif"; if (scores[l.id]!=null) x.fillText(level(scores[l.id]), a, b+20); });
   return cv.toDataURL("image/jpeg", 0.88);
 }
 function makePdf(r, an, email){
@@ -810,7 +855,8 @@ function makePdf(r, an, email){
     doc.setFont("helvetica", style); doc.setFontSize(size); doc.setTextColor(...color);
     doc.text(lines, M, y + size*0.3528, {lineHeightFactor:lh}); y += h;
   };
-  const title = (s) => { ensure(14); y += 4; doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(...NAVY); doc.text(T(s), M, y+5); y += 9; };
+  const title = (s, next=8) => { ensure(14+next); // un titre ne reste jamais seul en bas de page
+    y += 4; doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(...NAVY); doc.text(T(s), M, y+5); y += 9; };
 
   // En-tête
   doc.setFillColor(20,23,53); doc.rect(0,0,W,38,"F");
@@ -825,38 +871,39 @@ function makePdf(r, an, email){
   const col = M+102; let yy = y+6;
   const list = (head, ids) => { doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.setTextColor(...NAVY); doc.text(T(head), col, yy); yy += 6;
     doc.setFont("helvetica","normal"); doc.setFontSize(10);
-    ids.forEach(id=>{ doc.setTextColor(...NAVY); doc.text(T(BY_ID[id].name), col, yy); doc.setTextColor(...BLUE); doc.text(String(r.scores[id]), W-M, yy, {align:"right"}); yy += 5.5; }); yy += 5; };
+    ids.forEach(id=>{ doc.setTextColor(...NAVY); doc.text(T(BY_ID[id].name), col, yy); doc.setTextColor(...BLUE); doc.text(T(level(r.scores[id])), W-M, yy, {align:"right"}); yy += 5.5; });
+    if (!ids.length) { doc.text("-", col, yy); yy += 5.5; } yy += 5; };
   list("Points d'appui", an.strengths); list("À surveiller", an.watch); list("Vos priorités", an.prio);
-  y += 102;
+  y += 92;
 
   // Tableau des 11 lignes
   title("Le détail de vos 11 lignes");
-  const sorted = [...LINES].sort((a,b)=>r.scores[b.id]-r.scores[a.id]);
+  const sorted = [...LINES].sort((a,b)=>rank(r.scores[b.id])-rank(r.scores[a.id]));
   sorted.forEach(l => { ensure(8); const s=r.scores[l.id];
     doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(...NAVY); doc.text(T(l.name), M, y+4);
-    doc.setFillColor(...LIGHT); doc.roundedRect(M+42, y+1, 70, 4, 2, 2, "F");
-    doc.setFillColor(...BLUE); doc.roundedRect(M+42, y+1, Math.max(4, 70*s/100), 4, 2, 2, "F");
-    doc.setFont("helvetica","bold"); doc.text(String(s), M+117, y+4);
-    doc.setFont("helvetica","normal"); doc.setTextColor(...GREY); doc.setFontSize(9);
-    doc.text(T(level(s)), M+127, y+4); doc.text(T("envie " + r.interest[l.id] + "/5"), W-M, y+4, {align:"right"});
+    [1,2,3,4].forEach(k=>{ doc.setFillColor(...(k<=rank(s) ? BLUE : LIGHT)); doc.roundedRect(M+42+(k-1)*18, y+1, 16.5, 4, 2, 2, "F"); });
+    doc.text(T(level(s)), M+119, y+4);
+    doc.setTextColor(...GREY); doc.setFontSize(9); doc.text(T("envie " + r.interest[l.id] + "/5"), W-M, y+4, {align:"right"});
     y += 7.5; });
 
+  if (an.none.length) { y += 2; para("Pas assez d'éléments : ces situations ne se sont pas assez présentées. Ce n'est ni bon ni mauvais.", 9.5, GREY); }
+
   // Analyse
-  if (an.insights.length){ title("Ce que révèle votre profil");
+  if (an.insights.length){ title("Ce que révèle votre profil", 24);
     an.insights.forEach(([t,x])=>{ ensure(20); para(t, 11, NAVY, "bold"); y += 1; para(x, 10, [60,66,80]); y += 3; }); }
 
   // Fiabilité
-  if (r.rel){ const rs = relShown(r); title("Fiabilité de vos réponses : " + rs.level.toLowerCase()); rs.notes.forEach(n=>{ para(n, 9.5, [60,66,80]); y += 1.5; }); }
+  if (r.rel){ const rs = relShown(r); title("Comment lire vos réponses"); if (r.qv!==QV) { para(OLD_NOTE, 9.5, [60,66,80]); y += 1.5; } rs.notes.forEach(n=>{ para(n, 9.5, [60,66,80]); y += 1.5; }); }
 
   // Priorités
   title("Vos 3 priorités de croissance");
-  para("Les lignes où vous avez à la fois de la marge de progression et l'envie d'avancer.", 9.5, GREY); y += 2;
+  para(an.guess ? "Il manque des éléments : cette liste suit donc surtout vos envies." : "Les lignes où vous avez à la fois de la marge de progression et l'envie d'avancer.", 9.5, GREY); y += 2;
   an.prio.forEach((id,k)=>{ const l=BY_ID[id], s=r.scores[id];
     ensure(52);
     doc.setDrawColor(...BLUE); doc.setLineWidth(0.6); doc.line(M, y, M, y+6);
     doc.setFont("helvetica","bold"); doc.setFontSize(12.5); doc.setTextColor(...NAVY); doc.text(T(`${k+1}. ${l.name}`), M+3, y+4.5);
     doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(...GREY);
-    doc.text(T(`${s}/100 · ${level(s)} · envie ${r.interest[id]}/5`), W-M, y+4.5, {align:"right"}); y += 9;
+    doc.text(T(`${level(s)} · envie ${r.interest[id]}/5`), W-M, y+4.5, {align:"right"}); y += 9;
     para(`« ${l.q} » ${l.desc}`, 10, [60,66,80]); y += 1.5;
     para("Ce qui change quand elle grandit : " + l.grow, 10); y += 1;
     para("Votre défi de la semaine : " + l.action, 10, NAVY, "bold"); y += 1;
@@ -868,7 +915,7 @@ function makePdf(r, an, email){
   doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.setTextColor(...NAVY);
   doc.text(T(`Aller plus loin sur votre ligne ${BY_ID[an.prio[0]].name}`), M+6, y+9);
   doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(60,66,80);
-  doc.text(doc.splitTextToSize(T("Un bilan de maturité avec Matthieu Carrot situe où vous en êtes vraiment sur vos lignes prioritaires, ce qui vous freine, et par quoi commencer. Les 30 premières minutes sont offertes, en visio, sans engagement."), CW-12), M+6, y+16, {lineHeightFactor:1.4});
+  doc.text(doc.splitTextToSize(T("Un bilan de maturité avec Matthieu Carrot regarde, à partir de moments de votre vie, les lignes qui comptent pour vous, ce qui vous freine, et par quoi commencer. Les 30 premières minutes sont offertes, en visio, sans engagement."), CW-12), M+6, y+16, {lineHeightFactor:1.4});
   doc.setFont("helvetica","bold"); doc.setTextColor(...BLUE); doc.setFontSize(11);
   doc.textWithLink(T("Réserver mes 30 minutes offertes : integralsoftware.fr/rendez-vous"), M+6, y+36, {url: CONFIG.bookingUrl.replace("utm_medium=bilan","utm_medium=pdf")});
   y += 48;
