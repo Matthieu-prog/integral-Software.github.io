@@ -178,6 +178,7 @@ footer a{color:var(--muted)}
 <main id="app"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="../assets/envoi.js?v=1"></script>
 <script>
 /* ==========================================================================
    Évolignes · Bilan des 11 lignes d'intelligence
@@ -193,9 +194,6 @@ const CONFIG = {
   appStore: "https://apps.apple.com/app/%C3%A9volignes/id6747363226",
   playStore: "https://play.google.com/store/apps/details?id=fr.integralsoftware.evolignes",
   privacyUrl: "https://integralsoftware.fr/en/privacy.html#bilan-lignes",
-  // Envoi des résultats vers ta boîte, seulement si la personne le demande (service FormSubmit).
-  // Après la 1re activation, tu peux remplacer l'adresse par l'alias reçu par e-mail.
-  formEndpoint: "https://formsubmit.co/ajax/contact@integralsoftware.fr",
   // Bibliothèque PDF hébergée sur le site (jsPDF 4.2.1, licence MIT)
   jspdf: ["../assets/vendor/jspdf.umd.min.js"]
 };
@@ -716,8 +714,7 @@ function sendLead(email, withResults, r, an){
   const d = new Date(r.date).toLocaleDateString("fr-FR");
   const now = new Date().toLocaleString("fr-FR");
   const body = {
-    _subject: (withResults ? "[EN] Bilan Évolignes + résultats : " : "[EN] Bilan Évolignes : ") + email,
-    _template: "table", _captcha: "false",
+    objet: (withResults ? "[EN] Bilan Évolignes + résultats : " : "[EN] Bilan Évolignes : ") + email,
     email: email,
     "Demande": withResults ? "PDF téléchargé et résultats transmis" : "PDF téléchargé",
     "Provenance": IN_APP ? "Application Évolignes" : "Site web",
@@ -734,11 +731,7 @@ function sendLead(email, withResults, r, an){
     "Ligne psycho-sexuelle": "Jamais transmise, elle reste sur l'appareil",
     "Lecture des réponses": r.rel ? `${r.rel.level} (désirabilité ${r.rel.sd}/8, acquiescement ${r.rel.acq}/5, réponses identiques ${r.rel.same} %)` : "-"
   });
-  try {
-    return fetch(CONFIG.formEndpoint, {method:"POST", keepalive:true,
-      headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(body)})
-      .then(res=>res.ok ? res.json() : {}).then(j=>String(j.success)==="true").catch(()=>false);
-  } catch(e){ return Promise.resolve(false); }
+  return window.envoyerMessage(body);
 }
 /* The PDF always downloads. We only say "sent" once sending has really worked (second try after 4 s). */
 async function sendLeadTwice(email, withResults, r, an){

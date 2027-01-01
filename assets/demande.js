@@ -1,4 +1,4 @@
-/* Demande d'atelier : même service d'envoi que le bilan (FormSubmit).
+/* Demande d'atelier : l'envoi se fait dans envoi.js.
    Si l'envoi échoue, la personne garde son texte et peut écrire directement par e-mail. */
 (function () {
   var f = document.getElementById('demande-form');
@@ -24,12 +24,10 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.elements.email.value.trim())) { say('Vérifiez votre adresse e-mail, elle semble incomplète.'); f.elements.email.focus(); return; }
     btn.disabled = true; btn.textContent = 'Envoi en cours…';
     var e = f.elements;
-    fetch('https://formsubmit.co/ajax/contact@integralsoftware.fr', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ _subject: 'Demande d’atelier : ' + e.nom.value.trim(), _template: 'table', _captcha: 'false',
-        Nom: e.nom.value.trim(), email: e.email.value.trim(), 'Qui': e.qui.value, 'Atelier': e.atelier.value, 'Message': e.message.value.trim() })
-    }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-      if (String(j.success) !== 'true') throw 0;
+    window.envoyerMessage({ objet: 'Demande d’atelier : ' + e.nom.value.trim(), email: e.email.value.trim(),
+      Nom: e.nom.value.trim(), 'Qui': e.qui.value, 'Atelier': e.atelier.value, 'Message': e.message.value.trim()
+    }).then(function (ok) {
+      if (!ok) throw 0;
       f.querySelectorAll('[data-hide]').forEach(function (x) { x.hidden = true; });
       say('C’est envoyé, merci. Je vous réponds moi-même par e-mail.', true); out.tabIndex = -1; out.focus({ preventScroll: true }); out.scrollIntoView({ block: 'center' });
     }).catch(function () {
