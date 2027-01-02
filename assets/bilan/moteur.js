@@ -255,7 +255,7 @@ BILAN.moteur = (function () {
     const attente = attend(rep, C, L, S, E), dur = rep.energie === 0;
     const question = dur ? R.dur.question : fil ? R.fils[fil.id].q[sujet] : R.questionsSansFil[sujet];
     const pas = dur ? R.dur.pas : fil ? R.fils[fil.id].pas : attente.length ? attente[0].pas : R.eveil.cas[E.cas][1];
-    const app = dur ? null : R.appSeule ? R.appSeule : P.some(x => x.outil === "p321") ? "autotherapie" : ["faire", "goute", "peu", "subtil"].includes(E.cas) ? "meditation" : "evolignes";
+    const app = dur ? null : P.some(x => x.outil === "p321") ? "autotherapie" : ["faire", "goute", "peu", "subtil"].includes(E.cas) ? "meditation" : "evolignes";
     return { dur, sujet, cotes: C, lignes: L, stades: S, eveil: E, fils: F, fil, second, tensions: tensions(rep, C, L, S, E), appuis: appuis(rep, C, L, S, E), attend: attente, pistes: P, question, pas, app,
       ombre: { reflexe: rep.reflexe || [], emotion: rep.emotion, reproche: rep.reproche, eblouit: rep.eblouit, apres: rep.apres } };
   }

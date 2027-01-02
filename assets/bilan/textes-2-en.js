@@ -354,10 +354,10 @@ BILAN.r = {
   outilsEnvie: { non: ["limites"], cal: ["roue", "souffle"], res: ["mot", "cnv"], lie: ["cnv", "relations"], dir: ["valeurs", "choix"], con: ["qualites"], paix: ["p321"], agi: ["pratique", "cercles"] },
   outilsAttache: { beige: "cercles", magenta: "cercles", rouge: "sansperdant", ambre: "proprietaire", orange: "ilfaut", vert: "limites", jaune: "choix", turquoise: "cercles" },
 
-  /* Méditation intégrale est la seule application en anglais : la page anglaise ne propose qu'elle. */
-  appSeule: "meditation",
   apps: {
-    meditation: { nom: "Integral Meditation", ancre: "meditation-integrale", x: "One half to settle, one half to grow. Free, in English." },
+    autotherapie: { nom: "Auto-Thérapie", ancre: "auto-therapie", x: "The 3-2-1 process, guided step by step, starting from someone who irritates you or dazzles you. The first three are free." },
+    evolignes: { nom: "Évolignes", ancre: "evolignes", x: "One question a day, on the capacities you want to grow." },
+    meditation: { nom: "Integral Meditation", ancre: "meditation-integrale", x: "One half to settle, one half to grow. Free." },
   },
 
   rdv: {

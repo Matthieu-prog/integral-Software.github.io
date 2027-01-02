@@ -598,7 +598,7 @@ function showResults(){
       <div class="blk"><h4>What changes as it grows</h4><p>${esc(l.grow)}</p></div>
       <div class="blk"><h4>Your challenge for the week</h4><p>${esc(l.action)}</p></div>
       <div class="blk q"><h4>An Évolignes question to start with</h4><p>“${esc(l.appQ)}”</p></div>
-      <div class="app-tip">📲 In Évolignes (in French for now), ${l.premium ? `turn on the <b>${esc(l.name)}</b> line in “Mes lignes” (My lines), included in the full version,` : `keep the <b>${esc(l.name)}</b> line active in “Mes lignes” (My lines)`} and set it to <b>Fréquent</b> (Frequent) to work on it every week.</div>
+      <div class="app-tip">📲 In Évolignes, ${l.premium ? `turn on the <b>${esc(l.name)}</b> line, included in the full version,` : `keep the <b>${esc(l.name)}</b> line active`} to work on it every week.</div>
     </div>`; };
 
   const mini = arr => arr.map(id=>`<div class="mini"><b>${BY_ID[id].emoji} ${esc(BY_ID[id].name)}</b><span>${level(r.scores[id])}</span></div>`).join("") || `<p class="small">${an.none.length>8 ? WORDS[0]+"." : "No line stands out right now."}</p>`;
@@ -666,7 +666,7 @@ function showResults(){
     </section>
 
     ${IN_APP ? "" : `<div class="card"><h3>📲 One question a day to grow</h3>
-      <p class="small" style="margin-top:6px">Every morning, Évolignes asks you a short question about the lines you choose (the app is in French for now).</p>
+      <p class="small" style="margin-top:6px">Every morning, Évolignes asks you a short question about the lines you choose. It is in English on iPhone, and in French for now on Android.</p>
       <div class="stores"><a href="${CONFIG.appStore}">App Store</a><a href="${CONFIG.playStore}">Google Play</a></div></div>`}
 
     <button class="btn btn-ghost" id="redo" style="margin-top:18px">Retake the assessment</button>
