@@ -358,7 +358,7 @@ BILAN.r = {
   outilsAttache: { beige: "cercles", magenta: "cercles", rouge: "sansperdant", ambre: "proprietaire", orange: "ilfaut", vert: "limites", jaune: "choix", turquoise: "cercles" },
 
   apps: {
-    autotherapie: { nom: "Auto-Thérapie", ancre: "auto-therapie", x: "Le 3-2-1 guidé pas à pas, à partir de quelqu’un qui vous agace ou qui vous éblouit. Les trois premiers sont gratuits." },
+    autotherapie: { nom: "Sors de ma tête", ancre: "auto-therapie", x: "Le 3-2-1 guidé pas à pas, à partir de quelqu’un qui vous agace ou qui vous éblouit. Les trois premiers sont gratuits." },
     evolignes: { nom: "Évolignes", ancre: "evolignes", x: "Une question par jour, sur les capacités que vous voulez faire grandir." },
     meditation: { nom: "Méditation intégrale", ancre: "meditation-integrale", x: "Une moitié pour se poser, une moitié pour grandir. Gratuite." },
   },

@@ -18,7 +18,7 @@
   <script src="../assets/lang.js?v=3"></script>
   <link rel="preload" href="../assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=21">
+  <link rel="stylesheet" href="../assets/style.css?v=22">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
@@ -36,7 +36,7 @@
     "@graph":[
       {"@type":"Organization","@id":"https://integralsoftware.fr/#org","name":"Intégral Software","url":"https://integralsoftware.fr/en/","logo":"https://integralsoftware.fr/assets/icon-512.png","email":"contact@integralsoftware.fr","founder":{"@type":"Person","name":"Matthieu Carrot"}},
       {"@type":"MobileApplication","name":"Integral Meditation","alternateName":"Méditation intégrale","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":["en","fr"],"publisher":{"@id":"https://integralsoftware.fr/#org"},"installUrl":"https://apps.apple.com/app/m%C3%A9ditation-int%C3%A9grale/id6848251309","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
-      {"@type":"MobileApplication","name":"Auto-Thérapie","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":["en","fr"],"publisher":{"@id":"https://integralsoftware.fr/#org"},"installUrl":"https://play.google.com/store/apps/details?id=fr.integralsoftware.AutoTherapie"},
+      {"@type":"MobileApplication","name":"Get Out of My Head","alternateName":"Sors de ma tête","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":["en","fr"],"publisher":{"@id":"https://integralsoftware.fr/#org"},"installUrl":"https://play.google.com/store/apps/details?id=fr.integralsoftware.AutoTherapie"},
       {"@type":"MobileApplication","name":"Évolignes","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","inLanguage":["en","fr"],"publisher":{"@id":"https://integralsoftware.fr/#org"},"installUrl":"https://play.google.com/store/apps/details?id=fr.integralsoftware.evolignes"}
     ]
   }
@@ -179,7 +179,7 @@
                 <h2>That is an answer too.</h2>
                 <p>Sometimes the other person is simply wrong. And sometimes it takes more than a minute to see clearly.</p>
               </div>
-              <p>The <b>Auto-Thérapie</b> app takes you through the full process, step by step. The first three processes are free. If this stirred something and you’d like to talk about it, I’m happy to listen.</p>
+              <p><b>Get Out of My Head</b> takes you through the full process, step by step. The first three processes are free. If this stirred something and you’d like to talk about it, I’m happy to listen.</p>
               <a class="btn btn-light" href="booking.html?type=decouverte">Book my free 30 minutes</a>
               <button class="linkish" type="button" data-go="3">Start again</button>
             </div>
@@ -198,7 +198,7 @@
       <div class="wrap">
         <div class="block-head">
           <h2>One map of the human being. Start with meditation.</h2>
-          <p>Ken Wilber describes several paths of transformation that complement each other. Most meditation apps only help you relax. Integral Meditation takes you along the first two paths. Our two other apps, Auto-Thérapie and Évolignes, cover the rest of the map.</p>
+          <p>Ken Wilber describes several paths of transformation that complement each other. Most meditation apps only help you relax. Integral Meditation takes you along the first two paths. Get Out of My Head and Évolignes cover the rest of the map.</p>
         </div>
         <ul class="map">
           <li style="--dot:var(--turquoise)">
@@ -214,12 +214,12 @@
           <li style="--dot:#2f7fc1">
             <h3>Integrate your shadow</h3>
             <p>Take back what you project onto others, and recover the energy that inner conflict was costing you.</p>
-            <a href="#auto-therapie"><img src="../assets/autotherapie-logo.png" alt="" width="36" height="36">Auto-Thérapie</a>
+            <a href="#auto-therapie"><img src="../assets/autotherapie-logo.png?v=5" alt="" width="36" height="36">Get Out of My Head</a>
           </li>
           <li style="--dot:var(--magenta)">
             <h3>Balance your lines</h3>
             <p>Develop eleven intelligences, from cognitive to spiritual, so you don’t grow on one side only.</p>
-            <a href="#evolignes"><img src="../assets/evolignes-logo.png" alt="" width="36" height="36">Évolignes</a>
+            <a href="#evolignes"><img src="../assets/evolignes-logo.png?v=5" alt="" width="36" height="36">Évolignes</a>
           </li>
         </ul>
       </div>
@@ -246,7 +246,7 @@
           <h2>The apps</h2>
           <p>Short, guided sessions that respect your pace. Start with the one that speaks to you today. All three are in English and French.</p>
         </div>
-        <p class="lang-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>All three apps are in English and French on iPhone. On Android, Integral Meditation is in both languages, and Auto-Thérapie and Évolignes are in French for now.</span></p>
+        <p class="lang-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>The latest versions are on iPhone. On Android, they are coming soon.</span></p>
 
         <article class="app" id="meditation-integrale">
           <div>
@@ -254,7 +254,7 @@
               <img src="../assets/meditation-logo.png" alt="Integral Meditation logo" width="72" height="72">
               <div>
                 <h3>Integral Meditation</h3>
-                <span class="status status-live">In English, on iPhone and Android</span>
+                <span class="status status-live">In English and French</span>
               </div>
             </div>
             <p class="app-pitch">Meditation isn’t only about calming down. Here, every session wakes you up and helps you grow.</p>
@@ -262,6 +262,8 @@
             <ul class="ticks">
               <li>Guided sessions from 5 to 120 minutes, with two natural voices that work offline</li>
               <li>A questionnaire to find your stage, your allergies and attachments, and the session that goes with them</li>
+              <li>Your first seven steps: one idea and one short session a day</li>
+              <li>An SOS button for when an emotion overwhelms you: two or three questions, then a meditation of five minutes or less</li>
               <li>Journeys across several stages, a daily reminder and practice tracking</li>
               <li>Free, with no account and no ads. The stages journey, which links several stages in one session, is an optional one-time purchase (€7.99)</li>
               <li>Your sessions and notes stay on your phone, encrypted</li>
@@ -297,22 +299,23 @@
         <article class="app flip" id="auto-therapie">
           <div>
             <div class="app-id">
-              <img src="../assets/autotherapie-logo.png" alt="Auto-Thérapie logo" width="72" height="72">
+              <img src="../assets/autotherapie-logo.png?v=5" alt="Get Out of My Head logo" width="72" height="72">
               <div>
-                <h3>Auto-Thérapie</h3>
-                <span class="status status-live">In English and French, on iPhone</span>
+                <h3>Get Out of My Head</h3>
+                <span class="status status-live">In English and French</span>
               </div>
             </div>
-            <p class="app-pitch">What irritates you in others says a lot about you. Turn it into energy.</p>
-            <p class="app-body">A guided practice to explore and integrate your “shadows” with the 3-2-1 Process from the integral approach. Short, structured sessions to take back what you were projecting onto others, and regain energy in daily life.</p>
+            <p class="app-pitch">Become all that you are.</p>
+            <p class="app-body">Someone gets under your skin, or fills all your thoughts. What if they were stirring up a part of you? You describe them, you talk to them, then you take their place. You take back what you could only see in them, and they can finally take up less room in your head. It also works with a dream, a situation or a mood.</p>
             <ul class="ticks">
-              <li>A simple protocol, guided step by step</li>
-              <li>Examples and answers tailored to your situation</li>
-              <li>Private mode: your data stays on your phone, encrypted</li>
-              <li>Free version up to three processes, unlimited full version</li>
+              <li>The 3-2-1 shadow process, guided step by step</li>
+              <li>Five steps to transform an emotion that takes over</li>
+              <li>All your shadows in one place, and a PDF booklet of your processes</li>
+              <li>What you write stays on your phone, encrypted</li>
+              <li>Three full processes for free, unlimited full version</li>
             </ul>
             <div class="store-row">
-              <a class="store" href="https://apps.apple.com/app/auto-th%C3%A9rapie/id6574857150" rel="noopener">
+              <a class="store" href="https://apps.apple.com/app/get-out-of-my-head/id6574857150" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 <span><small>Download on the</small>App Store</span>
               </a>
@@ -321,7 +324,15 @@
                 <span><small>Get it on</small>Google Play</span>
               </a>
             </div>
-            <p class="fine">On Android, the app is in French for now. Details in the <a href="privacy.html#auto-therapie">privacy policy</a>.</p>
+            <details class="more">
+              <summary>See the app’s screens</summary>
+              <ul class="ecrans" tabindex="0" aria-label="Three Get Out of My Head screens">
+                <li><img src="../assets/sors-accueil-en.jpg?v=1" alt="The home screen: “Is someone stuck in your head?”" width="720" height="898" loading="lazy">Choose where to start</li>
+                <li><img src="../assets/sors-parler-en.jpg?v=1" alt="The Talk step: a conversation in bubbles" width="720" height="898" loading="lazy">Talk to them</li>
+                <li><img src="../assets/sors-ombres-en.jpg?v=1" alt="The “My shadows” screen: the sentences found, with their dates" width="720" height="898" loading="lazy">Your shadows</li>
+              </ul>
+            </details>
+            <p class="fine">Details in the <a href="privacy.html#auto-therapie">privacy policy</a>.</p>
           </div>
           <div class="app-visual v-shadow">
             <h4>The 3-2-1 Process, in three steps</h4>
@@ -336,18 +347,21 @@
         <article class="app" id="evolignes">
           <div>
             <div class="app-id">
-              <img src="../assets/evolignes-logo.png" alt="Évolignes logo" width="72" height="72">
+              <img src="../assets/evolignes-logo.png?v=5" alt="Évolignes logo" width="72" height="72">
               <div>
                 <h3>Évolignes</h3>
-                <span class="status status-live">In English and French, on iPhone</span>
+                <span class="status status-live">In English and French</span>
               </div>
             </div>
-            <p class="app-pitch">One question a day to develop eleven forms of intelligence.</p>
-            <p class="app-body">Évolignes builds on Howard Gardner’s theory of multiple intelligences and on Ken Wilber’s “lines of development”. Each day, one question targets a specific line: you answer, you reflect, you take action.</p>
+            <p class="app-pitch">Short enough to read. True enough to stay.</p>
+            <p class="app-body">One question a day, for one of your eleven intelligences, eleven ways to grow. Ten seconds to read it, and the day to think about it. Little by little, you see what you feed, and what you forget.</p>
             <ul class="ticks">
-              <li>One daily question, a few minutes are enough</li>
+              <li>396 questions, more than a year without a repeat, at the time you choose</li>
+              <li>A free seven-minute assessment in the app: what carries you, and what is asking for your attention</li>
+              <li>A star that grows with the questions you think about. It is not a grade</li>
+              <li>A journal to keep your words. No account, no ads</li>
+              <li>Five intelligences for free, with no time limit</li>
               <li>Inspired by Wilber’s lines and Gardner’s multiple intelligences: frameworks for reflection, not scientific measures</li>
-              <li>You choose how much time you give it</li>
             </ul>
             <div class="store-row">
               <a class="store" href="https://apps.apple.com/app/%C3%A9volignes/id6747363226" rel="noopener">
@@ -359,10 +373,18 @@
                 <span><small>Get it on</small>Google Play</span>
               </a>
             </div>
-            <p class="fine">On Android, the app is in French for now. Details in the <a href="privacy.html#evolignes">privacy policy</a>.</p>
+            <details class="more">
+              <summary>See the app’s screens</summary>
+              <ul class="ecrans" tabindex="0" aria-label="Three Évolignes screens">
+                <li><img src="../assets/evolignes-question-en.jpg?v=1" alt="Today’s screen: “When would I rather be right than close?”" width="720" height="898" loading="lazy">Today’s question</li>
+                <li><img src="../assets/evolignes-etoile-en.jpg?v=1" alt="The “My lines” screen: a star with eleven rays of different lengths" width="720" height="898" loading="lazy">Your star</li>
+                <li><img src="../assets/evolignes-carnet-en.jpg?v=1" alt="The journal: the questions of the last few days, with some answers" width="720" height="898" loading="lazy">Your journal</li>
+              </ul>
+            </details>
+            <p class="fine">Details in the <a href="privacy.html#evolignes">privacy policy</a>.</p>
           </div>
           <div class="app-visual v-lines">
-            <h4>The eleven lines you train</h4>
+            <h4>Your eleven intelligences</h4>
             <ul class="lines">
               <li>Cognitive</li>
               <li>Identity</li>
@@ -458,11 +480,11 @@
         <div class="faq">
           <details>
             <summary>Are the apps available in English?</summary>
-            <p>Yes, all three apps are in English and French on iPhone. On Android, Integral Meditation is in both languages, and Auto-Thérapie and Évolignes are in French for now.</p>
+            <p>Yes. All three apps are in English and French. The latest versions are on iPhone, and they are coming soon on Android.</p>
           </details>
           <details>
             <summary>How much does it cost?</summary>
-            <p>Integral Meditation is free and ad-free; only the stages journey, which links several stages within one session, is an optional one-time purchase at €7.99. Auto-Thérapie is free to download and lets you create up to three processes; the paid version makes them unlimited.</p>
+            <p>Integral Meditation is free and ad-free; only the stages journey, which links several stages within one session, is an optional one-time purchase at €7.99. Get Out of My Head is free to download and lets you create up to three processes; the paid version makes them unlimited.</p>
           </details>
           <details>
             <summary>Is my data shared?</summary>
@@ -474,7 +496,7 @@
           </details>
           <details>
             <summary>Which phones do the apps work on?</summary>
-            <p>All three apps, Integral Meditation, Auto-Thérapie and Évolignes, are available on iPhone (App Store) and Android (Google Play).</p>
+            <p>All three apps, Integral Meditation, Get Out of My Head and Évolignes, are available on iPhone (App Store) and Android (Google Play).</p>
           </details>
         </div>
       </div>
